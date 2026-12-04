@@ -35,6 +35,21 @@
   --lifecycle-ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+.lifecycle-switch {
+  border: 0;
+  background: transparent;
+  color: var(--gray-2);
+}
+
+.lifecycle-switch:hover {
+  color: var(--foreground);
+}
+
+.lifecycle-switch[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+
 .rondyr-ui {
   font-synthesis: none;
 }

@@ -1,18 +1,14 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { ContainerSection } from "lucode-starlight/components";
 
-import reviewScreenshotDark from "../../../../docs/screenshots/review-dark.webp";
-import reviewScreenshot from "../../../../docs/screenshots/review.webp";
 import MessageLifecycle from "../components/lifecycle/message-lifecycle.astro";
 import {
   comparisonRows,
   comparisonTradeoff,
   deployUrl,
   faqItems,
-  features,
   firstRun,
   landingMeta,
 } from "../landing.ts";
@@ -60,53 +56,6 @@ const lede = "mt-3 mb-0 leading-[1.65] text-pretty text-muted";
     <div
       class="not-content grid gap-16 pb-16 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:decoration-brand [&_a]:underline-offset-[0.2em] [&_a:hover]:text-brand [&_code]:rounded-[0.3em] [&_code]:bg-surface [&_code]:px-[0.3em] [&_code]:py-[0.1em] [&_code]:text-[0.9em]"
     >
-      <section class={section} aria-labelledby="features">
-        <div>
-          <h2 id="features" class={heading}>Storage, classification and delivery</h2>
-          <p class={lede}>What Rondyr does with every message, on every form.</p>
-        </div>
-        <dl class="m-0 grid gap-x-12 gap-y-9 sm:grid-cols-2">
-          {
-            features.map((feature) => (
-              <div>
-                <dt class="text-[1.0625rem] font-semibold text-foreground">{feature.title}</dt>
-                <dd class="m-0 mt-2 leading-[1.65] text-pretty text-muted" set:html={feature.html} />
-              </div>
-            ))
-          }
-        </dl>
-      </section>
-
-      <section class={section} aria-labelledby="quarantine-preview">
-        <div>
-          <h2 id="quarantine-preview" class={heading}>The To review folder</h2>
-          <p class={lede}>
-            Every message that Rondyr quarantines shows the check or the score that sent it there, next to <strong>Accept and send</strong> and <strong>Archive</strong>.
-          </p>
-        </div>
-        <figure class="m-0 overflow-hidden rounded-2xl border border-border bg-surface">
-          {
-            // One screenshot for each theme of the site; the dark one repeats the light one.
-            [
-              { src: reviewScreenshot, theme: "light" },
-              { src: reviewScreenshotDark, theme: "dark" },
-            ].map(({ src, theme }) => (
-              <Image
-                src={src}
-                alt={
-                  theme === "light"
-                    ? "Rondyr dashboard To review folder showing quarantined messages labeled Probable spam, Sales outreach, Honeypot field filled, Possible spam, and Off-topic, with Archive and Accept and send actions"
-                    : ""
-                }
-                class:list={["review-screenshot block h-auto w-full", `review-screenshot-${theme}`]}
-                loading="lazy"
-                decoding="async"
-              />
-            ))
-          }
-        </figure>
-      </section>
-
       <section class={section} aria-labelledby="comparison">
         <div>
           <h2 id="comparison" class={heading}>Rondyr vs. hosted form backends</h2>
@@ -254,14 +203,6 @@ const lede = "mt-3 mb-0 leading-[1.65] text-pretty text-muted";
     </div>
   </ContainerSection>
 </StarlightPage>
-
-<style is:global>
-  /* The screenshot of the dashboard in the theme of the site. */
-  :root[data-theme="dark"] .review-screenshot-light,
-  :root:not([data-theme="dark"]) .review-screenshot-dark {
-    display: none;
-  }
-</style>
 
 <style>
   /* Under 48rem a comparison row is a stack, so each answer says whose it is. */
