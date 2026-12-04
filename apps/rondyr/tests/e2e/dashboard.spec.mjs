@@ -1611,9 +1611,9 @@ test("archiving a full page loads the next page and Archived shows them without 
   await expect(bar.getByText(t("inbox.list.selection.count", { count: 25 }))).toBeVisible();
   await bar.getByRole("button", { name: t("inbox.reader.archive"), exact: true }).click();
 
-  await expect(list.getByRole("status")).toContainText(
-    t("inbox.list.selection.archived", { count: 25 }),
-  );
+  await expect(
+    list.getByRole("status").filter({ hasText: t("inbox.list.selection.archived", { count: 25 }) }),
+  ).toBeVisible();
   // The remaining message from page 2 loads automatically instead of showing an empty state.
   await expect(boxes).toHaveCount(1);
   await expect(list.getByText(t("inbox.list.empty.quarantined.title"))).toHaveCount(0);
