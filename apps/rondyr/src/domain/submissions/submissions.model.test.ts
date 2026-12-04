@@ -50,6 +50,7 @@ const storyStart = 1_767_225_600_000;
 
 const store = Layer.succeed(InboxStore, {
   project: () => Effect.void,
+  markRead: () => Effect.void,
   list: () => Effect.succeed({ entries: [], cursor: null }),
   counts: () =>
     Effect.succeed({

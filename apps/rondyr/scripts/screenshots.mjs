@@ -386,7 +386,10 @@ try {
   const dashboard = `/o/${encodeURIComponent(organization.id)}`;
   const open = async (name) => {
     await page
-      .getByRole("link", { name: new RegExp(`^${name}\\b`, "u") })
+      // The name of an unread message starts with that word.
+      .getByRole("link", {
+        name: new RegExp(`^(?:${RegExp.escape(t("inbox.list.unread"))} )?${name}\\b`, "u"),
+      })
       .first()
       .click();
     await page.getByRole("heading", { name, exact: true }).waitFor();

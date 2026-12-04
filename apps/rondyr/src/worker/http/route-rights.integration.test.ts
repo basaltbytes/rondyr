@@ -77,6 +77,7 @@ const rights: ReadonlyArray<RouteRights> = [
     access: "review",
     token: true,
   },
+  { route: "POST /api/organizations/:organizationId/submission-read-state", access: "review" },
   {
     route: "GET /api/organizations/:organizationId/submissions/:submissionId",
     access: "review",

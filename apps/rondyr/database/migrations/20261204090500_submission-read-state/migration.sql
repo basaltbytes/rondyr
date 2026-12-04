@@ -1,0 +1,1 @@
+ALTER TABLE `submissions` ADD `read_at` integer;

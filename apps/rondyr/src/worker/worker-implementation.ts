@@ -83,6 +83,8 @@ const services = Layer.mergeAll(
   classificationQueueLive,
   deliveries,
   deliveryHistoryLive,
+  // The read state of a message is written by its route, outside the domain model.
+  inboxStoreLive,
   operationsStoreLive,
   cronHeartbeatLive,
   emailSenderLive,

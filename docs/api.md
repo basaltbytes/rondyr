@@ -120,7 +120,7 @@ curl --fail-with-body -X POST \
   "https://forms.example.com/api/organizations/${ORGANIZATION_ID}/submissions/${SUBMISSION_ID}/approve"
 ```
 
-Every other `/api/*` endpoint (such as admin settings, exports, deletion, or reclassify) returns `403` to an API token.
+Every other `/api/*` endpoint (such as admin settings, exports, deletion, reclassify, or marking messages read) returns `403` to an API token.
 
 ### Submission object
 
@@ -135,6 +135,7 @@ List responses return `{"entries": [...], "cursor": "..."}` (`cursor` is `null` 
 | `status` | `received`, `classifying`, `quarantined`, `accepted`, or `archived` |
 | `reason` | `probable-spam`, `ambiguous`, `solicitation`, `low-relevance`, `classification-error`, `honeypot`, `repetition`, `turnstile-failed`, `blocked-term`, `quota`, or `null` |
 | `label` | `off-topic` (for accepted off-topic messages) or `null` |
+| `read` | `true` once a member opened the message in the dashboard or marked it read; the whole organization shares it |
 
 ### Review route errors
 

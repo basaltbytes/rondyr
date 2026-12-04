@@ -584,6 +584,41 @@
         "jsonl": "JSON Lines",
         "jsonlAbout": "One JSON object for each message, with all its fields.",
         "limit": "The list as it is filtered here, up to the 10,000 newest messages."
+      },
+      "unread": "Unread",
+      "selection": {
+        "label": "Selection",
+        "select": "Select the message from {{sender}}",
+        "count_one": "{{count}} selected",
+        "count_many": "{{count}} selected",
+        "count_other": "{{count}} selected",
+        "all": "All",
+        "allLabel": "Select every message of the list",
+        "clear": "Clear the selection",
+        "markRead": "Mark as read",
+        "markUnread": "Mark as unread",
+        "working": "Applying…",
+        "dismiss": "Close",
+        "accepted_one": "{{count}} message accepted and sent",
+        "accepted_many": "{{count}} messages accepted and sent",
+        "accepted_other": "{{count}} messages accepted and sent",
+        "archived_one": "{{count}} message archived",
+        "archived_many": "{{count}} messages archived",
+        "archived_other": "{{count}} messages archived",
+        "deleted_one": "{{count}} message deleted",
+        "deleted_many": "{{count}} messages deleted",
+        "deleted_other": "{{count}} messages deleted",
+        "failed_one": "{{count}} message could not be changed. The list was read again.",
+        "failed_many": "{{count}} messages could not be changed. The list was read again.",
+        "failed_other": "{{count}} messages could not be changed. The list was read again.",
+        "delete": {
+          "action": "Delete the selected messages",
+          "title_one": "Delete {{count}} message?",
+          "title_many": "Delete {{count}} messages?",
+          "title_other": "Delete {{count}} messages?",
+          "description": "The messages, their deliveries and their attempts are deleted for good. Rondyr keeps only a line saying who deleted which message and when.",
+          "failed": "The messages could not be deleted. Try again."
+        }
       }
     },
     "reader": {
@@ -622,7 +657,8 @@
         "deleting": "Deleting…",
         "failed": "The message could not be deleted. Try again."
       },
-      "loadFailed": "Could not load this message."
+      "loadFailed": "Could not load this message.",
+      "markUnread": "Mark as unread"
     },
     "deliveries": {
       "title": "Deliveries",

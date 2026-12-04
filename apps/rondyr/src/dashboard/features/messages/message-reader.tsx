@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronUp,
+  Mail,
   RotateCw,
   Trash2,
 } from "lucide-react";
@@ -31,6 +32,7 @@ import {
   messageCountsQuery,
   messageListQuery,
   messageQuery,
+  readStateMutation,
   reviewMessageMutation,
   type DecidedFrom,
 } from "~/lib/api/messages";
@@ -240,6 +242,7 @@ export function MessageReader({
   // A list entry has long values cut short. The decision does not wait for the full ones.
   const detail = useQuery(messageQuery(organizationId, submissionId));
   const review = useMutation(reviewMessageMutation(organizationId));
+  const readState = useMutation(readStateMutation(organizationId));
   const entries = list.data?.pages.flatMap((page) => page.entries) ?? [];
   const index = entries.findIndex((entry) => entry.submissionId === submissionId);
   const listed = entries[index];
@@ -388,6 +391,25 @@ export function MessageReader({
           </div>
         )}
         <span className="flex-1" />
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t("inbox.reader.markUnread")}
+                onClick={() => {
+                  // The message closes, or opening it would mark it read again.
+                  readState.mutate({ submissionIds: [submissionId], read: false });
+                  onClose();
+                }}
+              >
+                <Mail aria-hidden="true" className="size-4" />
+              </Button>
+            }
+          />
+          <TooltipContent side="bottom">{t("inbox.reader.markUnread")}</TooltipContent>
+        </Tooltip>
         {mayDelete && (
           <Deletion organizationId={organization.id} message={entry} onDeleted={openNext} />
         )}

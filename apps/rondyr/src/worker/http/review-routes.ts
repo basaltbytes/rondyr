@@ -1,4 +1,4 @@
-import { ByteSize, Effect, Layer, Schema } from "effect";
+import { ByteSize, Clock, Effect, Layer, Schema } from "effect";
 import {
   HttpIncomingMessage,
   HttpRouter,
@@ -6,7 +6,7 @@ import {
   HttpServerResponse,
 } from "effect/http";
 
-import { apiTokenRole } from "../../domain/organizations/member-role.ts";
+import { allows, apiTokenRole } from "../../domain/organizations/member-role.ts";
 import {
   InboxOrganizationWithForms,
   OrganizationCreation,
@@ -16,8 +16,10 @@ import {
   InboxFilter,
   InboxPage,
   OrganizationCounts,
+  ReadStateChange,
   SubmissionDetail,
 } from "../../domain/submissions/inbox.ts";
+import { InboxStore } from "../../domain/submissions/inbox-store.ts";
 import { ReviewApi } from "../../domain/submissions/review.api.ts";
 import {
   CurrentReviewer,
@@ -32,6 +34,7 @@ import {
   decisionPath,
   detailPath,
   organizationPath,
+  readStatePath,
   submissionsPath,
 } from "./api-token-authentication.ts";
 import { signedInAccount } from "./organization-access.ts";
@@ -186,6 +189,23 @@ const detail = Effect.gen(function* () {
   return yield* HttpServerResponse.schemaJson(SubmissionDetail)(submission, jsonOptions);
 }).pipe(Effect.withSpan("Http.submissionDetail"));
 
+/**
+ * Marks messages read, or unread again, for the whole organization. Reading changes
+ * no status and writes no event, so it stays out of the domain model. An account
+ * without the organization gets 404, as it does for a message.
+ */
+const readState = Effect.gen(function* () {
+  const { organizationId } = yield* HttpRouter.schemaPathParams(OrganizationPath);
+  const { organizations } = yield* memberships;
+  const member = organizations.find(({ id }) => id === organizationId);
+  if (member === undefined || !allows(member.role, "read-inbox")) return yield* errorResponse(404);
+  const { submissionIds, read } = yield* HttpServerRequest.schemaBodyJson(ReadStateChange);
+  const store = yield* InboxStore;
+  const at = yield* Clock.currentTimeMillis;
+  yield* store.markRead(organizationId, submissionIds, read, at);
+  return HttpServerResponse.empty({ status: 204, ...jsonOptions });
+}).pipe(Effect.provideService(HttpIncomingMessage.MaxBodySize, ByteSize.kibibytes(16)));
+
 /** The refusals of the domain model, after which a reclassification gives its slot back. */
 const refusals = new Set([
   "SubmissionNotFound",
@@ -257,6 +277,7 @@ export const reviewRoutes = Layer.mergeAll(
   HttpRouter.add("GET", "/api/organization-creation", withErrors(creation)),
   HttpRouter.add("GET", submissionsPath, withErrors(list)),
   HttpRouter.add("GET", countsPath, withErrors(counts)),
+  HttpRouter.add("POST", readStatePath, withErrors(readState)),
   HttpRouter.add("GET", detailPath, withErrors(detail)),
   HttpRouter.add("POST", decisionPath, withErrors(review)),
 );

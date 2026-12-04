@@ -1445,6 +1445,99 @@ test("search the messages, export the list, delete a message and keep messages 3
   );
 });
 
+test("mark messages read and unread, select a range, then archive and delete the selection", async ({
+  dashboard: page,
+}) => {
+  await createOrganization(page);
+  await openForm(page, formName);
+  const endpoint = await publicFormUrl(page, formName);
+  // Without a verdict of the fixture, the classifier fails and every message waits for a decision.
+  for (const name of ["Ada", "Bob", "Cleo", "Dan"]) {
+    const posted = await page.request.post(endpoint.href, {
+      data: { name, message: `Question from ${name}` },
+    });
+    expect(posted.status()).toBe(202);
+  }
+  const reader = await openSubmission(page, t("inbox.folders.quarantined"), "Question from Ada");
+  const list = page.getByRole("region", { name: t("inbox.list.label") });
+  const boxes = list.getByRole("checkbox");
+  await expect(async () => {
+    await list.getByRole("button", { name: t("common.refresh"), exact: true }).click();
+    await expect(boxes).toHaveCount(4, { timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  const row = (name) => list.getByRole("listitem").filter({ hasText: `Question from ${name}` });
+  const unread = t("inbox.list.unread");
+
+  // Opening a message reads it; the others stay unread.
+  await expect(row("Ada").getByText(unread, { exact: true })).toHaveCount(0);
+  await expect(list.getByText(unread, { exact: true })).toHaveCount(3);
+  // Marking the open message unread closes it, and the state survives a reload.
+  await reader.getByRole("button", { name: t("inbox.reader.markUnread"), exact: true }).click();
+  await expect(reader.getByText("Question from Ada", { exact: true })).toHaveCount(0);
+  await expect(row("Ada").getByText(unread, { exact: true })).toHaveCount(1);
+  await page.reload();
+  await expect(list.getByText(unread, { exact: true })).toHaveCount(4);
+
+  // A click, then Shift and a click, select the range between the two.
+  await boxes.first().click();
+  await boxes.last().click({ modifiers: ["Shift"] });
+  const bar = list.getByRole("toolbar", { name: t("inbox.list.selection.label"), exact: true });
+  await expect(bar.getByText(t("inbox.list.selection.count", { count: 4 }))).toBeVisible();
+  await expect(boxes.and(list.getByRole("checkbox", { checked: true }))).toHaveCount(4);
+  await bar.getByRole("button", { name: t("inbox.list.selection.markRead"), exact: true }).click();
+  await expect(list.getByText(unread, { exact: true })).toHaveCount(0);
+
+  // The checkbox of a row takes it out of the selection, and All puts it back.
+  await row("Dan").getByRole("checkbox").click();
+  await expect(bar.getByText(t("inbox.list.selection.count", { count: 3 }))).toBeVisible();
+  await bar.getByRole("button", { name: t("inbox.list.selection.allLabel"), exact: true }).click();
+  await expect(bar.getByText(t("inbox.list.selection.count", { count: 4 }))).toBeVisible();
+  await row("Dan").getByRole("checkbox").click();
+
+  // Escape closes the confirmation of a deletion first, then leaves the selection.
+  await bar
+    .getByRole("button", { name: t("inbox.list.selection.delete.action"), exact: true })
+    .click();
+  const confirmation = page.getByRole("alertdialog");
+  await expect(confirmation).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toHaveCount(0);
+  await expect(bar.getByText(t("inbox.list.selection.count", { count: 3 }))).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(bar).toBeHidden();
+  await expect(boxes).toHaveCount(4);
+  await row("Ada").getByRole("checkbox").click();
+  await row("Cleo")
+    .getByRole("checkbox")
+    .click({ modifiers: ["Shift"] });
+  await expect(bar.getByText(t("inbox.list.selection.count", { count: 3 }))).toBeVisible();
+
+  // Archiving applies at once and says what it did.
+  await bar.getByRole("button", { name: t("inbox.reader.archive"), exact: true }).click();
+  await expect(list.getByRole("status")).toContainText(
+    t("inbox.list.selection.archived", { count: 3 }),
+  );
+  await expect(boxes).toHaveCount(1);
+
+  // A deletion asks first, with the number of messages.
+  await row("Dan").getByRole("checkbox").click();
+  await bar
+    .getByRole("button", { name: t("inbox.list.selection.delete.action"), exact: true })
+    .click();
+  await page
+    .getByRole("alertdialog", { name: t("inbox.list.selection.delete.title", { count: 1 }) })
+    .getByRole("button", { name: t("inbox.reader.delete.confirm"), exact: true })
+    .click();
+  await expect(list.getByRole("status")).toContainText(
+    t("inbox.list.selection.deleted", { count: 1 }),
+  );
+  await expect(boxes).toHaveCount(0);
+
+  await folderLink(page, t("inbox.folders.archived")).click();
+  await expect(boxes).toHaveCount(3);
+  await expect(list.getByText(unread, { exact: true })).toHaveCount(0);
+});
+
 test("explain a server error in place of the dashboard, and show the dashboard after a new try", async ({
   dashboard: page,
 }) => {

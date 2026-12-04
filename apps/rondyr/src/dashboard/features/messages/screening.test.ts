@@ -58,6 +58,7 @@ const message = (
     formPublicId: "contact",
     formName: "Contact",
     receivedAt: 1_795_000_000_000,
+    read: false,
     status: "quarantined",
     reason: null,
     label: null,

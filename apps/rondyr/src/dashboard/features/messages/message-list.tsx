@@ -1,8 +1,8 @@
-import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { cn } from "cn";
-import { Download, Loader2, RefreshCw, Search, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Archive, Download, Loader2, Mail, MailOpen, RefreshCw, Search, X } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { minSearchLength } from "@rondyr/contracts/inbox";
@@ -24,12 +24,15 @@ import { ReadFailure } from "~/components/read-failure";
 import { Input } from "~/components/ui/input";
 import { SidebarTrigger } from "~/components/ui/sidebar";
 import { Skeleton } from "~/components/ui/skeleton";
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
 import type { ManagedForm } from "~/lib/api/forms";
 import {
   exportAddress,
   messageCountsQuery,
   messageListQuery,
+  readStateMutation,
   refreshMessages,
+  reviewMessageMutation,
   type InboxEntry,
 } from "~/lib/api/messages";
 import type { Organization } from "~/lib/api/organizations";
@@ -43,6 +46,13 @@ import {
 } from "~/lib/messages-search";
 
 import { excerptOf, listDay, senderOf, subjectOf } from "./message-preview.ts";
+import {
+  SelectionBar,
+  SelectionMark,
+  SelectionNotice,
+  type SelectionOutcome,
+} from "./message-selection.tsx";
+import { noSelection, selectAll, toggleSelection } from "./selection.ts";
 
 interface MessageRowProps {
   readonly organizationId: Organization["id"];
@@ -55,9 +65,52 @@ interface MessageRowProps {
   /** The status is shown where a folder mixes several of them. */
   readonly showStatus: boolean;
   readonly now: number;
+  readonly selected: boolean;
+  /** A message of the list is selected, so every row shows its checkbox. */
+  readonly selecting: boolean;
+  /** Selects the message or unselects it; with `range`, selects up to it. */
+  readonly onSelect: (range: boolean) => void;
+  readonly onRead: (read: boolean) => void;
+  /** Archives the message from the list, or null where it cannot be. */
+  readonly onArchive: (() => void) | null;
 }
 
-/** A message of the list: a link to its address, with the list beside it. */
+interface RowActionProps {
+  readonly label: string;
+  readonly onClick: () => void;
+  readonly children: ReactNode;
+}
+
+/**
+ * A shortcut on a row, for a pointer. The keyboard reaches the same action through the
+ * checkbox of the row and the bar of the selection, so the list keeps two stops a row.
+ */
+function RowAction({ label, onClick, children }: RowActionProps) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            tabIndex={-1}
+            aria-label={label}
+            onClick={onClick}
+          />
+        }
+      >
+        {children}
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+/**
+ * A message of the list: its checkbox, then a link to its address, with the list beside
+ * it. The gutter holds the dot of an unread message, and the pointer or the keyboard
+ * turns it into the checkbox. A read message is dimmer; its weight does not change.
+ */
 function MessageRow({
   organizationId,
   submission,
@@ -66,64 +119,157 @@ function MessageRow({
   active,
   showStatus,
   now,
+  selected,
+  selecting,
+  onSelect,
+  onRead,
+  onArchive,
 }: MessageRowProps) {
   const { t } = useTranslation();
   const format = useFormats();
   const sender = senderOf(submission.preview);
   const subject = subjectOf(submission.preview);
   const day = listDay(submission.receivedAt, now);
+  const senderLabel = sender.label ?? t("inbox.unknownSender");
+  const unread = !submission.read;
   return (
-    <Link
-      to="/o/$organizationId/messages/$submissionId"
-      params={{ organizationId, submissionId: submission.submissionId }}
-      search={search}
-      aria-current={active ? "true" : undefined}
+    <li
       className={cn(
-        "flex w-full gap-3 border-l-3 px-4 py-3 text-start transition-colors duration-150 ease-out",
-        active ? "border-l-primary bg-primary/10" : "border-l-transparent hover:bg-muted",
+        "group relative flex border-l-3 hairline-b transition-colors duration-150 ease-out",
+        selected
+          ? "border-l-transparent bg-primary/15"
+          : active
+            ? "border-l-primary bg-primary/10"
+            : "border-l-transparent hover:bg-muted",
       )}
     >
-      {form !== undefined && (
-        <span
-          aria-hidden="true"
-          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-lg leading-none"
-        >
-          {emojiOf(form)}
-        </span>
-      )}
-      <span className="grid min-w-0 flex-1 grid-cols-1 gap-1">
-        <span className="flex items-baseline justify-between gap-3">
-          <span className="truncate text-sm font-medium">
-            {sender.label ?? t("inbox.unknownSender")}
-          </span>
-          <time
-            dateTime={new Date(submission.receivedAt).toISOString()}
-            aria-label={format.longDateTime(submission.receivedAt)}
-            className="shrink-0 text-xs text-muted-foreground tabular-nums"
-          >
-            {day === "today" && format.timeOfDay(submission.receivedAt)}
-            {day === "yesterday" && t("inbox.list.yesterday")}
-            {day === "earlier" && format.dayOfYear(submission.receivedAt)}
-          </time>
-        </span>
-        <span className="line-clamp-2 text-sm wrap-anywhere text-muted-foreground">
-          {subject !== null && <span className="text-foreground">{subject} · </span>}
-          {excerptOf(submission.preview)}
-        </span>
-        <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          {submission.reason !== null && (
-            <ReasonLabel reason={submission.reason} className="shrink-0 font-medium text-warning" />
+      <span className="relative flex w-10 shrink-0 justify-center pt-3.5">
+        {/* The checkbox itself takes the click, over the whole gutter, so Shift reaches it. */}
+        <input
+          type="checkbox"
+          checked={selected}
+          aria-label={t("inbox.list.selection.select", { sender: senderLabel })}
+          className="absolute inset-0 size-full cursor-pointer appearance-none"
+          onChange={({ nativeEvent }) =>
+            onSelect("shiftKey" in nativeEvent && nativeEvent.shiftKey === true)
+          }
+        />
+        {unread && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "absolute top-4.75 size-2 rounded-full bg-primary transition-opacity duration-150 ease-out group-has-focus-visible:opacity-0 group-hover:opacity-0 pointer-coarse:hidden",
+              selecting && "opacity-0",
+            )}
+          />
+        )}
+        <SelectionMark
+          checked={selected}
+          className={cn(
+            "group-has-focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
+            !selecting && "opacity-0",
           )}
-          {showStatus && submission.reason === null && (
-            <span className="shrink-0">{t(`inbox.statuses.${submission.status}`)}</span>
-          )}
-          {submission.label === "off-topic" && (
-            <ReasonLabel reason="off-topic" className="shrink-0" />
-          )}
-          <span className="truncate">{submission.formName}</span>
-        </span>
+        />
       </span>
-    </Link>
+      <Link
+        to="/o/$organizationId/messages/$submissionId"
+        params={{ organizationId, submissionId: submission.submissionId }}
+        search={search}
+        aria-current={active ? "true" : undefined}
+        className="flex min-w-0 flex-1 gap-3 py-3 pr-4 text-start"
+        onClick={(event) => {
+          // Shift extends the selection, as it does on a checkbox.
+          if (!event.shiftKey) return;
+          event.preventDefault();
+          onSelect(true);
+        }}
+      >
+        {form !== undefined && (
+          <span
+            aria-hidden="true"
+            className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-lg leading-none"
+          >
+            {emojiOf(form)}
+          </span>
+        )}
+        <span className="grid min-w-0 flex-1 grid-cols-1 gap-1">
+          <span className="flex items-baseline justify-between gap-3">
+            <span
+              className={cn(
+                "flex min-w-0 items-baseline gap-1.5 text-sm font-medium",
+                !unread && "text-muted-foreground",
+              )}
+            >
+              {unread && (
+                <>
+                  <span className="sr-only">{t("inbox.list.unread")}</span>
+                  {/* Under a finger the gutter always shows the checkbox. */}
+                  <span
+                    aria-hidden="true"
+                    className="size-2 shrink-0 self-center rounded-full bg-primary pointer-fine:hidden"
+                  />
+                </>
+              )}
+              <span className="truncate">{senderLabel}</span>
+            </span>
+            <time
+              dateTime={new Date(submission.receivedAt).toISOString()}
+              aria-label={format.longDateTime(submission.receivedAt)}
+              className="shrink-0 text-xs text-muted-foreground tabular-nums transition-opacity duration-150 ease-out pointer-fine:group-has-focus-visible:opacity-0 pointer-fine:group-hover:opacity-0"
+            >
+              {day === "today" && format.timeOfDay(submission.receivedAt)}
+              {day === "yesterday" && t("inbox.list.yesterday")}
+              {day === "earlier" && format.dayOfYear(submission.receivedAt)}
+            </time>
+          </span>
+          <span
+            className={cn(
+              "line-clamp-2 text-sm wrap-anywhere",
+              unread ? "text-foreground/85" : "text-muted-foreground/75",
+            )}
+          >
+            {subject !== null && (
+              <span className={unread ? "text-foreground" : "text-muted-foreground"}>
+                {subject} ·{" "}
+              </span>
+            )}
+            {excerptOf(submission.preview)}
+          </span>
+          <span className="flex items-center gap-2 text-xs text-muted-foreground">
+            {submission.reason !== null && (
+              <ReasonLabel
+                reason={submission.reason}
+                className="shrink-0 font-medium text-warning"
+              />
+            )}
+            {showStatus && submission.reason === null && (
+              <span className="shrink-0">{t(`inbox.statuses.${submission.status}`)}</span>
+            )}
+            {submission.label === "off-topic" && (
+              <ReasonLabel reason="off-topic" className="shrink-0" />
+            )}
+            <span className="truncate">{submission.formName}</span>
+          </span>
+        </span>
+      </Link>
+      <span className="absolute top-1.5 right-2 flex opacity-0 transition-opacity duration-150 ease-out group-has-focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:hidden">
+        <RowAction
+          label={t(unread ? "inbox.list.selection.markRead" : "inbox.list.selection.markUnread")}
+          onClick={() => onRead(unread)}
+        >
+          {unread ? (
+            <MailOpen aria-hidden="true" className="size-4" />
+          ) : (
+            <Mail aria-hidden="true" className="size-4" />
+          )}
+        </RowAction>
+        {onArchive !== null && (
+          <RowAction label={t("inbox.reader.archive")} onClick={onArchive}>
+            <Archive aria-hidden="true" className="size-4" />
+          </RowAction>
+        )}
+      </span>
+    </li>
   );
 }
 
@@ -137,6 +283,8 @@ interface MessageListProps {
   readonly onForm: (form: ManagedForm["publicId"] | null) => void;
   /** Narrow the list to the messages that contain a text, or show them all again with null. */
   readonly onSearch: (search: string | null, replace?: boolean) => void;
+  /** Closes the reader: its message left the list. */
+  readonly onClose: () => void;
 }
 
 /** Delay before live typing triggers a search request. */
@@ -156,7 +304,7 @@ function MessageListSkeleton({
       <output className="sr-only">{label}</output>
       <ul aria-hidden="true" className="divide-y divide-border">
         {skeletonRows.map((row) => (
-          <li key={row} className="flex gap-3 px-4 py-3">
+          <li key={row} className="flex gap-3 py-3 pr-4 pl-10.75">
             {showEmoji && <Skeleton className="mt-0.5 size-8 shrink-0" />}
             <div className="grid min-w-0 flex-1 gap-2">
               <div className="flex items-center justify-between gap-3">
@@ -179,6 +327,8 @@ interface SearchBarProps {
   readonly resultCount: number | null;
   readonly hasMoreResults: boolean;
   readonly fromCache: boolean;
+  /** The bar of the selection takes the place of the field. */
+  readonly hidden: boolean;
   readonly onSearch: (search: string | null, replace?: boolean) => void;
 }
 
@@ -188,6 +338,7 @@ function SearchBar({
   resultCount,
   hasMoreResults,
   fromCache,
+  hidden,
   onSearch,
 }: SearchBarProps) {
   const { t } = useTranslation();
@@ -247,7 +398,10 @@ function SearchBar({
   const busy = pendingQuery !== null || (fetching && search !== null);
 
   return (
-    <search className="hairline-b px-3 py-2">
+    <search
+      inert={hidden}
+      className={cn("px-3 py-2 transition-opacity duration-150 ease-out", hidden && "opacity-0")}
+    >
       <form
         className="grid gap-1.5"
         onSubmit={(event) => {
@@ -439,9 +593,23 @@ function ExportMenu({ exports }: ExportMenuProps) {
   );
 }
 
-export function MessageList({ organization, search, openId, onForm, onSearch }: MessageListProps) {
+/** How long a notice without a failure stays. */
+const noticeMs = 6000;
+
+export function MessageList({
+  organization,
+  search,
+  openId,
+  onForm,
+  onSearch,
+  onClose,
+}: MessageListProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const readState = useMutation(readStateMutation(organization.id));
+  const review = useMutation(reviewMessageMutation(organization.id));
+  const [selection, setSelection] = useState(noSelection);
+  const [notice, setNotice] = useState<SelectionOutcome | null>(null);
   const list = useInfiniteQuery(messageListQuery(organization.id, search));
   const { data: counts } = useQuery(messageCountsQuery(organization.id));
   const [cachedSearch, setCachedSearch] = useState<string | null>(null);
@@ -473,6 +641,63 @@ export function MessageList({ organization, search, openId, onForm, onSearch }: 
       }
     : null;
   // With one form, nothing tells the messages apart, so they show no emoji.
+  // A selection belongs to the list it was made in.
+  const listed = `${folder} ${form ?? ""} ${searchText ?? ""}`;
+  const [selectionOf, setSelectionOf] = useState(listed);
+  if (selectionOf !== listed) {
+    setSelectionOf(listed);
+    setSelection(noSelection);
+  }
+  const order = entries?.map(({ submissionId }) => submissionId) ?? [];
+  // A message that left the list leaves the selection.
+  const selected = entries?.filter(({ submissionId }) => selection.ids.has(submissionId)) ?? [];
+  const selecting = selected.length > 0;
+  const mayArchive = allows(organization.role, "review-submissions");
+
+  // oxlint-disable-next-line rondyr/no-unreasoned-effect -- schedules and cancels the window.setTimeout that hides the notice of a finished action
+  useEffect(() => {
+    // A failure stays until the member closes it.
+    if (notice === null || notice.failed > 0) return;
+    const timer = window.setTimeout(() => setNotice(null), noticeMs);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  // oxlint-disable-next-line rondyr/no-unreasoned-effect -- listens to the keyboard of the document while a selection exists, so Escape leaves it wherever the focus is
+  useEffect(() => {
+    if (!selecting) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      // Escape closes an open dialog or menu first, and the selection on the next press.
+      if (document.querySelector("[role=alertdialog], [role=dialog], [role=menu]") !== null) return;
+      setSelection(noSelection);
+    }
+    // While it captures, so a tooltip that closes on Escape cannot keep the key for itself.
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [selecting]);
+
+  /** The messages of an action left the selection; the reader closes if it showed one that left. */
+  function handleDone(outcome: SelectionOutcome) {
+    setSelection(noSelection);
+    setNotice(outcome);
+    const left = outcome.action === "deleted" || folder !== "all";
+    if (left && openId !== null && outcome.submissionIds.includes(openId)) onClose();
+  }
+
+  function archive(submission: InboxEntry) {
+    const submissionIds = [submission.submissionId];
+    review.mutate(
+      { message: submission, decision: "dismiss" },
+      {
+        onSuccess: () => handleDone({ action: "archived", done: 1, failed: 0, submissionIds }),
+        onError: () => {
+          setNotice({ action: "archived", done: 0, failed: 1, submissionIds });
+          void refreshMessages(queryClient, organization.id);
+        },
+      },
+    );
+  }
+
   const formOf = (submission: InboxEntry) =>
     forms.length > 1
       ? forms.find(({ publicId }) => publicId === submission.formPublicId)
@@ -497,7 +722,7 @@ export function MessageList({ organization, search, openId, onForm, onSearch }: 
     <section
       aria-label={t("inbox.list.label")}
       className={cn(
-        "flex min-h-0 flex-col bg-background lg:hairline-r",
+        "relative flex min-h-0 flex-col bg-background lg:hairline-r",
         openId !== null && "max-lg:hidden",
       )}
     >
@@ -542,14 +767,37 @@ export function MessageList({ organization, search, openId, onForm, onSearch }: 
           }}
         />
       )}
-      <SearchBar
-        search={searchText}
-        fetching={list.isFetching && !list.isFetchNextPageError}
-        resultCount={entries === null ? null : entries.length}
-        hasMoreResults={list.hasNextPage}
-        fromCache={fromCache}
-        onSearch={handleSearch}
-      />
+      <div className="relative shrink-0 hairline-b">
+        <SearchBar
+          hidden={selecting}
+          search={searchText}
+          fetching={list.isFetching && !list.isFetchNextPageError}
+          resultCount={entries === null ? null : entries.length}
+          hasMoreResults={list.hasNextPage}
+          fromCache={fromCache}
+          onSearch={handleSearch}
+        />
+        {/* The bar arrives with a short move and leaves at once, with the selection. */}
+        <div
+          role="toolbar"
+          aria-label={t("inbox.list.selection.label")}
+          inert={!selecting}
+          className={cn(
+            "absolute inset-0 flex items-center gap-1 px-1",
+            selecting ? "animate-arrive" : "invisible",
+          )}
+        >
+          <SelectionBar
+            organization={organization}
+            folder={folder}
+            selected={selected}
+            more={selected.length < order.length}
+            onAll={() => setSelection(selectAll(order))}
+            onClear={() => setSelection(noSelection)}
+            onDone={handleDone}
+          />
+        </div>
+      </div>
       <div className="min-h-0 flex-1 lg:overflow-y-auto">
         {list.isError && (
           <ReadFailure
@@ -604,20 +852,34 @@ export function MessageList({ organization, search, openId, onForm, onSearch }: 
             className={cn(
               "transition-opacity duration-150",
               list.isPlaceholderData && "opacity-60",
+              // Shift and a click would select the text between two rows.
+              selecting && "select-none",
             )}
           >
             {entries.map((submission) => (
-              <li key={submission.submissionId} className="hairline-b">
-                <MessageRow
-                  organizationId={organization.id}
-                  submission={submission}
-                  search={search}
-                  form={formOf(submission)}
-                  active={submission.submissionId === openId}
-                  showStatus={folder === "all"}
-                  now={list.dataUpdatedAt}
-                />
-              </li>
+              <MessageRow
+                key={submission.submissionId}
+                organizationId={organization.id}
+                submission={submission}
+                search={search}
+                form={formOf(submission)}
+                active={submission.submissionId === openId}
+                showStatus={folder === "all"}
+                now={list.dataUpdatedAt}
+                selected={selection.ids.has(submission.submissionId)}
+                selecting={selecting}
+                onSelect={(range) =>
+                  setSelection(toggleSelection(selection, order, submission.submissionId, range))
+                }
+                onRead={(read) =>
+                  readState.mutate({ submissionIds: [submission.submissionId], read })
+                }
+                onArchive={
+                  mayArchive && submission.status === "quarantined"
+                    ? () => archive(submission)
+                    : null
+                }
+              />
             ))}
           </ul>
         )}
@@ -629,6 +891,7 @@ export function MessageList({ organization, search, openId, onForm, onSearch }: 
           </div>
         )}
       </div>
+      {notice !== null && <SelectionNotice outcome={notice} onDismiss={() => setNotice(null)} />}
     </section>
   );
 }
