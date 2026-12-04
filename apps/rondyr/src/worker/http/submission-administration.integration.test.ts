@@ -13,7 +13,7 @@ import {
 } from "../../../tests/integration/organization-fixture.ts";
 import { submissionRetentionLive } from "../adapters/database/submission-retention.ts";
 import { dayMillis } from "../../domain/organizations/retention.ts";
-import { InboxPage } from "../../domain/submissions/inbox.ts";
+import { BulkDeletionResult, InboxPage } from "../../domain/submissions/inbox.ts";
 import { OrganizationId, SubmissionId, UserId } from "../../domain/submissions/submission.id.ts";
 import { purgeExpiredSubmissions, purgeOnTheHour } from "../jobs/retention-purge.ts";
 import { SubmissionRetention } from "../ports/submission-retention.ts";
@@ -21,6 +21,7 @@ import { SubmissionRetention } from "../ports/submission-retention.ts";
 beforeAll(() => applyD1Migrations(env.DB, env.TEST_MIGRATIONS));
 
 const readPage = Schema.decodeUnknownEffect(InboxPage);
+const readBulkDeletion = Schema.decodeUnknownEffect(BulkDeletionResult);
 const encodeFields = Schema.encodeEffect(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.String)),
 );
@@ -788,14 +789,16 @@ it.live("enforces admin role in the retention D1 adapter past route authorizatio
       organizationId: OrganizationId.make(own.id),
     };
 
-    const failures = yield* withRetention(
+    const [failures, bulkDeleted] = yield* withRetention(
       Effect.gen(function* () {
         const retention = yield* SubmissionRetention;
-        return yield* Effect.all([
+        const rejected = yield* Effect.all([
           Effect.flip(retention.periods(scope)),
           Effect.flip(retention.savePeriods(scope, { accepted: 1, quarantine: 1 })),
           Effect.flip(retention.remove(scope, SubmissionId.make(id))),
         ]);
+        const removed = yield* retention.removeMany(scope, [SubmissionId.make(id)]);
+        return [rejected, removed] as const;
       }),
     );
 
@@ -803,6 +806,7 @@ it.live("enforces admin role in the retention D1 adapter past route authorizatio
       failures.map(({ _tag }) => _tag),
       ["SubmissionRetentionNotFound", "SubmissionRetentionNotFound", "SubmissionNotFound"],
     );
+    assert.deepEqual(bulkDeleted, []);
     const kept = yield* countIn("submissions", "id", id);
     assert.strictEqual(kept, 1);
     const reread = yield* call(
@@ -812,5 +816,64 @@ it.live("enforces admin role in the retention D1 adapter past route authorizatio
       admin,
     ).pipe(Effect.flatMap(json));
     assert.deepEqual(reread, { accepted: null, quarantine: null });
+  }),
+);
+
+it.live("deletes multiple submissions in one transaction and ignores other organizations", () =>
+  Effect.gen(function* () {
+    const admin = yield* signIn;
+    const own = yield* createInbox("Bulk delete primary", admin);
+    const other = yield* createInbox("Bulk delete secondary", admin);
+    const [first, second, kept] = yield* seed(own.id, own.forms[0]?.publicId ?? "", [
+      { fields: { message: "Delete first" }, receivedAt: 10, status: "archived" },
+      { fields: { message: "Delete second" }, receivedAt: 20, status: "quarantined" },
+      { fields: { message: "Keep third" }, receivedAt: 30, status: "archived" },
+    ]);
+    const [foreign] = yield* seed(other.id, other.forms[0]?.publicId ?? "", [
+      { fields: { message: "Foreign message" }, receivedAt: 40, status: "archived" },
+    ]);
+    if (
+      first === undefined ||
+      second === undefined ||
+      kept === undefined ||
+      foreign === undefined
+    ) {
+      return assert.fail("Expected seeded submissions");
+    }
+
+    const bulkPath = `/api/organizations/${own.id}/submission-deletions`;
+    const missingId = "73123ee4-40bf-4c5f-b8ff-1d56cdaa7698";
+    const response = yield* call(
+      "POST",
+      bulkPath,
+      { submissionIds: [first, second, foreign, missingId] },
+      admin,
+    );
+    assert.strictEqual(response.status, 200);
+    const body = yield* json(response).pipe(Effect.flatMap(readBulkDeletion));
+    assert.deepEqual(body.deleted.toSorted(), [first, second].toSorted());
+
+    const remainingOwn = yield* listed(own.id, "", admin);
+    assert.deepEqual(idsOf(remainingOwn), [kept]);
+    const remainingOther = yield* listed(other.id, "", admin);
+    assert.deepEqual(idsOf(remainingOther), [foreign]);
+
+    const logged = yield* Effect.promise(() =>
+      env.DB.prepare(
+        "SELECT submission_id, cause FROM submission_deletions WHERE organization_id = ? ORDER BY submission_id",
+      )
+        .bind(own.id)
+        .all(),
+    );
+    assert.deepEqual(
+      logged.results,
+      [first, second].toSorted().map((submissionId) => ({
+        submission_id: submissionId,
+        cause: "request",
+      })),
+    );
+
+    const emptyBatch = yield* call("POST", bulkPath, { submissionIds: [] }, admin);
+    assert.strictEqual(emptyBatch.status, 400);
   }),
 );

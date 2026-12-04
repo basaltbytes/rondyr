@@ -1478,6 +1478,25 @@ test("mark messages read and unread, select a range, then archive and delete the
   await page.reload();
   await expect(list.getByText(unread, { exact: true })).toHaveCount(4);
 
+  // Visit Archived while empty so its list enters the 30s query cache before archiving.
+  await folderLink(page, t("inbox.folders.archived")).click();
+  await expect(list.getByText(t("inbox.list.empty.archived.title"))).toBeVisible();
+  await folderLink(page, t("inbox.folders.quarantined")).click();
+  await expect(boxes).toHaveCount(4);
+
+  // Clicking the center and top-left of the checkbox circle on an unread message must select it
+  // (the invisible unread dot must never intercept clicks).
+  const firstRow = list.getByRole("listitem").first();
+  await firstRow.hover();
+  const firstBox = firstRow.getByRole("checkbox");
+  const boxRect = await firstBox.boundingBox();
+  if (boxRect === null) throw new Error("Expected checkbox bounding box");
+  // The circle sits at x = 11..29, y = 14..32 inside the gutter; click its top-left and center.
+  await page.mouse.click(boxRect.x + 15, boxRect.y + 18);
+  await expect(firstBox).toBeChecked();
+  await page.mouse.click(boxRect.x + 20, boxRect.y + 23);
+  await expect(firstBox).not.toBeChecked();
+
   // A click, then Shift and a click, select the range between the two.
   await boxes.first().click();
   await boxes.last().click({ modifiers: ["Shift"] });
@@ -1536,6 +1555,75 @@ test("mark messages read and unread, select a range, then archive and delete the
   await folderLink(page, t("inbox.folders.archived")).click();
   await expect(boxes).toHaveCount(3);
   await expect(list.getByText(unread, { exact: true })).toHaveCount(0);
+});
+
+test("archiving a full page loads the next page and Archived shows them without refreshing", async ({
+  dashboard: page,
+}) => {
+  await createOrganization(page);
+  await openForm(page, formName);
+  const settings = settingsFor(page, formName);
+  const honeypot = settings.getByRole("textbox", { name: t("inbox.forms.honeypot.name") });
+  await honeypot.fill(externalSite.honeypotField);
+  await honeypot.press("Enter");
+  await expect(savedMark(settings)).toBeVisible();
+  const endpoint = await publicFormUrl(page, formName);
+
+  // Use a server intake API token so 26 submissions are not throttled by the 5/min visitor cap.
+  await openSettings(page, t("inbox.sections.apiTokens"));
+  await page.getByRole("textbox", { name: t("inbox.apiTokens.name") }).fill("Bulk page test");
+  await page.getByRole("button", { name: t("inbox.apiTokens.create"), exact: true }).click();
+  const secret = page.getByText(/^rdr_[A-Za-z0-9_-]{43}$/u);
+  await expect(secret).toBeVisible();
+  const token = await secret.innerText();
+  await leaveSettings(page);
+
+  // Send 26 quarantined messages (25 fill page 1, 1 sits on page 2).
+  for (let index = 1; index <= 26; index += 1) {
+    const posted = await page.request.post(endpoint.href, {
+      headers: { authorization: `Bearer ${token}` },
+      data: {
+        name: `Visitor ${index}`,
+        message: `Page test message ${index}`,
+        [externalSite.honeypotField]: "bot",
+      },
+    });
+    expect(posted.status()).toBe(202);
+  }
+
+  // Visit Archived while empty so its empty list is cached before archiving.
+  await folderLink(page, t("inbox.folders.archived")).click();
+  const list = page.getByRole("region", { name: t("inbox.list.label") });
+  await expect(list.getByText(t("inbox.list.empty.archived.title"))).toBeVisible();
+
+  await folderLink(page, t("inbox.folders.quarantined")).click();
+  const boxes = list.getByRole("checkbox");
+  await expect(async () => {
+    await list.getByRole("button", { name: t("common.refresh"), exact: true }).click();
+    await expect(boxes).toHaveCount(25, { timeout: 500 });
+  }).toPass({ timeout: 15_000 });
+  await expect(list.getByRole("button", { name: t("inbox.list.more"), exact: true })).toBeVisible();
+
+  // Select every message on page 1 and archive them in batches.
+  await boxes.first().click();
+  const bar = list.getByRole("toolbar", { name: t("inbox.list.selection.label"), exact: true });
+  await bar.getByRole("button", { name: t("inbox.list.selection.allLabel"), exact: true }).click();
+  await expect(bar.getByText(t("inbox.list.selection.count", { count: 25 }))).toBeVisible();
+  await bar.getByRole("button", { name: t("inbox.reader.archive"), exact: true }).click();
+
+  await expect(list.getByRole("status")).toContainText(
+    t("inbox.list.selection.archived", { count: 25 }),
+  );
+  // The remaining message from page 2 loads automatically instead of showing an empty state.
+  await expect(boxes).toHaveCount(1);
+  await expect(list.getByText(t("inbox.list.empty.quarantined.title"))).toHaveCount(0);
+  await expect(list.getByRole("button", { name: t("inbox.list.more"), exact: true })).toHaveCount(
+    0,
+  );
+
+  // Opening Archived shows the newly archived messages immediately without clicking Refresh.
+  await folderLink(page, t("inbox.folders.archived")).click();
+  await expect(boxes).toHaveCount(25);
 });
 
 test("explain a server error in place of the dashboard, and show the dashboard after a new try", async ({

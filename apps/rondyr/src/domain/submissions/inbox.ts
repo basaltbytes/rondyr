@@ -123,4 +123,42 @@ export const ReadStateChange = Schema.Struct({
   read: Schema.Boolean,
 });
 
+/**
+ * The most messages that one request approves or archives. Kept small enough that
+ * Durable Object commands and projection catch-up stay within Cloudflare Workers'
+ * per-request subrequest budget even on the Free plan.
+ */
+export const maxBulkReview = 10;
+
+/** Accepts or archives several quarantined messages in one request. */
+export const BulkReview = Schema.Struct({
+  submissionIds: Schema.Array(SubmissionId).check(
+    Schema.isMinLength(1),
+    Schema.isMaxLength(maxBulkReview),
+  ),
+  decision: Schema.Literals(["approve", "dismiss"]),
+});
+
+/** Which messages of a bulk review were decided, and which could not be. */
+export const BulkReviewResult = Schema.Struct({
+  applied: Schema.Array(SubmissionId),
+  failed: Schema.Array(SubmissionId),
+});
+
+/** The most messages that one request deletes for good. */
+export const maxBulkDelete = 200;
+
+/** Deletes several messages of an organization in one transaction. */
+export const BulkDeletion = Schema.Struct({
+  submissionIds: Schema.Array(SubmissionId).check(
+    Schema.isMinLength(1),
+    Schema.isMaxLength(maxBulkDelete),
+  ),
+});
+
+/** Which messages of a bulk deletion existed and were deleted. */
+export const BulkDeletionResult = Schema.Struct({
+  deleted: Schema.Array(SubmissionId),
+});
+
 export const InboxOrganization = Schema.Struct({ id: OrganizationId, name: Schema.String });
