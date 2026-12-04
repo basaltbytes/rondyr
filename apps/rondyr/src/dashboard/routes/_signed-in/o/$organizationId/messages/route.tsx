@@ -57,6 +57,7 @@ function Messages() {
             replace,
           })
         }
+        onClose={() => void navigate({ to: "/o/$organizationId/messages", search, replace: true })}
       />
       <section
         aria-label={t("inbox.reader.label")}

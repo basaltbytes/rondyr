@@ -267,6 +267,9 @@ export const submissions = sqliteTable(
     priorSameContent: integer("prior_same_content").notNull().default(0),
     // The Idempotency-Key of a server intake, unique per form. It lives as long as the submission.
     idempotencyKey: text("idempotency_key"),
+    // When a member first opened the message or marked it read, or NULL while it is unread.
+    // The whole organization shares it.
+    readAt: integer("read_at"),
   },
   (table) => [
     index("submissions_inbox_idx").on(table.organizationId, table.receivedAt, table.id),

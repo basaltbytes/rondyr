@@ -12,6 +12,7 @@ import {
   InboxEntry,
   InboxPage,
   InboxRow,
+  maxReadStateChange,
   OrganizationCounts,
   SubmissionDetail,
   SubmissionStatus,
@@ -254,22 +255,167 @@ export async function deleteMessage(organizationId: string, submissionId: string
   }
 }
 
+/** Takes a deleted message out of the cached lists and counts. */
+function applyDeletion(client: QueryClient, organizationId: string, message: DecidedFrom) {
+  changeLists(client, organizationId, (entries) =>
+    entries.filter((entry) => entry.submissionId !== message.submissionId),
+  );
+  client.setQueryData(messageCountsQuery(organizationId).queryKey, (counts) =>
+    counts === undefined
+      ? undefined
+      : countsAfterRemoval(counts, message.formPublicId, message.status),
+  );
+  client.removeQueries({
+    queryKey: messageQuery(organizationId, message.submissionId).queryKey,
+  });
+}
+
 /** Deletes a message, then takes it out of the cached lists and counts. */
 export function deleteMessageMutation(organizationId: string) {
   return mutationOptions({
     mutationFn: (message: DecidedFrom) => deleteMessage(organizationId, message.submissionId),
-    onSuccess: (_deleted, message, _context, { client }) => {
-      changeLists(client, organizationId, (entries) =>
-        entries.filter((entry) => entry.submissionId !== message.submissionId),
-      );
-      client.setQueryData(messageCountsQuery(organizationId).queryKey, (counts) =>
-        counts === undefined
-          ? undefined
-          : countsAfterRemoval(counts, message.formPublicId, message.status),
-      );
-      client.removeQueries({
-        queryKey: messageQuery(organizationId, message.submissionId).queryKey,
-      });
-    },
+    onSuccess: (_deleted, message, _context, { client }) =>
+      applyDeletion(client, organizationId, message),
   });
+}
+
+/** How many messages of a selection an action changed, and how many it could not. */
+export interface BulkResult {
+  readonly done: number;
+  readonly failed: number;
+}
+
+/** The requests of a selection that run at the same time. */
+const bulkConcurrency = 4;
+
+/**
+ * Runs an action on each message of a selection, a few at a time. Each message is its
+ * own request, so one that fails, such as a message another member decided first,
+ * leaves the others done. After a failure the lists and the counts are read again.
+ */
+async function forEachMessage(
+  client: QueryClient,
+  organizationId: string,
+  messages: ReadonlyArray<DecidedFrom>,
+  run: (message: DecidedFrom) => Promise<void>,
+): Promise<BulkResult> {
+  let done = 0;
+  for (let start = 0; start < messages.length; start += bulkConcurrency) {
+    const results = await Promise.allSettled(
+      messages.slice(start, start + bulkConcurrency).map(run),
+    );
+    done += results.filter(({ status }) => status === "fulfilled").length;
+  }
+  const failed = messages.length - done;
+  if (failed > 0) await refreshMessages(client, organizationId).catch(() => undefined);
+  return { done, failed };
+}
+
+/** Accepts or archives every message of a selection. */
+export function reviewMessages(
+  client: QueryClient,
+  organizationId: string,
+  messages: ReadonlyArray<DecidedFrom>,
+  decision: "approve" | "dismiss",
+) {
+  return forEachMessage(client, organizationId, messages, async (message) => {
+    const updated = await reviewMessage(organizationId, message.submissionId, decision);
+    applyDecision(client, organizationId, message, updated);
+  });
+}
+
+/** Deletes every message of a selection, for good. */
+export function deleteMessages(
+  client: QueryClient,
+  organizationId: string,
+  messages: ReadonlyArray<DecidedFrom>,
+) {
+  return forEachMessage(client, organizationId, messages, async (message) => {
+    await deleteMessage(organizationId, message.submissionId);
+    applyDeletion(client, organizationId, message);
+  });
+}
+
+/** Marks messages read or unread for the whole organization. */
+export async function setReadState(
+  organizationId: string,
+  submissionIds: ReadonlyArray<string>,
+  read: boolean,
+) {
+  for (let start = 0; start < submissionIds.length; start += maxReadStateChange) {
+    await request(organizationPath(organizationId, "submission-read-state"), {
+      method: "POST",
+      json: { submissionIds: submissionIds.slice(start, start + maxReadStateChange), read },
+    });
+  }
+}
+
+/** Shows messages as read or unread in the cached lists and in the cached messages. */
+function applyReadState(
+  client: QueryClient,
+  organizationId: string,
+  submissionIds: ReadonlyArray<string>,
+  read: boolean,
+) {
+  const changed = new Set(submissionIds);
+  changeLists(client, organizationId, (entries) =>
+    entries.map((entry) =>
+      changed.has(entry.submissionId) && entry.read !== read ? { ...entry, read } : entry,
+    ),
+  );
+  for (const submissionId of submissionIds) {
+    client.setQueryData(messageQuery(organizationId, submissionId).queryKey, (message) =>
+      message === undefined ? undefined : { ...message, read },
+    );
+  }
+}
+
+/**
+ * Marks messages read or unread. The lists show it at once; if the API refuses, they
+ * are read again.
+ */
+export function readStateMutation(organizationId: string) {
+  return mutationOptions({
+    mutationFn: ({
+      submissionIds,
+      read,
+    }: {
+      submissionIds: ReadonlyArray<string>;
+      read: boolean;
+    }) => setReadState(organizationId, submissionIds, read),
+    onMutate: ({ submissionIds, read }, { client }) =>
+      applyReadState(client, organizationId, submissionIds, read),
+    onError: (_cause, _change, _result, { client }) =>
+      client.invalidateQueries({ queryKey: messagesKey(organizationId) }),
+  });
+}
+
+/** The message that the reader shows, so staying on it does not mark it read twice. */
+let opened: string | null = null;
+
+/**
+ * A message opens in the reader: it is read from now on, for the whole organization.
+ * A message that was marked unread while it is open stays unread until it opens again.
+ */
+export function messageOpened(client: QueryClient, organizationId: string, submissionId: string) {
+  if (opened === submissionId) return;
+  opened = submissionId;
+  const known =
+    client.getQueryData(messageQuery(organizationId, submissionId).queryKey)?.read ??
+    client
+      .getQueriesData<Pages>({ queryKey: listsKey(organizationId) })
+      .flatMap(([, pages]) => pages?.pages ?? [])
+      .flatMap(({ entries }) => entries)
+      .find((entry) => entry.submissionId === submissionId)?.read;
+  if (known === true) return;
+  applyReadState(client, organizationId, [submissionId], true);
+  void setReadState(organizationId, [submissionId], true)
+    // The message itself may have arrived from the API, still unread, in the meantime.
+    .then(() => applyReadState(client, organizationId, [submissionId], true))
+    .catch(() => undefined);
+}
+
+/** The reader closed. */
+export function messageClosed() {
+  opened = null;
 }

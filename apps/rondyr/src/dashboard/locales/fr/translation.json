@@ -584,6 +584,41 @@
         "jsonl": "JSON Lines",
         "jsonlAbout": "Un objet JSON par message, avec tous ses champs.",
         "limit": "La liste telle qu’elle est filtrée ici, jusqu’aux 10 000 messages les plus récents."
+      },
+      "unread": "Non lu",
+      "selection": {
+        "label": "Sélection",
+        "select": "Sélectionner le message de {{sender}}",
+        "count_one": "{{count}} sélectionné",
+        "count_many": "{{count}} sélectionnés",
+        "count_other": "{{count}} sélectionnés",
+        "all": "Tout",
+        "allLabel": "Sélectionner tous les messages de la liste",
+        "clear": "Quitter la sélection",
+        "markRead": "Marquer comme lu",
+        "markUnread": "Marquer comme non lu",
+        "working": "Application…",
+        "dismiss": "Fermer",
+        "accepted_one": "{{count}} message accepté et envoyé",
+        "accepted_many": "{{count}} messages acceptés et envoyés",
+        "accepted_other": "{{count}} messages acceptés et envoyés",
+        "archived_one": "{{count}} message archivé",
+        "archived_many": "{{count}} messages archivés",
+        "archived_other": "{{count}} messages archivés",
+        "deleted_one": "{{count}} message supprimé",
+        "deleted_many": "{{count}} messages supprimés",
+        "deleted_other": "{{count}} messages supprimés",
+        "failed_one": "{{count}} message n’a pas pu être modifié. La liste a été relue.",
+        "failed_many": "{{count}} messages n’ont pas pu être modifiés. La liste a été relue.",
+        "failed_other": "{{count}} messages n’ont pas pu être modifiés. La liste a été relue.",
+        "delete": {
+          "action": "Supprimer les messages sélectionnés",
+          "title_one": "Supprimer {{count}} message ?",
+          "title_many": "Supprimer {{count}} messages ?",
+          "title_other": "Supprimer {{count}} messages ?",
+          "description": "Les messages, leurs livraisons et leurs tentatives sont supprimés définitivement. Rondyr ne garde qu’une ligne indiquant qui a supprimé quel message et quand.",
+          "failed": "Les messages n’ont pas pu être supprimés. Réessayez."
+        }
       }
     },
     "reader": {
@@ -622,7 +657,8 @@
         "deleting": "Suppression…",
         "failed": "Le message n’a pas pu être supprimé. Réessayez."
       },
-      "loadFailed": "Impossible de charger ce message."
+      "loadFailed": "Impossible de charger ce message.",
+      "markUnread": "Marquer comme non lu"
     },
     "deliveries": {
       "title": "Livraisons",

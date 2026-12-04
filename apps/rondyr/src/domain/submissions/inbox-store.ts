@@ -48,5 +48,15 @@ export class InboxStore extends Context.Service<
       organizationId: OrganizationId,
       submissionId: SubmissionId,
     ) => Effect.Effect<typeof SubmissionDetail.Type, InboxUnavailable | SubmissionNotFound>;
+    /**
+     * Marks messages of the organization read at `at`, or unread again. A message that
+     * is already read keeps the time it was first read.
+     */
+    readonly markRead: (
+      organizationId: OrganizationId,
+      submissionIds: ReadonlyArray<SubmissionId>,
+      read: boolean,
+      at: number,
+    ) => Effect.Effect<void, InboxUnavailable>;
   }
 >()("rondyr/domain/submissions/inbox-store/InboxStore") {}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { MessageReader, MessageReaderSkeleton } from "~/features/messages/message-reader";
 import type { ReaderPanelName } from "~/features/messages/reader-panels";
 import { deliveriesQuery } from "~/lib/api/deliveries";
-import { messageListQuery, messageQuery } from "~/lib/api/messages";
+import { messageClosed, messageListQuery, messageOpened, messageQuery } from "~/lib/api/messages";
 import { statusOf } from "~/lib/api/request";
 import { useOrganization } from "~/routes/-layout/organization-context";
 
@@ -37,6 +37,13 @@ export const Route = createFileRoute("/_signed-in/o/$organizationId/messages/$su
       if (statusOf(cause) === 404) throw notFound();
     });
   },
+  // Opening a message reads it. The loader also runs when a link is only pointed at.
+  onEnter: ({ context, params }) =>
+    messageOpened(context.queryClient, params.organizationId, params.submissionId),
+  // The route stays while the reader goes from a message to the next one.
+  onStay: ({ context, params }) =>
+    messageOpened(context.queryClient, params.organizationId, params.submissionId),
+  onLeave: messageClosed,
   component: OpenMessage,
 });
 

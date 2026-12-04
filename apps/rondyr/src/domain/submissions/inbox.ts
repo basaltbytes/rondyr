@@ -24,6 +24,8 @@ export const InboxRow = Schema.Struct({
   status: SubmissionStatus,
   reason: Schema.NullOr(QuarantineReason),
   label: Schema.NullOr(SubmissionLabel),
+  /** Whether a member opened the message or marked it read. The organization shares it. */
+  read: Schema.Boolean,
 });
 
 export const SubmissionDetail = InboxRow.mapFields((fields) => ({
@@ -107,6 +109,18 @@ export const InboxFilter = Schema.Struct({
     Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(128)),
   ),
   search: Schema.optionalKey(SearchText),
+});
+
+/** The most messages that one request marks read or unread. */
+export const maxReadStateChange = 200;
+
+/** Marks messages read, or unread again. A message of another organization is left as it is. */
+export const ReadStateChange = Schema.Struct({
+  submissionIds: Schema.Array(SubmissionId).check(
+    Schema.isMinLength(1),
+    Schema.isMaxLength(maxReadStateChange),
+  ),
+  read: Schema.Boolean,
 });
 
 export const InboxOrganization = Schema.Struct({ id: OrganizationId, name: Schema.String });

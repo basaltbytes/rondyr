@@ -14,6 +14,9 @@ export const submissionsPath = `${inbox}/submissions`;
 
 export const countsPath = `${inbox}/submission-counts`;
 
+/** Marks messages read or unread. A session route: an API token gets `403`. */
+export const readStatePath = `${inbox}/submission-read-state`;
+
 export const detailPath = `${submissionsPath}/:submissionId`;
 
 export const decisionPath = `${detailPath}/:decision`;

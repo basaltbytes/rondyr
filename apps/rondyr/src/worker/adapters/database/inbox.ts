@@ -27,8 +27,11 @@ const encodeEventDetail = Schema.encodeEffect(Schema.fromJsonString(SubmissionEv
 
 const StoredListRow = InboxRow.mapFields((fields) => ({
   ...fields,
+  // SQLite has no boolean: the column is NULL or not.
+  read: Schema.Literals([0, 1]),
   fields: Schema.fromJsonString(SubmissionFields),
 }));
+const encodeIds = Schema.encodeEffect(Schema.fromJsonString(Schema.Array(SubmissionId)));
 const StoredDetailRow = StoredListRow.mapFields((fields) => ({
   ...fields,
   intakeChecks: Schema.NullOr(Schema.fromJsonString(IntakeVerification)),
@@ -65,7 +68,8 @@ const inboxUnavailable = () => InboxUnavailable.make();
 const columns = `
   s.id AS submissionId, s.organization_id AS organizationId, s.form_id AS formId,
   f.public_id AS formPublicId, f.name AS formName, s.received_at AS receivedAt,
-  COALESCE(i.status, 'received') AS status, i.reason AS reason, i.label AS label
+  COALESCE(i.status, 'received') AS status, i.reason AS reason, i.label AS label,
+  s.read_at IS NOT NULL AS read
 `;
 const tables = `
   FROM submissions s JOIN forms f ON f.id = s.form_id
@@ -165,9 +169,11 @@ export const inboxStoreLive = Layer.succeed(InboxStore, {
           .all(),
       );
       const decoded = yield* decodeRows(rows.results);
-      const entries = decoded
-        .slice(0, take)
-        .map(({ fields, ...row }) => ({ ...row, preview: previewFields(fields) }));
+      const entries = decoded.slice(0, take).map(({ fields, read, ...row }) => ({
+        ...row,
+        read: read === 1,
+        preview: previewFields(fields),
+      }));
       const last = entries.at(-1);
       return {
         entries,
@@ -263,10 +269,12 @@ export const inboxStoreLive = Layer.succeed(InboxStore, {
       publicationCount,
       stuckAt,
       intakeTrace,
+      read,
       ...base
     } = decoded;
     return {
       ...base,
+      read: read === 1,
       verification: {
         intake: intakeChecks,
         intakeReason,
@@ -286,4 +294,18 @@ export const inboxStoreLive = Layer.succeed(InboxStore, {
       },
     };
   }),
+  markRead: Effect.fn("Inbox.markRead")(function* (organizationId, submissionIds, read, at) {
+    const db = yield* database;
+    const ids = yield* encodeIds(submissionIds).pipe(Effect.orDie);
+    yield* d1(() =>
+      db
+        .prepare(`
+      UPDATE submissions
+      SET read_at = CASE WHEN ?1 = 1 THEN COALESCE(read_at, ?2) ELSE NULL END
+      WHERE organization_id = ?3 AND id IN (SELECT value FROM json_each(?4))
+    `)
+        .bind(Number(read), at, organizationId, ids)
+        .run(),
+    );
+  }, Effect.mapError(inboxUnavailable)),
 });
