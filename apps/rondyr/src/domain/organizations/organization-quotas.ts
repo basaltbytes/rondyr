@@ -6,9 +6,13 @@ export const defaultDailySubmissions = 2_000;
 
 export const defaultDailyClassifications = 1_000;
 
+export const defaultDailyAutoReplies = 100;
+
 export const maxDailySubmissions = 100_000;
 
 export const maxDailyClassifications = 100_000;
+
+export const maxDailyAutoReplies = 100_000;
 
 /**
  * The intake reasons that mark a submission as junk. Junk has its own daily
@@ -28,8 +32,17 @@ export const DailyQuotas = Schema.Struct({
   classifications: Schema.Int.check(
     Schema.isBetween({ minimum: 0, maximum: maxDailyClassifications }),
   ),
+  autoReplies: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: maxDailyAutoReplies })),
 });
 export type DailyQuotas = typeof DailyQuotas.Type;
+
+/** Input for updating daily quotas; omitting `autoReplies` keeps the stored limit. */
+export const SaveDailyQuotas = Schema.Struct({
+  submissions: DailyQuotas.fields.submissions,
+  classifications: DailyQuotas.fields.classifications,
+  autoReplies: Schema.optionalKey(DailyQuotas.fields.autoReplies),
+});
+export type SaveDailyQuotas = typeof SaveDailyQuotas.Type;
 
 /**
  * The outcome of reserving one classification for an organization's current
@@ -44,5 +57,10 @@ const Used = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0));
 export const DailyUsage = Schema.Struct({
   day: Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u)),
   limits: DailyQuotas,
-  used: Schema.Struct({ submissions: Used, classifications: Used, junk: Used }),
+  used: Schema.Struct({
+    submissions: Used,
+    classifications: Used,
+    junk: Used,
+    autoReplies: Used,
+  }),
 });

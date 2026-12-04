@@ -8,6 +8,7 @@ import { TestClock } from "effect/testing";
 import { testSecretsKey } from "../../../tests/integration/auth-fixture.ts";
 import { confirmRecipients } from "../../../tests/integration/recipient-fixture.ts";
 import { secretCipherLayer } from "../adapters/crypto/secret-cipher.ts";
+import { autoRepliesLive } from "../adapters/database/auto-replies.ts";
 import { deliveryStoreLive } from "../adapters/database/delivery-store.ts";
 import { notificationTargetsLive } from "../adapters/database/notification-targets.ts";
 import { recipientConfirmationsLive } from "../adapters/database/recipient-confirmations.ts";
@@ -88,7 +89,9 @@ function services(email: EmailEnvironment) {
     stored,
     deliverySchedulerLive.pipe(Layer.provide(stored)),
     Layer.mergeAll(notificationProvidersLive, notificationTargetsLive).pipe(
-      Layer.provide(Layer.mergeAll(cipher, emailSender, recipientConfirmationsLive)),
+      Layer.provide(
+        Layer.mergeAll(cipher, emailSender, recipientConfirmationsLive, autoRepliesLive),
+      ),
     ),
     Layer.succeed(FetchHttpClient.Fetch, outboundFetch),
   );

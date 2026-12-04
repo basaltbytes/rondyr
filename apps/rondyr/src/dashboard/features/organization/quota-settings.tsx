@@ -3,6 +3,7 @@ import { useActionState, useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
+  maxDailyAutoReplies,
   maxDailyClassifications,
   maxDailySubmissions,
 } from "@rondyr/organizations/organization-quotas";
@@ -29,6 +30,7 @@ function QuotaForm({ organizationId, usage }: QuotaFormProps) {
         await saveQuotas({
           submissions: Number(data.get("submissions")),
           classifications: Number(data.get("classifications")),
+          autoReplies: Number(data.get("autoReplies")),
         });
         return "saved";
       } catch {
@@ -73,6 +75,22 @@ function QuotaForm({ organizationId, usage }: QuotaFormProps) {
           min={0}
           max={maxDailyClassifications}
           defaultValue={usage.limits.classifications}
+          readOnly={saving}
+          required
+        />
+        <TextField
+          key={`autoReplies:${usage.limits.autoReplies}`}
+          label={t("inbox.quotas.autoReplies")}
+          hint={t("inbox.quotas.used", {
+            used: number.format(usage.used.autoReplies),
+            limit: number.format(usage.limits.autoReplies),
+          })}
+          name="autoReplies"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          max={maxDailyAutoReplies}
+          defaultValue={usage.limits.autoReplies}
           readOnly={saving}
           required
         />

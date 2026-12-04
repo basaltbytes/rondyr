@@ -57,9 +57,11 @@ export function cloudflareTransport(binding: SendEmail) {
           from: message.from,
           to: [...message.to],
           subject: message.subject,
-          html: message.html,
+          ...(message.html !== undefined && { html: message.html }),
           text: message.text,
           ...(Option.isSome(message.replyTo) && { replyTo: message.replyTo.value }),
+          ...(message.headers !== undefined &&
+            Object.keys(message.headers).length > 0 && { headers: { ...message.headers } }),
         }),
       catch: (error) => {
         const decoded = decodeError(error);

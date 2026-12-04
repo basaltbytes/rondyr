@@ -8,6 +8,7 @@ import {
   summarize,
   type AttemptOutcome,
 } from "../../domain/deliveries/delivery.ts";
+import type { EmailAddress } from "../../domain/deliveries/email.ts";
 import type { TargetTestResult } from "../../domain/deliveries/history.ts";
 import {
   DeliveriesUnavailable,
@@ -130,7 +131,7 @@ export const retryDelivery = Effect.fn("Deliveries.retry")(function* (delivery: 
  * the test has its own new ID and no delivery.
  */
 export const sendTestNotification = Effect.fn("Deliveries.sendTest")(function* (
-  testable: TestableTarget,
+  testable: TestableTarget & { readonly recipient?: EmailAddress },
 ) {
   const provider = yield* NotificationProvider;
   const testId = DeliveryId.make(SecureRandom.uuidV4Unsafe());
@@ -181,6 +182,8 @@ const attemptDelivery = Effect.fnUntraced(function* (message: Message) {
       target: attempt.target,
       submission: attempt.submission,
       fields: attempt.fields,
+      renderSnapshot: attempt.renderSnapshot,
+      autoReplyScheduled: attempt.autoReplyScheduled,
     })
     .pipe(
       Effect.timeoutOrElse({ duration: providerTimeout, orElse: () => Effect.fail(timedOut()) }),

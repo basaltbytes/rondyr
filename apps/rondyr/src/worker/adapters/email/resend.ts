@@ -10,9 +10,10 @@ const ResendEmail = Schema.Struct({
   from: Schema.String,
   to: Schema.Array(Schema.String),
   subject: Schema.String,
-  html: Schema.String,
+  html: Schema.optionalKey(Schema.String),
   text: Schema.String,
   reply_to: Schema.optionalKey(Schema.Array(Schema.String)),
+  headers: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
 });
 const encodeEmail = Schema.encodeEffect(Schema.fromJsonString(ResendEmail));
 
@@ -23,17 +24,16 @@ const ResendError = Schema.Struct({
 const decodeError = Schema.decodeUnknownEffect(ResendError);
 
 function body(message: EmailMessage): typeof ResendEmail.Type {
-  const email = {
+  return {
     from: message.from,
     to: message.to,
     subject: message.subject,
-    html: message.html,
+    ...(message.html !== undefined && { html: message.html }),
     text: message.text,
+    ...(Option.isSome(message.replyTo) && { reply_to: [message.replyTo.value] }),
+    ...(message.headers !== undefined &&
+      Object.keys(message.headers).length > 0 && { headers: { ...message.headers } }),
   };
-  return Option.match(message.replyTo, {
-    onNone: () => email,
-    onSome: (address) => ({ ...email, reply_to: [address] }),
-  });
 }
 
 // https://resend.com/docs/api-reference/errors: 429 is a rate limit or a quota,

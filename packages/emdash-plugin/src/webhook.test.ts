@@ -255,7 +255,7 @@ const options = { url: "https://rondyr.example.com" };
 const token = `rdr_${"T".repeat(43)}`;
 
 /** A message sent from the French form: its field names are the French form's. */
-function frenchMessage(receivedAt = sentAt) {
+function frenchMessage(receivedAt = sentAt, extra: { readonly autoReplyScheduled?: boolean } = {}) {
   return encoder.encode(
     JSON.stringify({
       version: 1,
@@ -267,6 +267,7 @@ function frenchMessage(receivedAt = sentAt) {
         fields: { nom: "Ada", courriel: "ada@example.com", message: "Reste-t-il de la place ?" },
       },
       form: { id: "rondyr-contact", name: "Rondyr contact" },
+      ...extra,
     }),
   );
 }
@@ -584,6 +585,30 @@ describe("receiveWebhook with an auto-reply held for the message", () => {
     expect(await attempt({ ...single.host, http }, options, token, held, () => later)).toBe("sent");
     expect(await single.deliver(frenchMessage(), later)).toEqual({ status: 200, emailed: 2 });
     expect(single.sent.map(({ to }) => to)).toEqual(["equipe@example.com", "ada@example.com"]);
+  });
+
+  it("skips its own auto-reply when Rondyr reports autoReplyScheduled while still notifying admins", async () => {
+    const shared = await bilingualSite({ en: ["team@example.com"], fr: ["equipe@example.com"] });
+    await shared.store.putOrigin(submissionId, {
+      formSlug: "contact-fr",
+      recordedAt: now,
+      autoReply,
+    });
+    expect(await shared.deliver(frenchMessage(sentAt, { autoReplyScheduled: true }))).toEqual({
+      status: 200,
+      emailed: 1,
+    });
+    expect(shared.sent.map(({ to }) => to)).toEqual(["equipe@example.com"]);
+    expect(shared.lines).toEqual([
+      {
+        level: "info",
+        message: "Skipped EmDash auto-reply because Rondyr scheduled one",
+        data: { deliveryId },
+      },
+    ]);
+    const saved = await shared.store.delivery(deliveryId);
+    expect(saved?.value.autoReplied).toBe(true);
+    expect(saved?.value.done).toBe(true);
   });
 });
 

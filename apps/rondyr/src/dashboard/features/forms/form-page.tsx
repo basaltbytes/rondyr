@@ -22,6 +22,7 @@ import { countsOfForm, totalOf } from "~/lib/folder-counts";
 import { AllowedOrigins } from "./allowed-origins.tsx";
 import { BlockedTerms } from "./blocked-terms.tsx";
 import { EmojiPicker, emojiOf } from "~/components/form-emoji";
+import { FormAutoReply } from "./form-auto-reply.tsx";
 import { CopyButton, Field, SavingInput } from "./form-field.tsx";
 import { attempt, FormFailureNote } from "./form-problems.tsx";
 import type { FormFailure } from "./form-problems.tsx";
@@ -305,6 +306,11 @@ export function FormPage({ organizationId, form, destinations }: FormPageProps) 
           />
           {destinations}
         </div>
+        <FormAutoReply
+          key={`auto-reply-${form.publicId}`}
+          organizationId={organizationId}
+          form={form}
+        />
       </section>
     </main>
   );

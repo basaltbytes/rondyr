@@ -85,6 +85,8 @@ export type NewDestination =
       readonly type: "email";
       readonly recipients: ReadonlyArray<string>;
       readonly language: EmailLanguage | undefined;
+      readonly subjectTemplate?: string | null;
+      readonly bodyTemplate?: string | null;
     }
   | { readonly type: "connector"; readonly draft: CreateConnectorTarget };
 
@@ -104,10 +106,13 @@ async function addDestination(
       return { target: issued.target, issued };
     }
     case "email": {
-      const json =
-        added.language === undefined
-          ? { type: "email", recipients: added.recipients }
-          : { type: "email", recipients: added.recipients, language: added.language };
+      const json = {
+        type: "email" as const,
+        recipients: added.recipients,
+        ...(added.language !== undefined && { language: added.language }),
+        ...(added.subjectTemplate !== undefined && { subjectTemplate: added.subjectTemplate }),
+        ...(added.bodyTemplate !== undefined && { bodyTemplate: added.bodyTemplate }),
+      };
       const target = await requestJson(path, EmailTarget, { method: "POST", json, refusal });
       return { target, issued: null };
     }
@@ -128,6 +133,8 @@ export type DestinationChange =
       readonly change: "recipients";
       readonly recipients: ReadonlyArray<string>;
       readonly language: EmailLanguage | undefined;
+      readonly subjectTemplate?: string | null;
+      readonly bodyTemplate?: string | null;
     }
   | { readonly change: "settings"; readonly draft: CreateConnectorTarget }
   | { readonly change: "active"; readonly active: boolean }
@@ -140,10 +147,12 @@ async function changeDestination(
 ): Promise<SavedDestination> {
   switch (change.change) {
     case "recipients": {
-      const json =
-        change.language === undefined
-          ? { recipients: change.recipients }
-          : { recipients: change.recipients, language: change.language };
+      const json = {
+        recipients: change.recipients,
+        ...(change.language !== undefined && { language: change.language }),
+        ...(change.subjectTemplate !== undefined && { subjectTemplate: change.subjectTemplate }),
+        ...(change.bodyTemplate !== undefined && { bodyTemplate: change.bodyTemplate }),
+      };
       const target = await requestJson(
         destination(organizationId, targetId, "recipients"),
         EmailTarget,

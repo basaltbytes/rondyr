@@ -7,6 +7,7 @@ import { TestClock } from "effect/testing";
 
 import { testSecretsKey } from "../../../tests/integration/auth-fixture.ts";
 import { secretCipherLayer } from "../adapters/crypto/secret-cipher.ts";
+import { autoRepliesLive } from "../adapters/database/auto-replies.ts";
 import { deliveryStoreLive } from "../adapters/database/delivery-store.ts";
 import { notificationTargetsLive } from "../adapters/database/notification-targets.ts";
 import { recipientConfirmationsLive } from "../adapters/database/recipient-confirmations.ts";
@@ -65,7 +66,7 @@ const services = Layer.mergeAll(
   stored,
   deliverySchedulerLive.pipe(Layer.provide(stored)),
   Layer.mergeAll(notificationProvidersLive, notificationTargetsLive).pipe(
-    Layer.provide(Layer.mergeAll(cipher, noEmail, recipientConfirmationsLive)),
+    Layer.provide(Layer.mergeAll(cipher, noEmail, recipientConfirmationsLive, autoRepliesLive)),
   ),
   Layer.succeed(FetchHttpClient.Fetch, receiverFetch),
 );

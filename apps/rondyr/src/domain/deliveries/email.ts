@@ -98,6 +98,10 @@ export const EmailTarget = Schema.Struct({
   recipients: EmailRecipients,
   /** The language of the emails that the recipients get. */
   language: EmailLanguage,
+  /** Optional custom plain-text subject template, or null to use the localized default. */
+  subjectTemplate: Schema.NullOr(Schema.String),
+  /** Optional custom plain-text body template, or null to use the localized default. */
+  bodyTemplate: Schema.NullOr(Schema.String),
   /**
    * Each recipient, `pending` until its owner confirms it for the organization.
    * Deliveries and tests go to the confirmed ones only.
@@ -111,15 +115,22 @@ export const EmailTarget = Schema.Struct({
 const RecipientsInput = Schema.Array(Schema.String.check(Schema.isMaxLength(512))).check(
   Schema.isMaxLength(100),
 );
+// Templates are checked by `parseEmailTemplate`, which gives the typed refusal reason.
+const SubjectTemplateInput = Schema.NullOr(Schema.String.check(Schema.isMaxLength(1_000)));
+const BodyTemplateInput = Schema.NullOr(Schema.String.check(Schema.isMaxLength(16_000)));
 
 export const CreateEmailTarget = Schema.Struct({
   type: Schema.Literal("email"),
   recipients: RecipientsInput,
   language: Schema.optionalKey(EmailLanguage),
+  subjectTemplate: Schema.optionalKey(SubjectTemplateInput),
+  bodyTemplate: Schema.optionalKey(BodyTemplateInput),
 });
 
-/** New recipients, and a new language when the request has one. */
+/** New recipients, and optional language or custom template updates. */
 export const ReplaceEmailRecipients = Schema.Struct({
   recipients: RecipientsInput,
   language: Schema.optionalKey(EmailLanguage),
+  subjectTemplate: Schema.optionalKey(SubjectTemplateInput),
+  bodyTemplate: Schema.optionalKey(BodyTemplateInput),
 });

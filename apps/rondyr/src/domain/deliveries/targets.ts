@@ -5,6 +5,7 @@ import {
   ConnectorTarget,
   CreateConnectorTarget,
 } from "./connectors/connector-target.ts";
+import { TemplateField, TemplateRefusalReason } from "./email-template.ts";
 import { CreateEmailTarget, EmailTarget, RecipientsRefusalReason } from "./email.ts";
 import { DestinationRefusalReason } from "./webhook-destination.ts";
 import { CreateWebhookTarget, WebhookTarget } from "./webhook.ts";
@@ -26,6 +27,11 @@ export const TargetRequestError = Schema.Union([
   Schema.Struct({
     error: Schema.Literal("recipients-refused"),
     reason: RecipientsRefusalReason,
+  }),
+  Schema.Struct({
+    error: Schema.Literal("template-refused"),
+    field: TemplateField,
+    reason: TemplateRefusalReason,
   }),
   ...ConnectorRefusal.members,
   Schema.Struct({ error: Schema.Literal("secrets-key-missing") }),

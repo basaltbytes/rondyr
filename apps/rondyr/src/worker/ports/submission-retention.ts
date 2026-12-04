@@ -60,5 +60,7 @@ export class SubmissionRetention extends Context.Service<
       now: number,
       limit: number,
     ) => Effect.Effect<number, StorageUnavailable>;
+    /** Delete `auto_reply_sends` rows older than 2 UTC days at `now`, and return how many. */
+    readonly purgeAutoReplySends: (now: number) => Effect.Effect<number, StorageUnavailable>;
   }
 >()("rondyr/worker/ports/submission-retention/SubmissionRetention") {}

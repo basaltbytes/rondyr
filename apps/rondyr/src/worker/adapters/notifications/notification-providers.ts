@@ -8,6 +8,7 @@ import {
   type TestNotification,
 } from "../../ports/notification-provider.ts";
 import { connectors } from "../../../domain/deliveries/connectors/catalog.ts";
+import { autoReplyProvider } from "./auto-reply-provider.ts";
 import { connectorProvider } from "./connector-provider.ts";
 import { emailProvider } from "./email-provider.ts";
 import { webhookProvider } from "./webhook-provider.ts";
@@ -50,11 +51,17 @@ export const notificationProvidersLive = Layer.effect(
   Effect.gen(function* () {
     const webhook = yield* webhookProvider;
     const email = yield* emailProvider;
+    const autoReply = yield* autoReplyProvider;
     const services = yield* Effect.forEach(connectors, (connector) =>
       Effect.map(connectorProvider(connector), (provider) => [connector.type, provider] as const),
     );
     return dispatch(
-      new Map<string, Provider>([["webhook", webhook], ["email", email], ...services]),
+      new Map<string, Provider>([
+        ["webhook", webhook],
+        ["email", email],
+        ["auto-reply", autoReply],
+        ...services,
+      ]),
     );
   }),
 ).pipe(Layer.provide(FetchHttpClient.layer));

@@ -627,7 +627,7 @@ it.live(
         Effect.flatMap(json),
         Effect.flatMap(readUsage),
       );
-      assert.deepEqual(usage.used, { submissions: 1, classifications: 0, junk: 3 });
+      assert.deepEqual(usage.used, { submissions: 1, classifications: 0, junk: 3, autoReplies: 0 });
     }),
   60_000,
 );

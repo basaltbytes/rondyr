@@ -56,4 +56,15 @@ export const purgeOnTheHour = Effect.fn("Retention.purgeOnTheHour")(function* (
   yield* purgeExpiredSubmissions(scheduledTime).pipe(
     Effect.catchCause(() => Effect.logError("Retention purge failed", { status: "failed" })),
   );
+  const retention = yield* SubmissionRetention;
+  yield* retention.purgeAutoReplySends(scheduledTime).pipe(
+    Effect.tap((count) =>
+      count > 0
+        ? Effect.logInfo("Retention purge deleted auto-reply quota records", { count })
+        : Effect.void,
+    ),
+    Effect.catchCause(() =>
+      Effect.logError("Auto-reply quota cleanup failed", { status: "failed" }),
+    ),
+  );
 });

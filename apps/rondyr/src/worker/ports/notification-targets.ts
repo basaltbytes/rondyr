@@ -46,6 +46,14 @@ export interface TestableTarget {
   readonly form: { readonly publicId: string; readonly name: string };
 }
 
+/** Optional custom plain-text templates for creating or updating an email destination. */
+export interface EmailTemplatePatch {
+  /** `undefined` keeps the stored value on update; `null` restores the localized default. */
+  readonly subjectTemplate?: string | null;
+  /** `undefined` keeps the stored value on update; `null` restores the localized default. */
+  readonly bodyTemplate?: string | null;
+}
+
 /** The destinations of the forms of the account's organizations. */
 export class NotificationTargets extends Context.Service<
   NotificationTargets,
@@ -77,15 +85,17 @@ export class NotificationTargets extends Context.Service<
       form: FormScope,
       recipients: EmailRecipients,
       language: EmailLanguage,
+      templates?: EmailTemplatePatch,
     ) => Effect.Effect<
       typeof EmailTarget.Type,
       TargetNotFound | EmailProviderMissing | StorageUnavailable
     >;
-    /** Replace the recipients of an email target, and its language when one is given. */
+    /** Replace the recipients of an email target, and its language or custom templates when given. */
     readonly replaceRecipients: (
       target: TargetScope,
       recipients: EmailRecipients,
       language: EmailLanguage | undefined,
+      templates?: EmailTemplatePatch,
     ) => Effect.Effect<typeof EmailTarget.Type, TargetNotFound | StorageUnavailable>;
     /** Create an active destination of a connector. Its secret settings are sealed. */
     readonly createConnector: (

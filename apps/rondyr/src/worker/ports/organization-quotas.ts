@@ -2,8 +2,8 @@ import { Context, Effect, Schema } from "effect";
 
 import type {
   ClassificationReservation,
-  DailyQuotas,
   DailyUsage,
+  SaveDailyQuotas,
 } from "../../domain/organizations/organization-quotas.ts";
 import type { OrganizationId } from "../../domain/submissions/submission.id.ts";
 import type { OrganizationScope } from "./organization-directory.ts";
@@ -22,7 +22,7 @@ export class OrganizationQuotas extends Context.Service<
     readonly usage: (scope: OrganizationScope) => Effect.Effect<typeof DailyUsage.Type, Failure>;
     readonly save: (
       scope: OrganizationScope,
-      limits: DailyQuotas,
+      limits: SaveDailyQuotas,
     ) => Effect.Effect<typeof DailyUsage.Type, Failure>;
     /**
      * Count one more classification for the organization's current UTC day if

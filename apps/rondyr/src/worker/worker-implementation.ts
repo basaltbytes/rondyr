@@ -15,6 +15,7 @@ import { submissionScreeningLive } from "./adapters/ai/submission-screening.ts";
 import { authenticationLive } from "./adapters/authentication/authentication.ts";
 import { secretCipherLive } from "./adapters/crypto/secret-cipher.ts";
 import { apiTokensLive } from "./adapters/database/api-tokens.ts";
+import { autoRepliesLive } from "./adapters/database/auto-replies.ts";
 import { classificationPoliciesLive } from "./adapters/database/classification-policies.ts";
 import { deliveryHistoryLive } from "./adapters/database/delivery-history.ts";
 import { deliveryStoreLive } from "./adapters/database/delivery-store.ts";
@@ -88,8 +89,16 @@ const services = Layer.mergeAll(
   operationsStoreLive,
   cronHeartbeatLive,
   emailSenderLive,
+  autoRepliesLive,
   Layer.mergeAll(notificationProvidersLive, notificationTargetsLive).pipe(
-    Layer.provide(Layer.mergeAll(secretCipherLive, emailSenderLive, recipientConfirmationsLive)),
+    Layer.provide(
+      Layer.mergeAll(
+        secretCipherLive,
+        emailSenderLive,
+        recipientConfirmationsLive,
+        autoRepliesLive,
+      ),
+    ),
   ),
   Submissions.layer(submissionHandlers, { legacyData: false }).pipe(
     Layer.provide(

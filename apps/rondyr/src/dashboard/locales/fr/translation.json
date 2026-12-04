@@ -668,6 +668,7 @@
       "empty": "Aucune livraison pour ce message.",
       "webhook": "Webhook <code>{{url}}</code>",
       "email": "E-mail à {{recipients}}",
+      "autoReply": "Réponse automatique (champ <code>{{field}}</code>)",
       "connector": "{{service}} : {{name}}",
       "nextAttempt": "Prochaine tentative après le {{date}}",
       "attempts_one": "{{count}} tentative",
@@ -767,6 +768,41 @@
         "confirm": "Confirmer la suspension",
         "reactivate": "Réactiver le formulaire"
       },
+      "autoReply": {
+        "title": "Réponse automatique",
+        "label": "Réponse automatique du formulaire {{name}}",
+        "description": "Envoie un e-mail de confirmation en texte brut au visiteur une fois son message accepté par Rondyr. Les messages à vérifier ou archivés ne déclenchent jamais de réponse automatique.",
+        "loading": "Chargement des réglages de réponse automatique…",
+        "loadFailed": "Impossible de charger les réglages de réponse automatique.",
+        "active": "Envoyer une réponse automatique aux messages acceptés",
+        "on": "Activée",
+        "off": "Désactivée",
+        "emailField": "Nom du champ e-mail du visiteur",
+        "emailFieldHint": "Le champ du formulaire contenant l’adresse du visiteur. Par défaut : email. S’il est absent ou invalide, Rondyr ignore la réponse automatique.",
+        "replyTo": "Adresse de réponse (Reply-To, facultatif)",
+        "replyToHint": "Une adresse e-mail seule qui recevra les réponses des visiteurs. Laissez vide pour omettre Reply-To.",
+        "replyToPlaceholder": "support@example.com",
+        "language": "Langue de l’e-mail",
+        "subject": "Objet",
+        "body": "Corps du message",
+        "placeholders": "Variables autorisées : {{list}}. Les champs saisis par le visiteur ne peuvent pas être insérés dans une réponse automatique.",
+        "preview": "Aperçu en direct",
+        "previewLabel": "Aperçu du rendu de la réponse automatique",
+        "previewSubject": "Objet",
+        "previewBody": "Corps",
+        "save": "Enregistrer la réponse automatique",
+        "saving": "Enregistrement de la réponse automatique…",
+        "saved": "Réponse automatique enregistrée.",
+        "notSaved": "Les réglages de réponse automatique n’ont pas pu être enregistrés. Réessayez.",
+        "test": "Envoyer un essai",
+        "testing": "Envoi de l’essai…",
+        "testHint": "Envoie un e-mail d’essai en texte brut avec des données d’exemple à l’adresse de votre compte. Enregistrez d’abord vos modifications.",
+        "refusals": {
+          "emailField": "Saisissez un nom de champ valide de 1 à 100 caractères, sans caractère de contrôle.",
+          "invalidReplyTo": "Saisissez une adresse e-mail seule, comme support@example.com, sans nom ni chevrons.",
+          "replyToMatchesSender": "L’adresse Reply-To ne peut pas être identique à l’adresse d’expédition (RONDYR_EMAIL_FROM)."
+        }
+      },
       "problems": {
         "notAdded": "Le formulaire n’a pas pu être ajouté. Vérifiez les champs et réessayez.",
         "notChanged": "Le formulaire n’a pas pu être modifié. Vérifiez les champs et réessayez.",
@@ -819,6 +855,7 @@
       "day": "Consommation du {{day}} (UTC)",
       "submissions": "Plafond quotidien de messages",
       "classifications": "Plafond quotidien d’analyses IA",
+      "autoReplies": "Plafond quotidien de réponses automatiques",
       "junk": "Envoyés dans « À vérifier » à la réception",
       "junkHint": "Les messages qui remplissent le champ piège, échouent à Turnstile, répètent des envois précédents ou contiennent un mot bloqué vont dans « À vérifier » et comptent ici, pas dans le plafond de messages. Leur plafond quotidien est le même nombre. Une fois ce plafond atteint, Rondyr les refuse jusqu’à minuit UTC et accepte toujours les autres messages.",
       "used": "{{used}} sur {{limit}} utilisés",
@@ -976,6 +1013,29 @@
         "too-many-recipients": "Une destination accepte au plus {{max}} adresses.",
         "invalid-address": "Une adresse n’est pas valide. Saisissez des adresses seules, comme equipe@example.com, sans nom ni chevrons.",
         "duplicate-address": "Une adresse apparaît deux fois."
+      },
+      "customTemplates": {
+        "summary": "Objet et corps personnalisés (facultatif)",
+        "hint": "Laissez vide pour utiliser le format par défaut de Rondyr. Un corps personnalisé envoie uniquement du texte brut. Variables autorisées : {{list}}.",
+        "subject": "Objet personnalisé",
+        "subjectPlaceholder": "Nouveau message de {{formPlaceholder}}",
+        "body": "Corps personnalisé",
+        "bodyPlaceholder": "{{fieldsPlaceholder}}\n\nIdentifiant de livraison : {{deliveryPlaceholder}}",
+        "reset": "Rétablir le format par défaut",
+        "active": "Modèle personnalisé configuré",
+        "fields": {
+          "subject": "L’objet",
+          "body": "Le corps"
+        },
+        "refusals": {
+          "empty": "{{field}} ne peut pas être vide.",
+          "too-long": "{{field}} doit contenir au plus {{max}} caractères.",
+          "control-characters": "{{field}} contient des caractères de contrôle non pris en charge.",
+          "unclosed-placeholder": "{{field}} contient une variable non fermée.",
+          "unknown-placeholder": "{{field}} utilise une variable inconnue ou non autorisée.",
+          "invalid-field-name": "{{field}} référence un nom de champ invalide.",
+          "too-many-placeholders": "{{field}} utilise plus de {{max}} variables."
+        }
       },
       "confirmationNote": "Rondyr envoie à chaque nouvelle adresse un lien pour la confirmer, une fois pour l’organisation. Les messages et les essais ne partent qu’aux adresses confirmées.",
       "statuses": {

@@ -1,6 +1,6 @@
 # Send messages by email
 
-Configure an email provider once for your Rondyr instance, add recipients to a form under **Destinations**, and confirm each address. From then on, Rondyr emails every accepted message (and any quarantined message you accept later) to those recipients as plain text.
+Configure an email provider once for your Rondyr instance, add recipients to a form under **Destinations**, and confirm each address. From then on, Rondyr emails every accepted message (and any quarantined message you accept later) to those recipients.
 
 ## 1. Set up an email provider
 
@@ -64,9 +64,9 @@ An address is confirmed once per organization and then works across all forms in
 
 Select **Send a test** on the email destination to send a clearly labeled test message to its confirmed recipients. Rondyr waits up to 30 seconds and displays whether the provider accepted it or returned an error. Test sends don't create an inbox message or a delivery record, and each destination allows up to 3 test sends per minute.
 
-## Email format and `Reply-To`
+## Email format, custom templates, and `Reply-To`
 
-Every message goes out as plain text with no HTML, formatted in the destination's chosen language:
+By default, each notification email includes a clean HTML part and a plain-text part in the destination's chosen language:
 
 ```text
 From: forms@notifications.example.com
@@ -92,10 +92,44 @@ Rondyr may send the same delivery twice. Two messages with the same delivery ID 
 
 When a submission includes a field named `email` with a single valid address, Rondyr sets it as `Reply-To` so replying in your mail client writes straight back to the visitor.
 
+### Custom notification templates
+
+Open **Custom subject and body (optional)** when creating or editing an email destination to override the default subject, body, or both. Clearing a field and saving restores the localized default.
+
+Custom templates use single-pass `{{token}}` substitution with no conditionals, loops, or recursive expansion (so a submitted field containing `{{form.name}}` renders literally). Setting a custom body sends plain text only with no HTML part, and gives you full control over the email text.
+
+- **Subject template:** up to 200 characters; control characters and line breaks are rejected. Rendered subjects collapse whitespace onto one line, truncate at 150 characters with `…`, and fall back to the localized default subject if the rendered result is empty.
+- **Body template:** up to 4,000 characters; line breaks are normalized to `\n` and unsupported control characters are rejected.
+- **Placeholder limit:** at most 20 placeholders per template.
+- **Allowed placeholders:** `{{form.name}}`, `{{submission.received_at}}` (UTC formatted in the destination's language), `{{submission.id}}`, `{{delivery.id}}`, and `{{field.<name>}}` in both subject and body; `{{submission.fields}}` (all fields formatted in the standard `name:\nvalue` block) in body templates only. Missing or empty fields render as an empty string.
+
+## Respondent auto-replies
+
+Configure a per-form respondent auto-reply on the form's page under **Respondent auto-reply**. Rondyr sends the auto-reply only after a submission is accepted (either automatically or when approved from **To review**). Quarantined and archived messages never trigger an auto-reply.
+
+- **Visitor email field:** defaults to `email` and can be changed to another field name (for example `courriel`). If the field is missing, blank, or not a valid bare email address, Rondyr skips scheduling the auto-reply instead of recording a failed delivery.
+- **Plain text and placeholders:** auto-replies always go out as plain text (`text/plain`) with no HTML part. Both subject (max 200 characters) and body (max 4,000 characters) are required and accept only `{{form.name}}`, `{{submission.received_at}}`, and `{{submission.id}}`. Visitor form fields (`{{field.*}}`, `{{submission.fields}}`) and `{{delivery.id}}` are disallowed to prevent backscatter spam and phishing reflection.
+- **Optional `Reply-To`:** set a bare email address if you want visitor replies routed to your support inbox. `Reply-To` cannot match `RONDYR_EMAIL_FROM`. Leave it blank to omit the `Reply-To` header.
+- **Test sends:** select **Send a test** to render the saved auto-reply with sample values and send one clearly labeled test email to your own signed-in account email address (up to 3 tests per minute).
+- **Turning off auto-replies:** disabling the toggle stops future auto-replies while keeping past auto-reply delivery records visible in **Deliveries**.
+
+### Headers, loop protection, and daily quotas
+
+Every auto-reply includes two fixed headers accepted by both Resend and Cloudflare Email Sending:
+
+- `Auto-Submitted: auto-replied` (RFC 3834)
+- `Precedence: bulk`
+
+Before sending an auto-reply, Rondyr enforces three safeguards:
+
+1. **Loop and system-address blocks:** deliveries fail permanently without calling your email provider if the respondent address matches `RONDYR_EMAIL_FROM`, matches the configured `Reply-To`, or uses an automated local part (`mailer-daemon`, `postmaster`, `noreply`, `no-reply`, `donotreply`, `do-not-reply`, `autoreply`, `auto-reply`, `bounce`, `bounces`).
+2. **Per-recipient daily cap:** at most 3 auto-replies per recipient address per UTC day across the entire instance. Rondyr stores only a SHA-256 hash of the lowercased address to enforce this cap and purges entries older than 2 UTC days every hour.
+3. **Per-organization daily cap:** defaults to 100 auto-replies per UTC day and can be adjusted from `0` to `100,000` in **Settings → Daily quotas**. Setting `0` stops all auto-replies for the organization right away.
+
 ## Retries, limits, and privacy
 
 - **Automatic retries.** If Resend or Cloudflare returns a temporary error, hits a rate limit, or times out, Rondyr retries automatically over several hours. Permanent rejections (such as an unverified sender domain or an invalid API key) fail right away. Once you fix the problem, retry any failed delivery from the message's **Deliveries** section in **Accepted**.
-- **Duplicates.** Resend deduplicates retries for 24 hours using the delivery ID; note that changing a destination's recipients or `RONDYR_EMAIL_FROM` while a retry is waiting causes Resend to reject that retry. Cloudflare Email Sending can occasionally send a duplicate if a request is interrupted; two emails with the same **Delivery ID** at the bottom are the same message.
+- **Duplicates and retry idempotency.** Rondyr snapshots each email's form name, language, and templates when a submission is accepted, so editing a template or renaming a form while a retry is pending still sends identical content under the same Resend `Idempotency-Key` without double-counting daily auto-reply quotas. Changing an email destination's recipients or `RONDYR_EMAIL_FROM` while a retry is waiting still causes Resend to reject that retry. Cloudflare Email Sending can occasionally send a duplicate if a request is interrupted; two emails with the same **Delivery ID** are the same message.
 - **Provider limits and cost.** See [Costs and limits](./costs.md#email-provider-costs) for Resend and Cloudflare quotas and pricing. Keep in mind that each recipient counts as one email toward Resend's 100/day free limit.
 - **Account emails.** Once an email provider is configured, Rondyr also uses it to send team invitation links and email sign-in codes. Each address receives at most 5 codes per hour and 10 per day; see [Team and accounts](./team.md).
 - **Privacy.** Your chosen email provider processes the contents of sent emails (Resend retains sent mail for 30 days on its free plan). If your forms collect personal data, list Resend or Cloudflare as a subprocessor ([Resend DPA](https://resend.com/legal/dpa), [Cloudflare DPA](https://www.cloudflare.com/cloudflare-customer-dpa/)).

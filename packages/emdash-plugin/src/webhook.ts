@@ -14,6 +14,7 @@ const WebhookPayload = z.object({
   deliveryId: z.string().min(1).max(128),
   submission: z.object({ id: z.string(), receivedAt: z.string(), fields: FlatFields }),
   form: z.object({ id: z.string(), name: z.string() }),
+  autoReplyScheduled: z.boolean().optional(),
 });
 
 const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -251,8 +252,9 @@ export async function receiveWebhook(
     audience.autoReply === null
       ? null
       : autoReplyMessage(audience.autoReply, audience.layout, payload.submission.fields);
+  const needsAutoReply = autoReply !== null && payload.autoReplyScheduled !== true;
   const email = ctx.email;
-  if (email === undefined && (audience.recipients.length > 0 || autoReply !== null)) {
+  if (email === undefined && (audience.recipients.length > 0 || needsAutoReply)) {
     return { status: 503, code: "EMAIL_NOT_CONFIGURED" };
   }
 
@@ -304,20 +306,30 @@ export async function receiveWebhook(
   }
   // The visitor's auto-reply, once per message: two deliveries of one message,
   // such as from two Rondyr webhooks to this site, send it once between them.
-  if (autoReply !== null && record.autoReplied !== true && email !== undefined) {
-    const outcome = await autoReplyOnce(store, payload.submission.id, autoReply, email, now);
-    if (outcome === "failed") {
-      failed = true;
-      ctx.log.error("Failed to send a held auto-reply", { deliveryId: payload.deliveryId });
-    } else if (outcome === "in-progress") {
-      // Another request sends it now: Rondyr retries this delivery, which then skips it.
-      await store.writeDelivery(payload.deliveryId, revision, { ...record, heldUntil: 0 });
-      return { status: 503, code: "AUTO_REPLY_IN_PROGRESS" };
-    } else {
-      if (outcome === "sent") emailed += 1;
+  // When Rondyr already scheduled a core auto-reply, skip EmDash's copy.
+  if (autoReply !== null && record.autoReplied !== true) {
+    if (payload.autoReplyScheduled === true) {
       record = { ...record, autoReplied: true };
+      ctx.log.info("Skipped EmDash auto-reply because Rondyr scheduled one", {
+        deliveryId: payload.deliveryId,
+      });
       revision = await store.writeDelivery(payload.deliveryId, revision, record);
       if (revision === null) return { status: 503, code: "DELIVERY_IN_PROGRESS" };
+    } else if (email !== undefined) {
+      const outcome = await autoReplyOnce(store, payload.submission.id, autoReply, email, now);
+      if (outcome === "failed") {
+        failed = true;
+        ctx.log.error("Failed to send a held auto-reply", { deliveryId: payload.deliveryId });
+      } else if (outcome === "in-progress") {
+        // Another request sends it now: Rondyr retries this delivery, which then skips it.
+        await store.writeDelivery(payload.deliveryId, revision, { ...record, heldUntil: 0 });
+        return { status: 503, code: "AUTO_REPLY_IN_PROGRESS" };
+      } else {
+        if (outcome === "sent") emailed += 1;
+        record = { ...record, autoReplied: true };
+        revision = await store.writeDelivery(payload.deliveryId, revision, record);
+        if (revision === null) return { status: 503, code: "DELIVERY_IN_PROGRESS" };
+      }
     }
   }
   record = { ...record, done: !failed, heldUntil: 0 };
