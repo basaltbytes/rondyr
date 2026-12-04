@@ -315,17 +315,6 @@ test("the landing page shows every step of the message lifecycle at its end", ()
   const page = built("index.html");
   assert.match(page, /\.rondyr-ui\{--ui-background:oklch\(/u);
   assert.match(page, /:root\[data-theme="dark"\] \.rondyr-ui\{--ui-background:oklch\(/u);
-
-  // Switchers at the top and bottom of the lifecycle let the reader pick either message directly.
-  const switchers = elements(tree, (node) => node.properties["dataFollow"] !== undefined);
-  assert.equal(switchers.length, messages.length * 2);
-  for (const message of messages) {
-    assert.equal(
-      switchers.filter((node) => node.properties["dataFollow"] === message.id).length,
-      2,
-      message.id,
-    );
-  }
 });
 
 test("ships robots.txt, llms.txt, llms-full.txt, per-page .md mirrors, og-image.png, and _headers", () => {

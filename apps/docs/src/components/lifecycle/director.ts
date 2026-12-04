@@ -368,9 +368,6 @@ function follow(lifecycle: HTMLElement, message: string) {
   for (const element of lifecycle.querySelectorAll<HTMLElement>("[data-message]")) {
     element.hidden = element.dataset["message"] !== message;
   }
-  for (const button of lifecycle.querySelectorAll<HTMLButtonElement>("[data-follow]")) {
-    button.setAttribute("aria-pressed", String(button.dataset["follow"] === message));
-  }
 }
 
 /** Starts the lifecycle of one section. */
@@ -383,14 +380,10 @@ export function direct(lifecycle: HTMLElement) {
     ),
   ];
   let following = 0;
-  const followIndex = (index: number) => {
-    const message = messages[index];
-    if (message === undefined) return;
-    following = index;
-    follow(lifecycle, message);
-  };
   const followNext = () => {
-    followIndex((following + 1) % Math.max(messages.length, 1));
+    following = (following + 1) % Math.max(messages.length, 1);
+    const message = messages[following];
+    if (message !== undefined) follow(lifecycle, message);
   };
   const script = () => {
     for (const note of lifecycle.querySelectorAll<HTMLElement>("[data-scripted]")) {
@@ -399,17 +392,11 @@ export function direct(lifecycle: HTMLElement) {
   };
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    // Nothing plays: the section stays as written, and Send or the switcher shows the end
-    // of every step for the chosen message.
+    // Nothing plays: the section stays as written, and Send shows the end of every step
+    // for the next message.
     for (const control of lifecycle.querySelectorAll<HTMLButtonElement>("[data-next]")) {
       control.addEventListener("click", followNext);
       control.disabled = false;
-    }
-    for (const switcher of lifecycle.querySelectorAll<HTMLButtonElement>("[data-follow]")) {
-      switcher.addEventListener("click", () => {
-        const index = messages.indexOf(switcher.dataset["follow"] ?? "");
-        if (index !== -1) followIndex(index);
-      });
     }
     script();
     return;
@@ -468,7 +455,7 @@ export function direct(lifecycle: HTMLElement) {
   let changes = 0;
 
   /** Plays a step after the steps before it; those out of sight go straight to their end. */
-  async function reach(index: number, fastBefore = false) {
+  async function reach(index: number) {
     const change = changes;
     for (const [position, step] of steps.entries()) {
       if (position > index || change !== changes) return;
@@ -477,7 +464,7 @@ export function direct(lifecycle: HTMLElement) {
         await step.finished;
         continue;
       }
-      await start(step, position < index && (fastBefore || !step.visible));
+      await start(step, position < index && !step.visible);
     }
   }
 
@@ -529,11 +516,12 @@ export function direct(lifecycle: HTMLElement) {
   };
 
   /**
-   * Resets a slice of steps so they play again for the newly selected message.
+   * The lifecycle follows the next message. The steps after the one that sends it go back
+   * to their start, and play for that message when the reader reaches them.
    */
-  function resetFrom(startIndex: number, watchSteps = true) {
+  function send(from: Step) {
     changes += 1;
-    for (const step of steps.slice(startIndex)) {
+    for (const step of steps.slice(steps.indexOf(from) + 1)) {
       if (step.run !== null) {
         step.run.cancelled = true;
         hurry(step.run);
@@ -541,49 +529,9 @@ export function direct(lifecycle: HTMLElement) {
       step.state = "idle";
       delete step.stage.dataset["state"];
       rewind(step.stage, step.flux, false);
-      if (watchSteps) watch(step);
+      watch(step);
     }
-  }
-
-  /**
-   * The lifecycle follows the next message. The steps after the one that sends it go back
-   * to their start, and play for that message when the reader reaches them.
-   */
-  function send(from: Step) {
-    resetFrom(steps.indexOf(from) + 1);
     followNext();
-  }
-
-  /**
-   * Switches to a chosen message from the switcher. Steps from Submit onward rewind; if any
-   * of them is currently on screen (for example Step 6 when using the bottom switcher), it
-   * replays after the rewound state has painted so its transitions run cleanly.
-   */
-  function selectMessage(messageId: string) {
-    const index = messages.indexOf(messageId);
-    if (index === -1 || index === following) return;
-    const submitIndex = steps.findIndex(({ stage }) => stage.dataset["stage"] === "submit");
-    const fromIndex = submitIndex === -1 ? 0 : submitIndex;
-    const visibleIndex = steps.findLastIndex(
-      (step, position) => position >= fromIndex && step.visible,
-    );
-    resetFrom(fromIndex, visibleIndex === -1);
-    followIndex(index);
-    if (visibleIndex !== -1) {
-      for (const step of steps.slice(visibleIndex + 1)) watch(step);
-      const change = changes;
-      window.setTimeout(() => {
-        if (change !== changes) return;
-        void reach(visibleIndex, true);
-      }, 50);
-    }
-  }
-
-  for (const switcher of lifecycle.querySelectorAll<HTMLButtonElement>("[data-follow]")) {
-    switcher.addEventListener("click", () => {
-      const targetMessage = switcher.dataset["follow"];
-      if (targetMessage !== undefined) selectMessage(targetMessage);
-    });
   }
 
   for (const step of steps) {

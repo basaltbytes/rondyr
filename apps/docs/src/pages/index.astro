@@ -70,7 +70,7 @@ const lede = "mt-3 mb-0 leading-[1.65] text-pretty text-muted";
                 <th scope="col" class="w-[24%] pb-3 font-medium text-subtle">Aspect</th>
                 <th
                   scope="col"
-                  class="rounded-t-xl border-x border-t border-border bg-surface px-5 pt-4 pb-3 font-semibold text-foreground"
+                  class="rounded-t-xl bg-surface px-5 pt-4 pb-3 font-semibold text-foreground"
                 >
                   Rondyr, self-hosted
                 </th>
@@ -90,8 +90,8 @@ const lede = "mt-3 mb-0 leading-[1.65] text-pretty text-muted";
                     <td
                       data-label="Rondyr"
                       class:list={[
-                        "border-border bg-surface px-5 py-4 text-foreground max-md:mt-3 max-md:block max-md:rounded-lg max-md:border md:border-x md:border-t",
-                        index === comparisonRows.length - 1 && "md:rounded-b-xl md:border-b",
+                        "border-border bg-surface px-5 py-4 text-foreground max-md:mt-3 max-md:block max-md:rounded-lg md:border-t",
+                        index === comparisonRows.length - 1 && "md:rounded-b-xl",
                       ]}
                     >
                       {row.rondyr}

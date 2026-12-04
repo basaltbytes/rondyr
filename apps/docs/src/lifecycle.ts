@@ -26,8 +26,6 @@ export const messages = [
     id: "review",
     /** What the message is, in /index.md. */
     kind: "A sales pitch",
-    /** Short label for the message switcher on the landing page. */
-    label: "Sales pitch",
     sender: { name: "Sam", email: "sam@bookings.example" },
     text: "We help ceramics studios fill weekday classes with local groups. We can send you workshop leads each month and handle the first call. Would you like to see our pricing?",
     receivedAt: "14:03",
@@ -36,7 +34,6 @@ export const messages = [
   {
     id: "accepted",
     kind: "A customer's question",
-    label: "Customer question",
     sender: { name: "Ruth", email: "ruth@mail.example" },
     text: "Could I book the Saturday wheel-throwing class for two? We're both beginners. Is an apron provided or should we bring our own?",
     receivedAt: "14:07",
