@@ -22,49 +22,15 @@ export interface FirstRunStep {
 export const firstRun: readonly FirstRunStep[] = [
   {
     title: "Deploy in one click",
-    html: "Select <strong>Deploy to Cloudflare</strong>. Cloudflare copies the repository to your GitHub or GitLab account and deploys Rondyr to your Cloudflare account. When it asks for the setup token, enter a long random passphrase of at least 32 characters (for example from your password manager or <code>openssl rand -hex 32</code>) and keep it for the next step.",
+    html: "Select <strong>Deploy to Cloudflare</strong> to copy the repository to your GitHub or GitLab account, set a setup token, and deploy Rondyr to your Cloudflare account.",
   },
   {
     title: "Create the owner account",
-    html: "Open your new Rondyr address, enter that setup token, and register a passkey for the owner account. Public sign-up stays closed; other people join your organization through an invitation link.",
+    html: "Open your new Rondyr address, enter that setup token, and register a passkey. Public sign-up stays closed; teammates join through invitation links.",
   },
   {
     title: "Connect a form",
-    html: "Create an organization and a form in the dashboard, then paste the form's URL into the <code>action</code> attribute of a <code>&lt;form&gt;</code> on your site.",
-  },
-];
-
-export interface Feature {
-  readonly title: string;
-  /** One paragraph of HTML. */
-  readonly html: string;
-}
-
-/** What Rondyr does around the message lifecycle, below it on the landing page. */
-export const features: readonly Feature[] = [
-  {
-    title: "Any HTML form",
-    html: 'Point a <code>&lt;form&gt;</code> at Rondyr from a static site built with Astro, Next.js, Hugo, Eleventy or plain HTML. Visitors get a confirmation page or your own thank-you page. The same address accepts cross-origin JSON from <code>fetch</code>, and server-side submissions through the <a href="/api/">HTTP API</a>. <a href="/forms/">Put a form on your site</a>.',
-  },
-  {
-    title: "Saved before the answer",
-    html: "Rondyr saves every message in your Cloudflare account before it answers your site, so a model or a mail provider that is down for an hour loses nothing.",
-  },
-  {
-    title: "Two classifier models",
-    html: 'Jev on Workers AI scores each message for spam, sales outreach and relevance, with no API key to set up. The OpenAI Decisions API can give a second opinion on possible spam. <a href="/spam-protection/">Honeypot fields, Cloudflare Turnstile, and rate limits</a> run before either model.',
-  },
-  {
-    title: "Doubtful messages wait",
-    html: 'Probable spam, possible spam, sales outreach, off-topic messages and failed analyses go to <a href="/inbox/"><strong>To review</strong></a> with their reason. A person accepts or archives each one.',
-  },
-  {
-    title: "Accepted messages are forwarded",
-    html: 'They go out by <a href="/email/">email</a> through Resend or Cloudflare Email Sending, by <a href="/webhooks/">HMAC-signed webhooks</a>, or to <a href="/connectors/">Discord, Slack, and Airtable</a>. With the <a href="/emdash/">EmDash plugin</a>, editors review messages inside EmDash.',
-  },
-  {
-    title: "Your account, your data",
-    html: 'Messages stay in your own Cloudflare account, with a retention period you set and CSV or JSON Lines exports. You pay Cloudflare directly, with no markup per form or per message; see <a href="/costs/">Costs and limits</a>.',
+    html: "Create a form in the dashboard, point an HTML <code>&lt;form&gt;</code> or <code>fetch</code> call at its address, and add your email, webhook, or connector.",
   },
 ];
 
@@ -91,28 +57,16 @@ export const faqItems: readonly FaqItem[] = [
     html: 'Rondyr uses <strong>Jev</strong> on Cloudflare Workers AI by default (no extra API keys required) and also supports the <strong>OpenAI Decisions</strong> API through Cloudflare AI Gateway unified billing. You can configure the second model as a tiebreaker for uncertain messages, alongside honeypot fields, Cloudflare Turnstile, rate limits, and repeat detection. See <a href="/spam-protection/">Fight spam</a>.',
   },
   {
-    question: "Why self-host Rondyr instead of a hosted form service like Formspree or Basin?",
-    answer:
-      "Every submission stays in your own Cloudflare account, never on a third-party form SaaS server. You avoid per-form or per-submission pricing tiers, get classifier-model spam and sales-pitch screening tuned to your business description, and review doubtful messages in quarantine instead of losing real leads to silent spam drops. The trade-off is running your own Cloudflare account (Workers Free to test-drive, Workers Paid at $5/month for production).",
-    html: 'Every submission stays in your own Cloudflare account, never on a third-party form SaaS server. You avoid per-form or per-submission pricing tiers, get classifier-model spam and sales-pitch screening tuned to your business description, and review doubtful messages in quarantine instead of losing real leads to silent spam drops. The trade-off is running your own Cloudflare account (Workers Free to test-drive, Workers Paid at $5/month for production); see <a href="/costs/">Costs and limits</a>.',
-  },
-  {
     question: "Does Rondyr work with static sites and frameworks like Astro, Next.js, or Hugo?",
     answer:
       "Yes. Any page that can render an HTML form or call fetch with JSON works with Rondyr, including plain HTML, Astro, Next.js, Hugo, Eleventy, Jekyll, and SvelteKit. You can also forward submissions from your own server with API tokens and idempotency keys, or connect an EmDash site with the official plugin.",
     html: 'Yes. Any page that can render an HTML <code>&lt;form&gt;</code> or call <code>fetch</code> with JSON works with Rondyr, including plain HTML, Astro, Next.js, Hugo, Eleventy, Jekyll, and SvelteKit. You can also forward submissions from your own server with <a href="/api/#server-intake">API tokens and idempotency keys</a>, or connect an EmDash site with the <a href="/emdash/">EmDash plugin</a>.',
   },
   {
-    question: "How do I deploy and update a self-hosted Rondyr instance?",
+    question: "How do updates and custom domains work?",
     answer:
-      "Select Deploy to Cloudflare to copy the repository to your GitHub or GitLab account and deploy in a few minutes without a terminal. Updates arrive through the included Update Rondyr GitHub Actions workflow, or you can deploy from a fork with Alchemy and GitHub Actions on a custom domain.",
-    html: 'Select <strong>Deploy to Cloudflare</strong> to copy the repository to your GitHub or GitLab account and deploy in a few minutes without a terminal. Updates arrive through the included Update Rondyr GitHub Actions workflow, or you can deploy from a fork with <a href="/deployment/#deploy-with-alchemy-and-github-actions">Alchemy and GitHub Actions</a> on a custom domain. See <a href="/deployment/">Deploy Rondyr</a>.',
-  },
-  {
-    question: "Where are form submissions stored, and how are they forwarded?",
-    answer:
-      "Submissions are stored in your Cloudflare account with configurable automatic retention and CSV or JSON Lines exports. Accepted messages go out automatically through Resend or Cloudflare Email Sending, HMAC-SHA-256 signed webhooks, or built-in Discord, Slack, and Airtable connectors.",
-    html: 'Submissions are stored in your Cloudflare account with configurable <a href="/inbox/#automatic-retention">automatic retention</a> and CSV or JSON Lines exports. Accepted messages go out automatically through <a href="/email/">Resend or Cloudflare Email Sending</a>, <a href="/webhooks/">HMAC-SHA-256 signed webhooks</a>, or built-in <a href="/connectors/">Discord, Slack, and Airtable connectors</a>.',
+      "Instances deployed with Deploy to Cloudflare pull updates through the included Update Rondyr GitHub Actions workflow. If you prefer infrastructure as code or a custom domain from day one, you can deploy from a fork with Alchemy and GitHub Actions.",
+    html: 'Instances deployed with <strong>Deploy to Cloudflare</strong> pull updates through the included Update Rondyr GitHub Actions workflow. If you prefer infrastructure as code or a custom domain from day one, you can deploy from a fork with <a href="/deployment/#deploy-with-alchemy-and-github-actions">Alchemy and GitHub Actions</a>. See <a href="/deployment/">Deploy Rondyr</a>.',
   },
 ];
 
@@ -126,37 +80,33 @@ export interface ComparisonRow {
 export const comparisonRows: readonly ComparisonRow[] = [
   {
     aspect: "Hosting and data ownership",
-    rondyr: "Runs in your own Cloudflare account; submissions stay under your control.",
-    hosted: "Stored on a third-party vendor's servers.",
-  },
-  {
-    aspect: "Deployment",
-    rondyr: "One-click Deploy to Cloudflare button, or Alchemy with GitHub Actions.",
-    hosted: "SaaS account signup and vendor dashboard.",
+    rondyr:
+      "Runs in your Cloudflare account. Submissions stay under your control, with configurable retention and CSV or JSON Lines exports.",
+    hosted: "Stored on a third-party vendor's servers under their retention limits.",
   },
   {
     aspect: "Pricing and limits",
     rondyr:
-      "Open-source (AGPL-3.0). Deploy and test-drive on Workers Free; upgrade to Workers Paid ($5/month per account) for production with no per-form or per-submission SaaS markup.",
+      "Open-source (AGPL-3.0). Deploy and test-drive on Workers Free; Workers Paid is $5/month per account with no per-form or per-submission markup.",
     hosted: "Monthly tiers billed per form, per seat, or per submission cap.",
   },
   {
     aspect: "Spam and sales-pitch filtering",
     rondyr:
-      "Classifier models (Jev on Workers AI or OpenAI Decisions) score spam, unsolicited sales pitches, and business relevance, layered with honeypot and Turnstile.",
+      "Jev on Workers AI (no API key needed) and optional OpenAI Decisions tiebreaker score spam, sales outreach, and relevance to your business, after honeypot and Turnstile.",
     hosted: "CAPTCHA widgets or generic keyword and IP blocklists.",
   },
   {
     aspect: "Uncertain messages",
     rondyr:
-      "Held in To review quarantine with a plain reason until a person accepts or archives them; real leads are never silently dropped.",
-    hosted: "Often blocked at intake or dropped into a hidden spam folder.",
+      "Quarantined in To review with the rule or score that flagged them; nothing is deleted automatically.",
+    hosted: "Blocked at submission or dropped into a hidden spam folder.",
   },
   {
     aspect: "Forwarding and integrations",
     rondyr:
-      "Resend, Cloudflare Email Sending, HMAC-SHA-256 webhooks, Discord, Slack, Airtable, EmDash plugin, and HTTP API.",
-    hosted: "Webhooks and integrations often gated behind higher paid plans.",
+      "Resend, Cloudflare Email Sending, HMAC-SHA-256 webhooks, Discord, Slack, Airtable, the EmDash plugin, and an HTTP API.",
+    hosted: "Webhooks and integrations often require higher paid plans.",
   },
 ];
 
