@@ -78,6 +78,7 @@ const rights: ReadonlyArray<RouteRights> = [
     token: true,
   },
   { route: "POST /api/organizations/:organizationId/submission-read-state", access: "review" },
+  { route: "POST /api/organizations/:organizationId/submission-reviews", access: "review" },
   {
     route: "GET /api/organizations/:organizationId/submissions/:submissionId",
     access: "review",
@@ -97,6 +98,7 @@ const rights: ReadonlyArray<RouteRights> = [
       "POST /api/organizations/:organizationId/submissions/:submissionId/deliveries/:deliveryId/retry",
     ...admin,
   },
+  { route: "POST /api/organizations/:organizationId/submission-deletions", ...admin },
   { route: "DELETE /api/organizations/:organizationId/submissions/:submissionId", ...admin },
   {
     route: "POST /api/organizations/:organizationId/submissions/:submissionId/test-screening",

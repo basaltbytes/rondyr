@@ -7,7 +7,7 @@ import {
 } from "effect/http";
 
 import { RetentionPeriods } from "../../domain/organizations/retention.ts";
-import { InboxFilter } from "../../domain/submissions/inbox.ts";
+import { BulkDeletion, BulkDeletionResult, InboxFilter } from "../../domain/submissions/inbox.ts";
 import {
   csvHeader,
   csvLine,
@@ -41,6 +41,7 @@ const ExportParams = OrganizationPath.mapFields((fields) => ({
 
 const jsonOptions = { headers: { "cache-control": "no-store" } };
 const periodsJson = HttpServerResponse.schemaJson(RetentionPeriods);
+const bulkDeletionJson = HttpServerResponse.schemaJson(BulkDeletionResult);
 const screeningPreviewJson = HttpServerResponse.schemaJson(ScreeningPreview);
 const quotaReached = HttpServerResponse.schemaJson(
   Schema.Struct({ error: Schema.Literal("classification-quota-reached") }),
@@ -156,6 +157,26 @@ const remove = Effect.gen(function* () {
   return HttpServerResponse.empty({ status: 204, ...jsonOptions });
 });
 
+/** Delete several messages, their outbox events, inbox rows and deliveries in one transaction. */
+const removeMany = Effect.gen(function* () {
+  const { organizationId } = yield* HttpRouter.schemaPathParams(OrganizationPath);
+  const { userId } = yield* authorize(organizationId, "delete-submissions");
+  const { submissionIds } = yield* HttpServerRequest.schemaBodyJson(BulkDeletion, {
+    onExcessProperty: "error",
+  });
+  yield* Effect.annotateCurrentSpan({
+    organizationId,
+    "deletion.requested": submissionIds.length,
+  });
+  const retention = yield* SubmissionRetention;
+  const deleted = yield* retention.removeMany({ userId, organizationId }, submissionIds);
+  yield* Effect.annotateCurrentSpan({ "deletion.deleted": deleted.length });
+  return yield* bulkDeletionJson({ deleted }, jsonOptions);
+}).pipe(
+  Effect.withSpan("Http.deleteSubmissions"),
+  Effect.provideService(HttpIncomingMessage.MaxBodySize, ByteSize.kibibytes(16)),
+);
+
 const readPeriods = Effect.gen(function* () {
   const { organizationId } = yield* HttpRouter.schemaPathParams(OrganizationPath);
   const { userId } = yield* authorize(organizationId, "manage-retention");
@@ -196,6 +217,7 @@ const organization = "/api/organizations/:organizationId";
 
 export const submissionAdministrationRoutes = Layer.mergeAll(
   HttpRouter.add("GET", `${organization}/submission-export`, withErrors(exportSubmissions)),
+  HttpRouter.add("POST", `${organization}/submission-deletions`, withErrors(removeMany)),
   HttpRouter.add("DELETE", `${organization}/submissions/:submissionId`, withErrors(remove)),
   HttpRouter.add(
     "POST",

@@ -8,10 +8,14 @@ import {
 import { Option, Schema } from "effect";
 
 import {
+  BulkDeletionResult,
+  BulkReviewResult,
   InboxCounts,
   InboxEntry,
   InboxPage,
   InboxRow,
+  maxBulkDelete,
+  maxBulkReview,
   maxReadStateChange,
   OrganizationCounts,
   SubmissionDetail,
@@ -149,6 +153,27 @@ export function exportAddress(
 
 type Pages = InfiniteData<InboxPage, string | null>;
 
+function isEmptiedWithMore(pages: Pages): boolean {
+  const last = pages.pages.at(-1);
+  if (last === undefined || last.cursor === null) return false;
+  return pages.pages.every((page) => page.entries.length === 0);
+}
+
+/**
+ * Drops an inactive list query so the next visit or hover-preload fetches fresh data without
+ * flashing stale entries, or resets an active query so it immediately loads page 1 again.
+ */
+function reloadList(
+  client: QueryClient,
+  query: { readonly queryKey: ReadonlyArray<unknown>; getObserversCount: () => number },
+) {
+  if (query.getObserversCount() === 0) {
+    client.removeQueries({ queryKey: query.queryKey, exact: true });
+  } else {
+    void client.resetQueries({ queryKey: query.queryKey, exact: true });
+  }
+}
+
 /** Changes the entries of every cached list of the organization. */
 function changeLists(
   client: QueryClient,
@@ -172,12 +197,58 @@ function changeLists(
   }
 }
 
+/**
+ * Applies a status transition of one or more messages across every cached list of the
+ * organization: destination folders drop their stale cache so opening them shows the newly
+ * moved messages, `all` updates matching entries in place, and other folders drop the moved
+ * entries and reload from page 1 if every loaded page became empty while more pages exist.
+ */
+function applyDecisionsToLists(
+  client: QueryClient,
+  organizationId: string,
+  submissionIds: ReadonlySet<string>,
+  status: SubmissionStatus,
+  reason: InboxRow["reason"],
+  label: InboxRow["label"],
+  statusChanged: boolean,
+) {
+  for (const query of client.getQueryCache().findAll({ queryKey: listsKey(organizationId) })) {
+    const search = decodeSearch(query.queryKey[3]);
+    if (Option.isNone(search)) continue;
+    const { folder } = search.value;
+    if (folder === status && statusChanged) {
+      reloadList(client, query);
+      continue;
+    }
+    const pages = client.getQueryData<Pages>(query.queryKey);
+    if (pages === undefined) continue;
+    const next: Pages = {
+      ...pages,
+      pages: pages.pages.map((page) => ({
+        ...page,
+        entries:
+          folder === "all" || folder === status
+            ? page.entries.map((entry) =>
+                submissionIds.has(entry.submissionId) ? { ...entry, status, reason, label } : entry,
+              )
+            : page.entries.filter((entry) => !submissionIds.has(entry.submissionId)),
+      })),
+    };
+    if (folder !== "all" && folder !== status && isEmptiedWithMore(next)) {
+      reloadList(client, query);
+    } else {
+      client.setQueryData<Pages>(query.queryKey, next);
+    }
+  }
+}
+
 /** What the cache knows of a message before a decision or a deletion. */
 export type DecidedFrom = Pick<InboxRow, "submissionId" | "formPublicId" | "status">;
 
 /**
- * Applies a decision to the cache, so it asks the API for nothing: the message takes its
- * new status in the lists that keep it and leaves the others, and the counts follow.
+ * Applies a decision to the cache: the message takes its new status in `all`, leaves the
+ * other folders (reloading if the last loaded page emptied with more behind it), clears the
+ * destination folder's cache so visiting it shows the moved message, and updates the counts.
  */
 export function applyDecision(
   client: QueryClient,
@@ -186,20 +257,47 @@ export function applyDecision(
   updated: SubmissionDetail,
 ) {
   client.setQueryData(messageQuery(organizationId, updated.submissionId).queryKey, updated);
-  changeLists(client, organizationId, (entries, { folder }) =>
-    folder === "all" || folder === updated.status
-      ? entries.map((entry) =>
-          entry.submissionId === updated.submissionId
-            ? { ...entry, status: updated.status, reason: updated.reason, label: updated.label }
-            : entry,
-        )
-      : entries.filter((entry) => entry.submissionId !== updated.submissionId),
+  applyDecisionsToLists(
+    client,
+    organizationId,
+    new Set([updated.submissionId]),
+    updated.status,
+    updated.reason,
+    updated.label,
+    before.status !== updated.status,
   );
   client.setQueryData(messageCountsQuery(organizationId).queryKey, (counts) =>
     counts === undefined
       ? undefined
       : countsAfterMove(counts, before.formPublicId, before.status, updated.status),
   );
+}
+
+/** Applies a batch of manual approve/archive decisions to the cache in one pass. */
+function applyBulkDecision(
+  client: QueryClient,
+  organizationId: string,
+  applied: ReadonlyArray<DecidedFrom>,
+  status: "accepted" | "archived",
+) {
+  const ids = new Set(applied.map(({ submissionId }) => submissionId));
+  for (const message of applied) {
+    const detailKey = messageQuery(organizationId, message.submissionId).queryKey;
+    if (client.getQueryState(detailKey) === undefined) continue;
+    client.setQueryData(detailKey, (current) =>
+      current === undefined ? undefined : { ...current, status, reason: null, label: null },
+    );
+    void client.invalidateQueries({ queryKey: detailKey, exact: true });
+  }
+  applyDecisionsToLists(client, organizationId, ids, status, null, null, true);
+  client.setQueryData(messageCountsQuery(organizationId).queryKey, (counts) => {
+    if (counts === undefined) return undefined;
+    let next = counts;
+    for (const message of applied) {
+      next = countsAfterMove(next, message.formPublicId, message.status, status);
+    }
+    return next;
+  });
 }
 
 /**
@@ -255,19 +353,44 @@ export async function deleteMessage(organizationId: string, submissionId: string
   }
 }
 
-/** Takes a deleted message out of the cached lists and counts. */
-function applyDeletion(client: QueryClient, organizationId: string, message: DecidedFrom) {
-  changeLists(client, organizationId, (entries) =>
-    entries.filter((entry) => entry.submissionId !== message.submissionId),
-  );
-  client.setQueryData(messageCountsQuery(organizationId).queryKey, (counts) =>
-    counts === undefined
-      ? undefined
-      : countsAfterRemoval(counts, message.formPublicId, message.status),
-  );
-  client.removeQueries({
-    queryKey: messageQuery(organizationId, message.submissionId).queryKey,
+/** Takes deleted messages out of the cached lists and counts, reloading any emptied list with more pages. */
+function applyDeletions(
+  client: QueryClient,
+  organizationId: string,
+  messages: ReadonlyArray<DecidedFrom>,
+) {
+  const ids = new Set(messages.map(({ submissionId }) => submissionId));
+  for (const query of client.getQueryCache().findAll({ queryKey: listsKey(organizationId) })) {
+    const search = decodeSearch(query.queryKey[3]);
+    if (Option.isNone(search)) continue;
+    const pages = client.getQueryData<Pages>(query.queryKey);
+    if (pages === undefined) continue;
+    const next: Pages = {
+      ...pages,
+      pages: pages.pages.map((page) => ({
+        ...page,
+        entries: page.entries.filter((entry) => !ids.has(entry.submissionId)),
+      })),
+    };
+    if (isEmptiedWithMore(next)) {
+      reloadList(client, query);
+    } else {
+      client.setQueryData<Pages>(query.queryKey, next);
+    }
+  }
+  client.setQueryData(messageCountsQuery(organizationId).queryKey, (counts) => {
+    if (counts === undefined) return undefined;
+    let next = counts;
+    for (const message of messages) {
+      next = countsAfterRemoval(next, message.formPublicId, message.status);
+    }
+    return next;
   });
+  for (const message of messages) {
+    client.removeQueries({
+      queryKey: messageQuery(organizationId, message.submissionId).queryKey,
+    });
+  }
 }
 
 /** Deletes a message, then takes it out of the cached lists and counts. */
@@ -275,7 +398,7 @@ export function deleteMessageMutation(organizationId: string) {
   return mutationOptions({
     mutationFn: (message: DecidedFrom) => deleteMessage(organizationId, message.submissionId),
     onSuccess: (_deleted, message, _context, { client }) =>
-      applyDeletion(client, organizationId, message),
+      applyDeletions(client, organizationId, [message]),
   });
 }
 
@@ -283,57 +406,94 @@ export function deleteMessageMutation(organizationId: string) {
 export interface BulkResult {
   readonly done: number;
   readonly failed: number;
+  readonly appliedIds: ReadonlyArray<string>;
 }
 
-/** The requests of a selection that run at the same time. */
-const bulkConcurrency = 4;
-
-/**
- * Runs an action on each message of a selection, a few at a time. Each message is its
- * own request, so one that fails, such as a message another member decided first,
- * leaves the others done. After a failure the lists and the counts are read again.
- */
-async function forEachMessage(
-  client: QueryClient,
-  organizationId: string,
-  messages: ReadonlyArray<DecidedFrom>,
-  run: (message: DecidedFrom) => Promise<void>,
-): Promise<BulkResult> {
-  let done = 0;
-  for (let start = 0; start < messages.length; start += bulkConcurrency) {
-    const results = await Promise.allSettled(
-      messages.slice(start, start + bulkConcurrency).map(run),
-    );
-    done += results.filter(({ status }) => status === "fulfilled").length;
-  }
-  const failed = messages.length - done;
-  if (failed > 0) await refreshMessages(client, organizationId).catch(() => undefined);
-  return { done, failed };
-}
-
-/** Accepts or archives every message of a selection. */
-export function reviewMessages(
+/** Accepts or archives every message of a selection in batches. */
+export async function reviewMessages(
   client: QueryClient,
   organizationId: string,
   messages: ReadonlyArray<DecidedFrom>,
   decision: "approve" | "dismiss",
-) {
-  return forEachMessage(client, organizationId, messages, async (message) => {
-    const updated = await reviewMessage(organizationId, message.submissionId, decision);
-    applyDecision(client, organizationId, message, updated);
-  });
+): Promise<BulkResult> {
+  const appliedIds = new Set<string>();
+  for (let start = 0; start < messages.length; start += maxBulkReview) {
+    const chunk = messages.slice(start, start + maxBulkReview);
+    try {
+      const result = await requestJson(
+        organizationPath(organizationId, "submission-reviews"),
+        BulkReviewResult,
+        {
+          method: "POST",
+          json: {
+            submissionIds: chunk.map(({ submissionId }) => submissionId),
+            decision,
+          },
+        },
+      );
+      for (const id of result.applied) appliedIds.add(id);
+    } catch (cause) {
+      // Stop immediately when the session ended or rights were revoked; otherwise keep going.
+      const status = statusOf(cause);
+      if (status === 401 || status === 403) break;
+    }
+  }
+  const applied = messages.filter(({ submissionId }) => appliedIds.has(submissionId));
+  if (applied.length > 0) {
+    applyBulkDecision(
+      client,
+      organizationId,
+      applied,
+      decision === "approve" ? "accepted" : "archived",
+    );
+  }
+  const failed = messages.length - applied.length;
+  if (failed > 0) await refreshMessages(client, organizationId).catch(() => undefined);
+  return {
+    done: applied.length,
+    failed,
+    appliedIds: applied.map(({ submissionId }) => submissionId),
+  };
 }
 
-/** Deletes every message of a selection, for good. */
-export function deleteMessages(
+/** Deletes every message of a selection, for good, in batches. */
+export async function deleteMessages(
   client: QueryClient,
   organizationId: string,
   messages: ReadonlyArray<DecidedFrom>,
-) {
-  return forEachMessage(client, organizationId, messages, async (message) => {
-    await deleteMessage(organizationId, message.submissionId);
-    applyDeletion(client, organizationId, message);
-  });
+): Promise<BulkResult> {
+  const deleted: Array<DecidedFrom> = [];
+  let countsDrifted = false;
+  for (let start = 0; start < messages.length; start += maxBulkDelete) {
+    const chunk = messages.slice(start, start + maxBulkDelete);
+    try {
+      const result = await requestJson(
+        organizationPath(organizationId, "submission-deletions"),
+        BulkDeletionResult,
+        {
+          method: "POST",
+          json: { submissionIds: chunk.map(({ submissionId }) => submissionId) },
+        },
+      );
+      deleted.push(...chunk);
+      if (result.deleted.length < chunk.length) countsDrifted = true;
+    } catch (cause) {
+      // Stop immediately when the session ended or rights were revoked; otherwise keep going.
+      const status = statusOf(cause);
+      if (status === 401 || status === 403) break;
+    }
+  }
+  if (deleted.length > 0) applyDeletions(client, organizationId, deleted);
+  if (countsDrifted) {
+    void client.invalidateQueries({ queryKey: messageCountsQuery(organizationId).queryKey });
+  }
+  const failed = messages.length - deleted.length;
+  if (failed > 0) await refreshMessages(client, organizationId).catch(() => undefined);
+  return {
+    done: deleted.length,
+    failed,
+    appliedIds: deleted.map(({ submissionId }) => submissionId),
+  };
 }
 
 /** Marks messages read or unread for the whole organization. */

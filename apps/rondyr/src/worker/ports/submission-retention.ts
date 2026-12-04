@@ -35,6 +35,10 @@ export class SubmissionRetention extends Context.Service<
       scope: OrganizationScope,
       submissionId: SubmissionId,
     ) => Effect.Effect<void, SubmissionNotFound | StorageUnavailable>;
+    readonly removeMany: (
+      scope: OrganizationScope,
+      submissionIds: ReadonlyArray<SubmissionId>,
+    ) => Effect.Effect<ReadonlyArray<SubmissionId>, StorageUnavailable>;
     readonly periods: (
       scope: OrganizationScope,
     ) => Effect.Effect<RetentionPeriods, SubmissionRetentionNotFound | StorageUnavailable>;

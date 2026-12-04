@@ -144,21 +144,11 @@ function MessageRow({
       )}
     >
       <span className="relative flex w-10 shrink-0 justify-center pt-3.5">
-        {/* The checkbox itself takes the click, over the whole gutter, so Shift reaches it. */}
-        <input
-          type="checkbox"
-          checked={selected}
-          aria-label={t("inbox.list.selection.select", { sender: senderLabel })}
-          className="absolute inset-0 size-full cursor-pointer appearance-none"
-          onChange={({ nativeEvent }) =>
-            onSelect("shiftKey" in nativeEvent && nativeEvent.shiftKey === true)
-          }
-        />
         {unread && (
           <span
             aria-hidden="true"
             className={cn(
-              "absolute top-4.75 size-2 rounded-full bg-primary transition-opacity duration-150 ease-out group-has-focus-visible:opacity-0 group-hover:opacity-0 pointer-coarse:hidden",
+              "pointer-events-none absolute top-4.75 left-1/2 size-2 -translate-x-1/2 rounded-full bg-primary transition-opacity duration-150 ease-out group-has-focus-visible:opacity-0 group-hover:opacity-0 pointer-coarse:hidden",
               selecting && "opacity-0",
             )}
           />
@@ -169,6 +159,16 @@ function MessageRow({
             "group-has-focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
             !selecting && "opacity-0",
           )}
+        />
+        {/* The checkbox itself takes the click, over the whole gutter, so Shift reaches it. */}
+        <input
+          type="checkbox"
+          checked={selected}
+          aria-label={t("inbox.list.selection.select", { sender: senderLabel })}
+          className="absolute inset-0 size-full cursor-pointer appearance-none"
+          onChange={({ nativeEvent }) =>
+            onSelect("shiftKey" in nativeEvent && nativeEvent.shiftKey === true)
+          }
         />
       </span>
       <Link
@@ -812,7 +812,7 @@ export function MessageList({
         {list.isPending && (
           <MessageListSkeleton label={t("inbox.list.loading")} showEmoji={forms.length > 1} />
         )}
-        {entries?.length === 0 && searchText !== null && (
+        {entries?.length === 0 && !list.hasNextPage && searchText !== null && (
           <div className="grid justify-items-start gap-2 px-4 py-10">
             <h2 className="text-base font-semibold text-balance wrap-anywhere">
               {t("inbox.list.search.empty", { search: searchText })}
@@ -822,7 +822,7 @@ export function MessageList({
             </Button>
           </div>
         )}
-        {entries?.length === 0 && searchText === null && formName !== null && (
+        {entries?.length === 0 && !list.hasNextPage && searchText === null && formName !== null && (
           <div className="grid justify-items-start gap-2 px-4 py-10">
             <h2 className="text-base font-semibold text-balance wrap-anywhere">
               {t("inbox.list.form.empty.title", { name: formName })}
@@ -837,7 +837,7 @@ export function MessageList({
             </Button>
           </div>
         )}
-        {entries?.length === 0 && searchText === null && formName === null && (
+        {entries?.length === 0 && !list.hasNextPage && searchText === null && formName === null && (
           <div className="grid gap-2 px-4 py-10">
             <h2 className="text-base font-semibold text-balance">
               {t(`inbox.list.empty.${folder}.title`)}

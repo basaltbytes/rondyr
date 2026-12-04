@@ -31,9 +31,9 @@ import type { Organization } from "~/lib/api/organizations";
 import type { Folder } from "~/lib/messages-search";
 
 /** What an action did to a selection. */
-export interface SelectionOutcome extends BulkResult {
+export interface SelectionOutcome extends Pick<BulkResult, "done" | "failed"> {
   readonly action: "accepted" | "archived" | "deleted";
-  /** The messages the action was asked for. */
+  /** The messages the action changed. */
   readonly submissionIds: ReadonlyArray<string>;
 }
 
@@ -207,9 +207,10 @@ export function SelectionBar({
     const result = await reviewMessages(queryClient, organization.id, waiting, decision);
     setWorking(false);
     onDone({
-      ...result,
+      done: result.done,
+      failed: result.failed,
       action: decision === "approve" ? "accepted" : "archived",
-      submissionIds: waiting.map(({ submissionId }) => submissionId),
+      submissionIds: result.appliedIds,
     });
   }
 
@@ -218,7 +219,12 @@ export function SelectionBar({
     const result = await deleteMessages(queryClient, organization.id, selected);
     setWorking(false);
     if (result.done === 0) return false;
-    onDone({ ...result, action: "deleted", submissionIds });
+    onDone({
+      done: result.done,
+      failed: result.failed,
+      action: "deleted",
+      submissionIds: result.appliedIds,
+    });
     return true;
   }
 

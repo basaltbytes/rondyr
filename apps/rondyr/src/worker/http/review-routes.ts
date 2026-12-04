@@ -13,12 +13,15 @@ import {
   SetupInbox,
 } from "../../domain/submissions/inbox-setup.ts";
 import {
+  BulkReview,
+  BulkReviewResult,
   InboxFilter,
   InboxPage,
   OrganizationCounts,
   ReadStateChange,
   SubmissionDetail,
 } from "../../domain/submissions/inbox.ts";
+import { Inbox } from "../../domain/submissions/inbox.projection.ts";
 import { InboxStore } from "../../domain/submissions/inbox-store.ts";
 import { ReviewApi } from "../../domain/submissions/review.api.ts";
 import {
@@ -29,6 +32,7 @@ import { OrganizationId, SubmissionId } from "../../domain/submissions/submissio
 import { OrganizationDirectory } from "../ports/organization-directory.ts";
 import { OrganizationQuotas } from "../ports/organization-quotas.ts";
 import {
+  bulkReviewPath,
   countsPath,
   CurrentApiToken,
   decisionPath,
@@ -111,6 +115,7 @@ const withErrors = <A, E, R>(route: Effect.Effect<A, E, R>) =>
         SubmissionNotReviewable: () => errorResponse(409),
         SubmissionNotReclassifiable: () => errorResponse(409),
         SchemaError: () => errorResponse(400),
+        HttpServerError: () => errorResponse(400),
         InvalidInboxCursor: () => errorResponse(400),
       }).pipe(Effect.catch(() => errorResponse(503)));
     }),
@@ -271,6 +276,82 @@ const review = Effect.gen(function* () {
   return yield* HttpServerResponse.schemaJson(SubmissionDetail)(submission, jsonOptions);
 }).pipe(Effect.withSpan("Http.reviewSubmission"));
 
+/**
+ * Accepts or archives several quarantined messages in one request, scoped strictly
+ * to the URL's organization. Each submission runs through its aggregate so events,
+ * projections and deliveries stay intact; messages that cannot be decided are
+ * reported in `failed` while the others succeed.
+ */
+const reviewMany = Effect.gen(function* () {
+  const { organizationId } = yield* HttpRouter.schemaPathParams(OrganizationPath);
+  const { userId, organizations } = yield* memberships;
+  const member = organizations.find(({ id }) => id === organizationId);
+  if (member === undefined) return yield* errorResponse(404);
+  if (!allows(member.role, "review-submissions")) return yield* errorResponse(403);
+  const { submissionIds, decision } = yield* HttpServerRequest.schemaBodyJson(BulkReview, {
+    onExcessProperty: "error",
+  });
+  const uniqueIds = Array.from(new Set(submissionIds));
+  yield* Effect.annotateCurrentSpan({
+    organizationId,
+    "review.decision": decision,
+    "review.requested": uniqueIds.length,
+  });
+  const session = ReviewSession.of((effect) =>
+    Effect.provideService(effect, CurrentReviewer, {
+      userId,
+      memberships: [{ organizationId, role: member.role }],
+    }),
+  );
+  const client = yield* ReviewApi.clientInProcess.pipe(
+    Effect.provideService(ReviewSession, session),
+  );
+  const outcomes = yield* Effect.forEach(
+    uniqueIds,
+    (submissionId) =>
+      (decision === "approve"
+        ? client.ApproveSubmission(submissionId)
+        : client.DismissSubmission(submissionId)
+      ).pipe(
+        Effect.map((receipt) => ({ _tag: "Applied" as const, submissionId, receipt })),
+        Effect.catchTags({
+          SubmissionNotFound: () => Effect.succeed({ _tag: "Failed" as const, submissionId }),
+          SubmissionNotReviewable: () => Effect.succeed({ _tag: "Failed" as const, submissionId }),
+        }),
+      ),
+    { concurrency: 6 },
+  );
+  const applied = outcomes.filter((outcome) => outcome._tag === "Applied");
+  const failed = outcomes
+    .filter((outcome) => outcome._tag === "Failed")
+    .map(({ submissionId }) => submissionId);
+  yield* Effect.forEach(
+    applied,
+    ({ submissionId, receipt }) =>
+      Inbox.caughtUp(receipt).pipe(
+        Effect.catchTag("ConsistencyTimeout", () =>
+          Effect.logWarning("Bulk review inbox projection timed out waiting for catch-up", {
+            organizationId,
+            submissionId,
+            decision,
+          }),
+        ),
+      ),
+    { concurrency: 6, discard: true },
+  );
+  yield* Effect.annotateCurrentSpan({
+    "review.applied": applied.length,
+    "review.failed": failed.length,
+  });
+  return yield* HttpServerResponse.schemaJson(BulkReviewResult)(
+    { applied: applied.map(({ submissionId }) => submissionId), failed },
+    jsonOptions,
+  );
+}).pipe(
+  Effect.withSpan("Http.reviewSubmissions"),
+  Effect.provideService(HttpIncomingMessage.MaxBodySize, ByteSize.kibibytes(8)),
+);
+
 export const reviewRoutes = Layer.mergeAll(
   HttpRouter.add("GET", organizationPath, withErrors(organizationList)),
   HttpRouter.add("POST", organizationPath, withErrors(create)),
@@ -278,6 +359,7 @@ export const reviewRoutes = Layer.mergeAll(
   HttpRouter.add("GET", submissionsPath, withErrors(list)),
   HttpRouter.add("GET", countsPath, withErrors(counts)),
   HttpRouter.add("POST", readStatePath, withErrors(readState)),
+  HttpRouter.add("POST", bulkReviewPath, withErrors(reviewMany)),
   HttpRouter.add("GET", detailPath, withErrors(detail)),
   HttpRouter.add("POST", decisionPath, withErrors(review)),
 );

@@ -15,6 +15,7 @@ import { d1, database } from "./d1.ts";
 const unreadable = () => StorageUnavailable.make();
 const decodePeriods = Schema.decodeUnknownEffect(RetentionPeriods);
 const decodeIds = Schema.decodeUnknownEffect(Schema.Array(Schema.Struct({ id: SubmissionId })));
+const encodeIds = Schema.encodeEffect(Schema.fromJsonString(Schema.Array(SubmissionId)));
 
 // The statuses of each lane, and the period of the organization that covers them.
 // A message still received or being classified has no inbox status here and is kept.
@@ -69,6 +70,40 @@ const remove = Effect.fn("SubmissionRetention.remove")(function* (
   );
   const rows = yield* decodeIds(deleted?.results).pipe(Effect.mapError(unreadable));
   if (rows.length === 0) return yield* SubmissionNotFound.make();
+});
+
+const removeMany = Effect.fn("SubmissionRetention.removeMany")(function* (
+  scope: OrganizationScope,
+  submissionIds: ReadonlyArray<SubmissionId>,
+) {
+  const db = yield* database;
+  const now = yield* Clock.currentTimeMillis;
+  const ids = yield* encodeIds(submissionIds).pipe(Effect.orDie);
+  // ?1 account, ?2 organization, ?3 submission IDs JSON array, ?4 time.
+  const [, deleted] = yield* d1(() =>
+    db.batch([
+      db
+        .prepare(`
+        INSERT INTO submission_deletions (submission_id, organization_id, deleted_at, deleted_by, cause)
+        SELECT id, organization_id, ?4, ?1, 'request' FROM submissions
+        WHERE organization_id = ?2
+          AND id IN (SELECT value FROM json_each(?3))
+          AND EXISTS (${admin})
+      `)
+        .bind(scope.userId, scope.organizationId, ids, now),
+      db
+        .prepare(`
+        DELETE FROM submissions
+        WHERE organization_id = ?2
+          AND id IN (SELECT value FROM json_each(?3))
+          AND EXISTS (${admin})
+        RETURNING id
+      `)
+        .bind(scope.userId, scope.organizationId, ids),
+    ]),
+  );
+  const rows = yield* decodeIds(deleted?.results).pipe(Effect.mapError(unreadable));
+  return rows.map(({ id }) => id);
 });
 
 const columns = "accepted_retention_days AS accepted, quarantine_retention_days AS quarantine";
@@ -171,6 +206,7 @@ const purgeLane = Effect.fn("SubmissionRetention.purgeLane")(function* (
 
 export const submissionRetentionLive = Layer.succeed(SubmissionRetention, {
   remove,
+  removeMany,
   periods,
   savePeriods,
   retentionLanes,
