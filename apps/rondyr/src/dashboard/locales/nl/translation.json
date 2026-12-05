@@ -7,8 +7,8 @@
     "saved": "Opgeslagen",
     "retry": "Opnieuw proberen",
     "readFailure": {
-      "unreachable": "De server reageerde niet. Controleer je verbinding en probeer het opnieuw.",
-      "unreadable": "Het dashboard kon het antwoord van de server niet lezen. Dit gebeurt wanneer ze niet dezelfde versie hebben. Laad de pagina opnieuw.",
+      "unreachable": "De server reageert niet. Controleer je verbinding en probeer het opnieuw.",
+      "unreadable": "Het dashboard kan het antwoord van de server niet lezen. Dit gebeurt als beide niet dezelfde versie hebben. Laad de pagina opnieuw.",
       "status": "De server gaf een fout terug (HTTP {{status}})."
     }
   },
@@ -33,17 +33,17 @@
   },
   "notFound": {
     "title": "Pagina niet gevonden",
-    "description": "Op dit adres staat niets, of het hoort bij een organisatie waar je account geen lid van is.",
-    "messages": "Naar de berichten"
+    "description": "Op dit adres staat niets, of het hoort bij een organisatie waarvan je account geen lid is.",
+    "messages": "Naar berichten"
   },
   "errorBoundary": {
-    "title": "Er ging iets mis",
-    "description": "Deze weergave kon niet worden getoond. Probeer het opnieuw of laad de pagina opnieuw.",
+    "title": "Er is iets misgegaan",
+    "description": "Deze weergave kan niet worden geladen. Probeer het nog eens of laad de pagina opnieuw.",
     "retry": "Opnieuw proberen",
     "reload": "Pagina opnieuw laden",
-    "home": "Naar de berichten",
-    "sectionTitle": "Dit onderdeel kon niet worden weergegeven.",
-    "sectionDescription": "Er trad hier een onverwachte weergavefout op. De rest van de pagina blijft bruikbaar."
+    "home": "Naar berichten",
+    "sectionTitle": "Dit onderdeel kan niet worden weergegeven.",
+    "sectionDescription": "Er is hier een onverwachte weergavefout opgetreden. De rest van de pagina blijft bruikbaar."
   },
   "sidebar": {
     "menu": "Menu",
@@ -58,44 +58,44 @@
     },
     "signIn": {
       "title": "Inloggen",
-      "description": "Het account van deze Rondyr-installatie.",
+      "description": "Het account voor deze Rondyr-installatie.",
       "email": "E-mailadres",
       "submit": "Inloggen met een passkey",
       "pending": "Inloggen…",
       "problems": {
-        "rateLimited": "Te veel pogingen. Probeer het over een moment opnieuw.",
+        "rateLimited": "Te veel pogingen. Probeer het straks opnieuw.",
         "unavailable": "De inlogservice is niet beschikbaar.",
-        "refused": "Deze passkey werd niet herkend.",
-        "cancelled": "De passkey-prompt is geannuleerd.",
+        "refused": "Deze passkey is niet herkend.",
+        "cancelled": "Het passkey-verzoek is geannuleerd.",
         "unsupported": "Deze browser ondersteunt geen passkeys.",
         "failed": "Inloggen mislukt. Probeer het opnieuw."
       },
       "sessionEnded": "Je sessie is verlopen. Log opnieuw in om terug te gaan naar de pagina waar je was.",
-      "noPasskeyHint": "Geen passkey voor deze site? De beheerder van deze Rondyr kan de secret RONDYR_RECOVERY_TOKEN instellen op de Worker. Laad deze pagina daarna opnieuw om een passkey te registreren."
+      "noPasskeyHint": "Geen passkey voor deze site? De beheerder van deze Rondyr kan het secret RONDYR_RECOVERY_TOKEN instellen op de Worker. Laad deze pagina daarna opnieuw om een passkey te registreren."
     },
     "otp": {
       "toggle": "Of inloggen met een e-mailcode",
       "send": "Inlogcode versturen",
       "sending": "Versturen…",
-      "sent": "Als er een account met {{email}} bestaat, is er een 6-cijferige code onderweg. De code verloopt na 10 minuten.",
+      "sent": "Als er een account bestaat voor {{email}}, is er een 6-cijferige code onderweg. Deze verloopt over 10 minuten.",
       "code": "6-cijferige code",
       "verify": "Inloggen met code",
       "verifying": "Controleren…",
-      "changeEmail": "Een ander e-mailadres gebruiken",
+      "changeEmail": "Ander e-mailadres gebruiken",
       "back": "Terug naar inloggen met passkey",
       "problems": {
-        "rateLimited": "Te veel pogingen. Probeer het over een moment opnieuw.",
+        "rateLimited": "Te veel pogingen. Probeer het straks opnieuw.",
         "noProvider": "Deze server verstuurt geen e-mail, dus e-mailcodes zijn niet beschikbaar.",
-        "invalid": "Die code is ongeldig of verlopen. Vraag een nieuwe aan.",
-        "failed": "Kon niet inloggen met die code. Probeer het opnieuw."
+        "invalid": "Deze code is ongeldig of verlopen. Vraag een nieuwe aan.",
+        "failed": "Inloggen met deze code is mislukt. Probeer het opnieuw."
       }
     },
     "recovery": {
       "toggle": "Toegang herstellen",
       "title": "Toegang herstellen",
-      "description": "Gebruik het hersteltoken van de deployment om een nieuwe passkey op dit domein te registreren voor een bestaand account.",
+      "description": "Gebruik het hersteltoken van de deployment om voor een bestaand account een nieuwe passkey op dit domein te registreren.",
       "token": "Hersteltoken",
-      "tokenHint": "De secret RONDYR_RECOVERY_TOKEN van de Worker, minimaal {{minimum}} tekens.",
+      "tokenHint": "Het secret RONDYR_RECOVERY_TOKEN van de Worker, minimaal {{minimum}} tekens.",
       "deleteReminder": "Verwijder RONDYR_RECOVERY_TOKEN uit je Cloudflare-instellingen zodra je bent ingelogd.",
       "submit": "Passkey registreren en inloggen",
       "pending": "Passkey registreren…",
@@ -104,7 +104,7 @@
         "rateLimited": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
         "refused": "Controleer het hersteltoken en het e-mailadres.",
         "rejected": "Deze passkey kon niet worden geregistreerd. Probeer een andere.",
-        "cancelled": "De passkey-prompt is geannuleerd.",
+        "cancelled": "Het passkey-verzoek is geannuleerd.",
         "unsupported": "Deze browser ondersteunt geen passkeys.",
         "failed": "Herstellen mislukt. Probeer het opnieuw."
       }
@@ -114,25 +114,25 @@
       "description": "Beheer de passkeys waarmee je kunt inloggen op je account.",
       "close": "Sluiten",
       "passkeys": "Passkeys",
-      "loadFailed": "Kon je passkeys niet laden.",
-      "empty": "Nog geen passkeys geregistreerd op dit account.",
+      "loadFailed": "Je passkeys konden niet worden geladen.",
+      "empty": "Er zijn nog geen passkeys geregistreerd voor dit account.",
       "otherDomain": "Ander domein ({{domain}})",
       "addedNeverUsed": "Toegevoegd op {{date}} · Nooit gebruikt",
       "addedLastUsed": "Toegevoegd op {{added}} · Laatst gebruikt op {{lastUsed}}",
-      "passkeyName": "Naam van passkey",
+      "passkeyName": "Naam van de passkey",
       "renameLabel": "Passkey {{name}} hernoemen",
       "deleteLabel": "Passkey {{name}} verwijderen",
-      "lastPasskeyHint": "Voeg eerst een andere passkey voor dit domein toe voordat je de laatste verwijdert: e-mailcodes voor inloggen staan op deze server uit.",
-      "newPasskeyName": "Naam van nieuwe passkey (optioneel)",
+      "lastPasskeyHint": "Voeg eerst een andere passkey voor dit domein toe voordat je de laatste verwijdert: inlogcodes per e-mail staan uit op deze server.",
+      "newPasskeyName": "Naam voor nieuwe passkey (optioneel)",
       "newPasskeyPlaceholder": "Laptop Touch ID",
       "add": "Passkey toevoegen",
       "adding": "Passkey toevoegen…",
       "problems": {
         "lastPasskey": "Je kunt je laatste passkey voor dit domein niet verwijderen als e-mailcodes zijn uitgeschakeld.",
         "exists": "Deze passkey is al geregistreerd.",
-        "cancelled": "De passkey-prompt is geannuleerd.",
+        "cancelled": "Het passkey-verzoek is geannuleerd.",
         "unsupported": "Deze browser ondersteunt geen passkeys.",
-        "failed": "Kon de passkeys niet bijwerken. Probeer het opnieuw."
+        "failed": "De passkeys konden niet worden bijgewerkt. Probeer het opnieuw."
       },
       "unnamed": "Passkey",
       "deleteSignsOut": "Als je een passkey verwijdert, wordt je account op alle andere apparaten uitgelogd.",
@@ -149,21 +149,21 @@
   },
   "setup": {
     "title": "Eigenaarsaccount aanmaken",
-    "description": "Deze Rondyr heeft nog geen account. Vul het insteltoken in dat bij het deployen is gekozen en registreer daarna een passkey voor het eigenaarsaccount.",
-    "token": "Insteltoken",
-    "tokenHint": "De secret RONDYR_SETUP_TOKEN van de Worker, minimaal {{minimum}} tekens.",
+    "description": "Deze Rondyr heeft nog geen account. Vul het setup-token in dat bij de deployment is gekozen en registreer daarna een passkey voor het eigenaarsaccount.",
+    "token": "Setup-token",
+    "tokenHint": "Het secret RONDYR_SETUP_TOKEN van de Worker, minimaal {{minimum}} tekens.",
     "name": "Je naam",
     "email": "E-mailadres",
     "submit": "Account aanmaken met een passkey",
     "creating": "Aanmaken…",
-    "tokenMissing": "Deze Rondyr heeft nog geen insteltoken, dus niemand kan het eigenaarsaccount aanmaken.",
-    "tokenTooShort": "Het insteltoken van deze Rondyr is korter dan {{minimum}} tekens, dus Rondyr weigert het.",
-    "addToken": "Open in het Cloudflare-dashboard Workers & Pages, kies deze Worker en ga naar Settings › Variables and Secrets. Voeg een secret toe met de naam RONDYR_SETUP_TOKEN (een wachtwoordzin van minimaal {{minimum}} tekens) en laad deze pagina daarna opnieuw.",
+    "tokenMissing": "Deze Rondyr heeft nog geen setup-token, dus niemand kan het eigenaarsaccount aanmaken.",
+    "tokenTooShort": "Het setup-token van deze Rondyr is korter dan {{minimum}} tekens en wordt daarom geweigerd.",
+    "addToken": "Open in het Cloudflare-dashboard Workers & Pages, selecteer deze Worker en ga naar Settings › Variables and Secrets. Voeg een secret toe met de naam RONDYR_SETUP_TOKEN (een wachtwoordzin van minimaal {{minimum}} tekens) en laad deze pagina daarna opnieuw.",
     "problems": {
       "rejected": "Controleer de naam en het e-mailadres.",
-      "refused": "Dit insteltoken klopt niet, of het eigenaarsaccount bestaat al.",
+      "refused": "Dit setup-token klopt niet, of het eigenaarsaccount bestaat al.",
       "rateLimited": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
-      "cancelled": "De passkey-prompt is geannuleerd. Er is geen account aangemaakt.",
+      "cancelled": "Het passkey-verzoek is geannuleerd. Er is geen account aangemaakt.",
       "unsupported": "Deze browser ondersteunt geen passkeys.",
       "failed": "Het account kon niet worden aangemaakt. Probeer het opnieuw."
     }
@@ -177,7 +177,7 @@
       "classification-error": "AI-analyse mislukt",
       "honeypot": "Honeypotveld ingevuld",
       "repetition": "Herhaalde berichten",
-      "turnstile-failed": "Turnstile geweigerd",
+      "turnstile-failed": "Geweigerd door Turnstile",
       "blocked-term": "Geblokkeerd woord",
       "quota": "Daglimiet bereikt"
     },
@@ -195,22 +195,22 @@
     "unavailable": "De verwerkingsstatus is niet beschikbaar. Probeer het opnieuw.",
     "cron": {
       "last": "Laatste geslaagde Cron-run: <value>{{date}}</value>",
-      "never": "Laatste geslaagde Cron-run: <value>geen geregistreerd</value>"
+      "never": "Laatste geslaagde Cron-run: <value>nog geen</value>"
     },
     "noOrganizations": "Geen organisaties.",
     "organization": "Status van {{name}}",
     "queue": {
       "title": "Wachtrij voor AI-analyse",
       "pending": "Openstaande events",
-      "oldestAge": "Leeftijd van de oudste",
+      "oldestAge": "Wachttijd van de oudste",
       "empty": "Geen",
       "stuck": "Vastgelopen"
     },
     "stuck": {
       "title": "Vastgelopen berichten",
-      "description": "De Cron is na 12 pogingen gestopt met het aanbieden van deze berichten. Ze zijn wel opgeslagen. Zodra de oorzaak is opgelost, kun je ze één voor één opnieuw proberen.",
+      "description": "De Cron-taak is na 12 pogingen gestopt met het aanbieden van deze berichten. Ze zijn wel opgeslagen. Zodra de oorzaak is verholpen, kun je ze één voor één opnieuw proberen.",
       "loading": "Vastgelopen berichten laden…",
-      "loadFailed": "De vastgelopen berichten zijn niet beschikbaar. Vernieuw de pagina.",
+      "loadFailed": "De vastgelopen berichten kunnen niet worden geladen. Vernieuw de pagina.",
       "received": "Ontvangen op {{date}}",
       "retry": "Opnieuw proberen",
       "retryFailed": "De nieuwe poging kon niet worden opgeslagen. Probeer het opnieuw.",
@@ -230,34 +230,34 @@
     "title": "Classificatie",
     "verdicts": {
       "acceptedAutomatic": "Automatisch geaccepteerd door {{classifier}}",
-      "nothingFired": "Geen enkele controle stuurde het door ter beoordeling.",
+      "nothingFired": "Geen enkele controle heeft het ter beoordeling doorgestuurd.",
       "offTopic": "Gelabeld als Off-topic: relevantie van {{score}} voor je organisatie.",
       "acceptedManual": "Geaccepteerd door {{actor}}",
-      "byHand": "Handmatig besloten.",
-      "byHandAfter": "Handmatig besloten. Het stond ter beoordeling ({{reason}}).",
+      "byHand": "Handmatig beoordeeld.",
+      "byHandAfter": "Handmatig beoordeeld. Het stond ter beoordeling ({{reason}}).",
       "archived": "Gearchiveerd door {{actor}}",
       "archivedGeneric": "Gearchiveerd",
       "notDelivered": "Het bericht is niet afgeleverd.",
       "archivedAfter": "Het stond ter beoordeling ({{reason}}) en is niet afgeleverd.",
       "queued": "Wacht op de AI-analyse",
-      "queuedDetail": "Geen enkele ontvangstcontrole stuurde het door ter beoordeling. Het wacht in de wachtrij op de AI-analyse.",
+      "queuedDetail": "Geen enkele ontvangstcontrole heeft het ter beoordeling doorgestuurd. Het wacht in de wachtrij op de AI-analyse.",
       "stuck": "Vastgelopen in de wachtrij",
-      "stuckDetail_one": "Het doorzetten naar de AI-analyse stopte na {{count}} poging. Probeer het opnieuw via Beheer → Status zodra de oorzaak is opgelost.",
-      "stuckDetail_other": "Het doorzetten naar de AI-analyse stopte na {{count}} pogingen. Probeer het opnieuw via Beheer → Status zodra de oorzaak is opgelost.",
-      "analyzing": "AI-analyse bezig",
-      "analyzingDetail": "Geen enkele ontvangstcontrole stuurde het door ter beoordeling. De AI-analyse draait nu.",
-      "atIntake": "Bij ontvangst doorgestuurd ter beoordeling, zonder AI-analyse.",
+      "stuckDetail_one": "Het doorzetten naar de AI-analyse is na {{count}} poging gestopt. Probeer het opnieuw via Beheer → Status zodra de oorzaak is verholpen.",
+      "stuckDetail_other": "Het doorzetten naar de AI-analyse is na {{count}} pogingen gestopt. Probeer het opnieuw via Beheer → Status zodra de oorzaak is verholpen.",
+      "analyzing": "Bezig met AI-analyse",
+      "analyzingDetail": "Geen enkele ontvangstcontrole heeft het ter beoordeling doorgestuurd. De AI-analyse wordt nu uitgevoerd.",
+      "atIntake": "Bij ontvangst ter beoordeling doorgestuurd, zonder AI-analyse.",
       "sameContent_one": "Dezelfde tekst al {{count}} keer ontvangen in {{days}} dagen",
       "sameContent_other": "Dezelfde tekst al {{count}} keer ontvangen in {{days}} dagen",
       "sameSender_one": "{{count}} eerder bericht vanaf hetzelfde adres in {{days}} dagen",
       "sameSender_other": "{{count}} eerdere berichten vanaf hetzelfde adres in {{days}} dagen",
       "sameSenderToo_one": "En {{count}} eerder bericht vanaf hetzelfde adres.",
       "sameSenderToo_other": "En {{count}} eerdere berichten vanaf hetzelfde adres.",
-      "honeypot": "Het honeypotveld was ingevuld",
+      "honeypot": "Het honeypotveld is ingevuld",
       "honeypotDetail": "Het verborgen veld “{{field}}” bevatte tekst. Bezoekers zien dit veld niet; bots vullen het in.",
-      "turnstile": "Turnstile weigerde het bericht",
+      "turnstile": "Turnstile heeft het bericht geweigerd",
       "blockedTerm": "Bevat “{{term}}”",
-      "blockedTermDetail": "Geblokkeerd woord uit de {{scope}}. Bij ontvangst doorgestuurd ter beoordeling, zonder AI-analyse.",
+      "blockedTermDetail": "Geblokkeerd woord uit de {{scope}}. Bij ontvangst ter beoordeling doorgestuurd, zonder AI-analyse.",
       "quota": "Daglimiet voor AI-analyses bereikt",
       "quotaDetail": "Die dag zijn {{used}} van de {{limit}} AI-analyses gebruikt. Het bericht wacht op jouw beslissing.",
       "waitsForYou": "Het bericht wacht op jouw beslissing.",
@@ -267,21 +267,21 @@
       "classificationErrorAttempts_other": "{{reason}} {{count}} pogingen. Gebruik Opnieuw analyseren bovenaan het bericht.",
       "classificationErrorCode_one": "{{reason}} {{count}} poging, foutcode {{code}}. Gebruik Opnieuw analyseren bovenaan het bericht.",
       "classificationErrorCode_other": "{{reason}} {{count}} pogingen, foutcode {{code}}. Gebruik Opnieuw analyseren bovenaan het bericht.",
-      "byAi": "Door de AI-analyse doorgestuurd ter beoordeling ({{reason}})",
+      "byAi": "Door de AI-analyse ter beoordeling doorgestuurd ({{reason}})",
       "unrecordedScores": "Voor berichten die vóór deze update zijn geanalyseerd, zijn geen scores opgeslagen.",
-      "probableSpam": "{{classifier}} beoordeelt het als {{score}} spam",
-      "ambiguous": "{{classifier}} beoordeelt het als {{score}} spam, zonder zekerheid",
-      "solicitation": "Waarschijnlijke commerciële acquisitie ({{score}})",
+      "probableSpam": "{{classifier}} beoordeelt dit als {{score}} spam",
+      "ambiguous": "{{classifier}} beoordeelt dit als {{score}} spam, zonder zekerheid",
+      "solicitation": "Waarschijnlijk commerciële acquisitie ({{score}})",
       "lowRelevance": "Relevantie van {{score}} voor je organisatie",
-      "fromThreshold": "Gaat ter beoordeling vanaf {{threshold}}.",
-      "aboveThreshold": "Gaat ter beoordeling boven {{threshold}}.",
-      "belowMinimum": "Gaat ter beoordeling onder {{threshold}}.",
-      "secondOpinionKept": "De second opinion hield twijfel over, dus het bericht wacht op jouw beslissing.",
-      "otherRules_one": "{{count}} andere regel had het ook ter beoordeling gestuurd.",
-      "otherRules_other": "{{count}} andere regels hadden het ook ter beoordeling gestuurd."
+      "fromThreshold": "Wordt ter beoordeling doorgestuurd vanaf {{threshold}}.",
+      "aboveThreshold": "Wordt ter beoordeling doorgestuurd boven {{threshold}}.",
+      "belowMinimum": "Wordt ter beoordeling doorgestuurd onder {{threshold}}.",
+      "secondOpinionKept": "De second opinion liet de twijfel bestaan, dus het bericht wacht op jouw beslissing.",
+      "otherRules_one": "{{count}} andere regel zou het ook ter beoordeling hebben doorgestuurd.",
+      "otherRules_other": "{{count}} andere regels zouden het ook ter beoordeling hebben doorgestuurd."
     },
     "table": {
-      "caption": "Controles van de classificatie van dit bericht",
+      "caption": "Classificatiecontroles voor dit bericht",
       "check": "Controle",
       "onArrival": "Bij aankomst",
       "intake": "Ontvangst",
@@ -344,7 +344,7 @@
       "escalation": {
         "name": "Second opinion · {{classifier}}",
         "cleared": "twijfel weggenomen",
-        "confirmed": "twijfel gebleven",
+        "confirmed": "twijfel blijft",
         "skipped": "niet gevraagd",
         "failed": "mislukt"
       },
@@ -363,9 +363,9 @@
       }
     },
     "ai": {
-      "skipped": "Niet uitgevoerd: het bericht was al doorgestuurd ter beoordeling. Er is geen AI-analyse gebruikt.",
+      "skipped": "Niet uitgevoerd: het bericht was al ter beoordeling doorgestuurd. Er is geen AI-analyse gebruikt.",
       "queued": "Wacht in de wachtrij.",
-      "analyzing": "Analyse is bezig.",
+      "analyzing": "Analyse wordt uitgevoerd.",
       "unrecorded": "Voor dit bericht zijn geen scores opgeslagen.",
       "byAfterAttempts_one": "{{classifier}} · geslaagd na {{count}} poging",
       "byAfterAttempts_other": "{{classifier}} · geslaagd na {{count}} pogingen",
@@ -387,13 +387,13 @@
       "acceptedOffTopic": "Zou worden geaccepteerd, gelabeld als off-topic",
       "stillAccepted": "Nog steeds geaccepteerd",
       "stillAcceptedOffTopic": "Nog steeds geaccepteerd, gelabeld als off-topic",
-      "quarantined": "Zou ter beoordeling gaan ({{reason}})",
+      "quarantined": "Zou ter beoordeling worden doorgestuurd ({{reason}})",
       "stillQuarantined": "Nog steeds te beoordelen ({{reason}})",
       "containsTerm": "bevat “{{term}}”",
       "error": "De AI-analyse zou mislukken. {{reason}}",
       "notRechecked": "Herhalingen, het honeypotveld en Turnstile worden niet opnieuw gecontroleerd.",
       "dryRun": "Simulatie: er is niets veranderd aan dit bericht.",
-      "quotaReached": "De daglimiet voor AI-analyses is bereikt, dus de test kon niet draaien. Probeer het morgen opnieuw of verhoog de limiet bij Dagelijkse quota.",
+      "quotaReached": "De daglimiet voor AI-analyses is bereikt, waardoor de test niet kon worden uitgevoerd. Probeer het morgen opnieuw of verhoog de limiet bij Dagelijkse quota.",
       "failed": "De test kon niet worden uitgevoerd. Probeer het opnieuw."
     },
     "technical": {
@@ -408,10 +408,10 @@
     },
     "timeline": {
       "received": "Bericht ontvangen",
-      "quarantinedAtIntake": "Bij ontvangst ter beoordeling gestuurd ({{reason}})",
-      "classificationStarted": "Verzonden naar AI-analyse",
+      "quarantinedAtIntake": "Bij ontvangst ter beoordeling doorgestuurd ({{reason}})",
+      "classificationStarted": "Naar AI-analyse gestuurd",
       "reclassificationRequested": "Nieuwe AI-analyse aangevraagd door {{actor}}",
-      "quarantined": "Ter beoordeling gestuurd ({{reason}})",
+      "quarantined": "Ter beoordeling doorgestuurd ({{reason}})",
       "acceptedAutomatic": "Automatisch geaccepteerd door {{classifier}}",
       "acceptedAutomaticOffTopic": "Automatisch geaccepteerd door {{classifier}} (Off-topic)",
       "acceptedManual": "Handmatig geaccepteerd door {{actor}}",
@@ -427,7 +427,7 @@
     "turnstileCauses": {
       "missing-token": "Het bericht bevatte geen Turnstile-token.",
       "rejected": "Cloudflare heeft het Turnstile-token geweigerd.",
-      "key-changed": "De geheime Turnstile-sleutel van het formulier is gewijzigd tijdens de verificatie."
+      "key-changed": "De Turnstile secret key van het formulier is tijdens de verificatie gewijzigd."
     },
     "blockedScopes": {
       "form": "formulierlijst",
@@ -438,9 +438,9 @@
       "policy-unavailable": "De instellingen voor AI-analyse konden niet uit de database worden gelezen.",
       "policy-unreadable": "De opgeslagen instellingen voor AI-analyse of de modelnaam zijn ongeldig.",
       "message-unreadable": "Het opgeslagen bericht kon niet worden gelezen voor de AI-analyse.",
-      "timeout": "Het AI-model antwoordde niet binnen 12 seconden.",
+      "timeout": "Het AI-model reageerde niet binnen 12 seconden.",
       "upstream-error": "De AI-service gaf een fout terug.",
-      "invalid-response": "Het AI-model gaf een onvolledig of onleesbaar antwoord terug.",
+      "invalid-response": "Het AI-model gaf een onvolledig of onleesbaar antwoord.",
       "reservation-unavailable": "De daglimiet voor AI-analyses kon niet worden gecontroleerd."
     }
   },
@@ -492,10 +492,10 @@
       "loading": "Organisaties laden…",
       "unavailable": {
         "title": "Rondyr kan je organisaties niet tonen",
-        "unreachable": "De server reageerde niet. Controleer je verbinding en probeer het opnieuw.",
-        "status": "De server gaf een fout terug (HTTP {{status}}). Als je deze instantie beheert, lees dan de logs van de Worker en controleer of de databasemigraties zijn uitgevoerd.",
+        "unreachable": "De server reageert niet. Controleer je verbinding en probeer het opnieuw.",
+        "status": "De server gaf een fout terug (HTTP {{status}}). Als je deze instantie beheert, bekijk dan de logs van de Worker en controleer of de databasemigraties zijn uitgevoerd.",
         "signedOut": "Je sessie is verlopen. Log uit en log daarna opnieuw in.",
-        "unreadable": "Het dashboard kon het antwoord van de server niet lezen. Dit gebeurt wanneer ze niet dezelfde versie hebben. Laad de pagina opnieuw.",
+        "unreadable": "Het dashboard kan het antwoord van de server niet lezen. Dit gebeurt als beide niet dezelfde versie hebben. Laad de pagina opnieuw.",
         "retry": "Opnieuw proberen"
       }
     },
@@ -511,7 +511,7 @@
     },
     "noOrganization": {
       "title": "Je hoort bij geen enkele organisatie",
-      "description": "Je account is geen lid van een organisatie op deze Rondyr. Vraag een beheerder van een organisatie om een uitnodiging en open de link ervan."
+      "description": "Je account is geen lid van een organisatie op deze Rondyr. Vraag een beheerder van een organisatie om een uitnodiging en open de bijbehorende link."
     },
     "business": {
       "label": "Activiteiten van de organisatie",
@@ -520,22 +520,22 @@
     "list": {
       "label": "Berichtenlijst",
       "loading": "Berichten laden…",
-      "loadFailed": "Kon de berichten niet laden.",
+      "loadFailed": "De berichten konden niet worden geladen.",
       "more": "Meer berichten tonen",
       "loadingMore": "Laden…",
       "yesterday": "gisteren",
       "empty": {
         "quarantined": {
           "title": "Niets te beoordelen",
-          "note": "Berichten die beoordeeld moeten worden verschijnen hier totdat je een beslissing neemt."
+          "note": "Berichten die beoordeeld moeten worden, verschijnen hier totdat je een beslissing neemt."
         },
         "accepted": {
           "title": "Geen berichten",
-          "note": "Berichten die door de classificatie of door jou zijn geaccepteerd verschijnen hier."
+          "note": "Berichten die door de classificatie of door jou zijn geaccepteerd, verschijnen hier."
         },
         "archived": {
           "title": "Geen berichten",
-          "note": "Berichten die je archiveert verschijnen hier."
+          "note": "Berichten die je archiveert, verschijnen hier."
         },
         "all": {
           "title": "Geen berichten ontvangen",
@@ -557,7 +557,7 @@
       },
       "search": {
         "label": "Berichten doorzoeken",
-        "placeholder": "Zoek in de berichten",
+        "placeholder": "Zoek in berichten",
         "clear": "Zoekopdracht wissen",
         "searching": "Zoeken…",
         "results_one": "{{count}} resultaat",
@@ -573,10 +573,10 @@
       "export": {
         "label": "Deze lijst exporteren",
         "csv": "CSV",
-        "csvAbout": "Voor een spreadsheet, met één kolom voor elk veelgebruikt veld.",
+        "csvAbout": "Voor een spreadsheet, met één kolom per veelgebruikt veld.",
         "jsonl": "JSON Lines",
-        "jsonlAbout": "Eén JSON-object per bericht, met al zijn velden.",
-        "limit": "De lijst zoals die hier is gefilterd, tot maximaal de 10.000 nieuwste berichten."
+        "jsonlAbout": "Eén JSON-object per bericht, met alle velden.",
+        "limit": "De gefilterde lijst zoals je die hier ziet, tot maximaal de 10.000 nieuwste berichten."
       },
       "unread": "Ongelezen",
       "selection": {
@@ -603,7 +603,7 @@
           "action": "Geselecteerde berichten verwijderen",
           "title_one": "{{count}} bericht verwijderen?",
           "title_other": "{{count}} berichten verwijderen?",
-          "description": "De berichten, hun afleveringen en hun pogingen worden definitief verwijderd. Rondyr bewaart alleen een regel met wie welk bericht wanneer heeft verwijderd.",
+          "description": "De berichten, de afleveringen en alle pogingen worden definitief verwijderd. Rondyr bewaart alleen een logregel met wie welk bericht wanneer heeft verwijderd.",
           "failed": "De berichten konden niet worden verwijderd. Probeer het opnieuw."
         }
       }
@@ -615,15 +615,15 @@
       "accept": "Accepteren",
       "acceptAndSend": "Accepteren en verzenden",
       "reclassify": "Opnieuw analyseren",
-      "matchedTerm": "Overeenkomst met “{{term}}”",
-      "analyzing": "De AI-analyse van dit bericht loopt. Vernieuw de lijst om het resultaat te zien.",
+      "matchedTerm": "Komt overeen met “{{term}}”",
+      "analyzing": "De AI-analyse van dit bericht wordt uitgevoerd. Vernieuw de lijst om het resultaat te zien.",
       "nothingToReview": "Niets te beoordelen",
       "noOpenMessage": "Geen bericht geopend",
       "position": "{{position}} van {{total}}",
       "previous": "Vorig bericht",
       "next": "Volgend bericht",
       "detail": {
-        "loadFailed": "Kon het volledige bericht niet laden. Lange velden zijn ingekort.",
+        "loadFailed": "Het volledige bericht kon niet worden geladen. Lange velden zijn ingekort.",
         "retry": "Opnieuw proberen"
       },
       "waiting_zero": "Geen berichten om te beoordelen.",
@@ -638,19 +638,19 @@
       "delete": {
         "action": "Dit bericht verwijderen",
         "title": "Dit bericht verwijderen?",
-        "description": "Het bericht, de afleveringen en de pogingen worden definitief verwijderd. Rondyr bewaart alleen een regel met wie welk bericht wanneer heeft verwijderd.",
+        "description": "Het bericht, de afleveringen en alle pogingen worden definitief verwijderd. Rondyr bewaart alleen een logregel met wie welk bericht wanneer heeft verwijderd.",
         "confirm": "Definitief verwijderen",
         "deleting": "Verwijderen…",
         "failed": "Het bericht kon niet worden verwijderd. Probeer het opnieuw."
       },
-      "loadFailed": "Kon dit bericht niet laden.",
+      "loadFailed": "Dit bericht kon niet worden geladen.",
       "markUnread": "Markeren als ongelezen"
     },
     "deliveries": {
       "title": "Afleveringen",
       "refresh": "Afleveringen vernieuwen",
       "loading": "Afleveringen laden…",
-      "loadFailed": "Kon de afleveringen niet laden.",
+      "loadFailed": "De afleveringen konden niet worden geladen.",
       "empty": "Geen afleveringen voor dit bericht.",
       "webhook": "Webhook <code>{{url}}</code>",
       "email": "E-mail naar {{recipients}}",
@@ -665,12 +665,12 @@
       "outcomes": {
         "delivered": "afgeleverd",
         "retryable-failure": "tijdelijke fout",
-        "permanent-failure": "blijvende fout",
+        "permanent-failure": "permanente fout",
         "interrupted": "onderbroken vóór het resultaat"
       },
       "retry": "Aflevering opnieuw proberen",
       "problems": {
-        "noLongerFailed": "Deze aflevering staat niet meer op mislukt. De lijst is vernieuwd.",
+        "noLongerFailed": "Deze aflevering heeft niet langer de status mislukt. De lijst is vernieuwd.",
         "retryNotSaved": "De nieuwe poging kon niet worden opgeslagen. Probeer het opnieuw."
       }
     },
@@ -681,7 +681,7 @@
         "active": "Actief",
         "suspended": "Gepauzeerd"
       },
-      "name": "Naam van formulier",
+      "name": "Formuliernaam",
       "emoji": {
         "label": "Emoji van het formulier",
         "change": "Emoji wijzigen"
@@ -692,7 +692,7 @@
       "add": "Formulier toevoegen",
       "address": {
         "title": "Inzendadres",
-        "active": "Het adres om in het action-attribuut van je formulier te zetten, of om aan te roepen met POST.",
+        "active": "Het adres voor het action-attribuut van je formulier, of om via POST aan te roepen.",
         "suspended": "Dit formulier weigert nieuwe berichten. Eerder ontvangen berichten blijven in de inbox.",
         "copy": "Adres kopiëren",
         "copied": "Adres gekopieerd"
@@ -703,8 +703,8 @@
       "redirect": {
         "confirmationPage": "Na een inzending via een HTML-formulier ziet de bezoeker de bevestigingspagina van Rondyr. $t(inbox.forms.redirect.origin)",
         "redirects": "Na een inzending via een HTML-formulier gaat de bezoeker naar deze URL. $t(inbox.forms.redirect.origin)",
-        "origin": "De origin van de doorverwijs-URL moet in de toegestane origins van het formulier staan.",
-        "url": "Doorverwijs-URL",
+        "origin": "De origin van de redirect-URL moet in de toegestane origins van het formulier staan.",
+        "url": "Redirect-URL",
         "placeholder": "https://www.example.com/bedankt",
         "refusals": {
           "invalid-url": "Voer een volledige URL in, bijvoorbeeld https://www.example.com/bedankt.",
@@ -714,28 +714,28 @@
         }
       },
       "honeypot": {
-        "instructions": "Voeg een tekstveld met deze naam toe aan je formulier, verborgen met CSS, met <code>tabindex=\"-1\"</code> en <code>autocomplete=\"off\"</code>. Bezoekers laten het leeg. Een bericht waarin het veld is ingevuld gaat zonder AI-analyse ter beoordeling.",
-        "name": "Naam van honeypotveld",
+        "instructions": "Voeg een tekstveld met deze naam toe aan je formulier, verborgen met CSS, met <code>tabindex=\"-1\"</code> en <code>autocomplete=\"off\"</code>. Bezoekers laten het leeg. Een bericht waarin dit veld is ingevuld, wordt zonder AI-analyse ter beoordeling doorgestuurd.",
+        "name": "Naam van het honeypotveld",
         "placeholder": "_hp"
       },
       "turnstile": {
         "title": "Turnstile",
-        "description": "Gebruik de sitesleutel en geheime sleutel van je Cloudflare Turnstile-widget.",
+        "description": "Gebruik de site key en secret key van je Cloudflare Turnstile-widget.",
         "configure": "Configureren",
         "on": "Aan",
         "off": "Uit",
         "key": {
-          "checking": "Opgeslagen geheime sleutel controleren bij Cloudflare…",
-          "working": "Cloudflare accepteert de opgeslagen geheime sleutel.",
+          "checking": "Opgeslagen secret key controleren bij Cloudflare…",
+          "working": "Cloudflare accepteert de opgeslagen secret key.",
           "off": "Turnstile beschermt dit formulier niet",
-          "refused": "Cloudflare herkent de opgeslagen geheime sleutel niet meer. Rondyr kan geen Turnstile-tokens verifiëren en stuurt berichten met een token zonder deze controle door naar de AI-analyse. Kopieer de geheime sleutel uit de widgetinstellingen in het Cloudflare-dashboard en sla beide sleutels opnieuw op.",
-          "unreadable": "Rondyr kan de opgeslagen geheime sleutel niet ontsleutelen. Dit gebeurt wanneer RONDYR_SECRETS_KEY verandert. Rondyr kan geen Turnstile-tokens verifiëren en stuurt berichten met een token zonder deze controle door naar de AI-analyse. Sla beide sleutels opnieuw op.",
-          "unchecked": "Kon de opgeslagen geheime sleutel niet controleren omdat Cloudflare niet antwoordde. Laad de pagina opnieuw om het nog eens te proberen.",
-          "requestFailed": "Kon de opgeslagen geheime sleutel niet controleren. Laad de pagina opnieuw om het nog eens te proberen."
+          "refused": "Cloudflare herkent de opgeslagen secret key niet meer. Rondyr kan geen Turnstile-tokens verifiëren en stuurt berichten met een token zonder deze controle door naar de AI-analyse. Kopieer de secret key uit de widgetinstellingen in het Cloudflare-dashboard en sla beide keys opnieuw op.",
+          "unreadable": "Rondyr kan de opgeslagen secret key niet ontsleutelen. Dit gebeurt wanneer RONDYR_SECRETS_KEY verandert. Rondyr kan geen Turnstile-tokens verifiëren en stuurt berichten met een token zonder deze controle door naar de AI-analyse. Sla beide keys opnieuw op.",
+          "unchecked": "De opgeslagen secret key kon niet worden gecontroleerd omdat Cloudflare niet reageerde. Laad de pagina opnieuw om het nog eens te proberen.",
+          "requestFailed": "De opgeslagen secret key kon niet worden gecontroleerd. Laad de pagina opnieuw om het nog eens te proberen."
         },
-        "siteKey": "Sitesleutel",
-        "secretKey": "Geheime sleutel",
-        "save": "Turnstile-sleutels opslaan",
+        "siteKey": "Site key",
+        "secretKey": "Secret key",
+        "save": "Turnstile-keys opslaan",
         "saving": "Turnstile-instellingen opslaan…",
         "disable": "Turnstile uitschakelen",
         "embed": "Plak deze HTML in je formulier. Laad het script maar één keer per pagina.",
@@ -743,9 +743,9 @@
         "copied": "HTML gekopieerd.",
         "copyFailed": "Kopiëren mislukt. Selecteer en kopieer de HTML hierboven.",
         "secretsKeyMissing": "Stel RONDYR_SECRETS_KEY in op de Worker om Turnstile in te schakelen.",
-        "secretKeyRefused": "Cloudflare herkent deze geheime sleutel niet. Kopieer hem opnieuw uit de widgetinstellingen in het Cloudflare-dashboard.",
-        "siteverifyUnavailable": "Cloudflare kon de geheime sleutel niet controleren, dus er is niets opgeslagen. Probeer het over een moment opnieuw.",
-        "saveFailed": "Kon de Turnstile-instellingen niet opslaan."
+        "secretKeyRefused": "Cloudflare herkent deze secret key niet. Kopieer hem opnieuw uit de widgetinstellingen in het Cloudflare-dashboard.",
+        "siteverifyUnavailable": "Cloudflare kon de secret key niet controleren, dus er is niets opgeslagen. Probeer het straks opnieuw.",
+        "saveFailed": "De Turnstile-instellingen konden niet worden opgeslagen."
       },
       "suspension": {
         "description": "Een gepauzeerd formulier weigert nieuwe berichten met status 403. Eerder ontvangen berichten, bestemmingen en het inzendadres blijven bewaard.",
@@ -756,20 +756,20 @@
       "autoReply": {
         "title": "Automatisch antwoord aan inzender",
         "label": "Automatisch antwoord aan inzender voor formulier {{name}}",
-        "description": "Stuur de bezoeker een bevestigingsmail in platte tekst nadat Rondyr het bericht accepteert. Berichten in quarantaine of het archief krijgen nooit een automatisch antwoord.",
+        "description": "Stuur de bezoeker een bevestigingsmail in platte tekst zodra Rondyr het bericht accepteert. Berichten in quarantaine en gearchiveerde berichten krijgen nooit een automatisch antwoord.",
         "loading": "Instellingen voor automatisch antwoord laden…",
-        "loadFailed": "Kon de instellingen voor automatisch antwoord niet laden.",
+        "loadFailed": "De instellingen voor het automatische antwoord konden niet worden geladen.",
         "active": "Automatisch antwoord sturen bij geaccepteerde berichten",
         "edit": "Bewerken",
-        "emailField": "Naam van e-mailveld van de bezoeker",
-        "emailFieldHint": "Het formulierveld met het adres van de bezoeker. Standaard email. Als het ontbreekt of ongeldig is, slaat Rondyr het automatische antwoord over.",
+        "emailField": "E-mailveld van de bezoeker",
+        "emailFieldHint": "Het formulierveld met het e-mailadres van de bezoeker. Standaard is dit email. Als het ontbreekt of ongeldig is, slaat Rondyr het automatische antwoord over.",
         "replyTo": "Reply-To-adres (optioneel)",
-        "replyToHint": "Een los e-mailadres waar reacties van bezoekers naartoe moeten gaan. Laat leeg om geen Reply-To mee te sturen.",
+        "replyToHint": "Een los e-mailadres waar reacties van bezoekers naartoe moeten gaan. Laat dit leeg om geen Reply-To mee te sturen.",
         "replyToPlaceholder": "support@example.com",
-        "language": "Taal van e-mail",
+        "language": "Taal van de e-mail",
         "subject": "Onderwerp",
         "body": "Berichttekst",
-        "placeholders": "Toegestane tijdelijke aanduidingen: {{list}}. Formuliervelden van de bezoeker kunnen niet in automatische antwoorden worden ingevoegd.",
+        "placeholders": "Toegestane placeholders: {{list}}. Formuliervelden van de bezoeker kunnen niet in automatische antwoorden worden ingevoegd.",
         "preview": "Live voorbeeld",
         "previewLabel": "Voorbeeld van het gegenereerde automatische antwoord",
         "previewReplyTo": "Reply-To: {{address}}",
@@ -777,11 +777,11 @@
         "saving": "Automatisch antwoord opslaan…",
         "saved": "Automatisch antwoord opgeslagen.",
         "notSaved": "De instellingen voor het automatische antwoord konden niet worden opgeslagen. Probeer het opnieuw.",
-        "test": "Test sturen",
+        "test": "Test versturen",
         "testing": "Test versturen…",
         "testHint": "Stuurt één testmail in platte tekst met voorbeeldwaarden naar het e-mailadres van je eigen account. Sla eerst je wijzigingen op.",
         "refusals": {
-          "emailField": "Voer een geldige veldnaam in van 1 tot 100 tekens zonder stuurtekens.",
+          "emailField": "Voer een geldige veldnaam in van 1 tot 100 tekens zonder besturingstekens.",
           "invalidReplyTo": "Voer een los e-mailadres in, zoals support@example.com, zonder naam of punthaken.",
           "replyToMatchesSender": "Reply-To mag niet gelijk zijn aan het afzenderadres van de instantie (RONDYR_EMAIL_FROM)."
         }
@@ -790,7 +790,7 @@
         "notAdded": "Het formulier kon niet worden toegevoegd. Controleer de velden en probeer het opnieuw.",
         "notChanged": "Het formulier kon niet worden gewijzigd. Controleer de velden en probeer het opnieuw.",
         "statusNotChanged": "De status kon niet worden gewijzigd. Probeer het opnieuw.",
-        "redirectNotSaved": "De doorverwijzing kon niet worden opgeslagen. Probeer het opnieuw.",
+        "redirectNotSaved": "De redirect-URL kon niet worden opgeslagen. Probeer het opnieuw.",
         "honeypotNotSaved": "Het honeypotveld kon niet worden opgeslagen. Controleer de naam en probeer het opnieuw."
       }
     },
@@ -804,10 +804,10 @@
       "removeLabel": "{{domain}} verwijderen",
       "invalid": "Voer een domeinnaam in kleine letters in, zoals example.com, zonder protocol of pad.",
       "limit": "Deze organisatie heeft al {{limit}} domeinen. Verwijder er eerst één voordat je een nieuwe toevoegt.",
-      "loadFailed": "Kon de domeinen van de organisatie niet laden.",
+      "loadFailed": "De domeinen van de organisatie konden niet worden geladen.",
       "retry": "Opnieuw proberen",
-      "addFailed": "Kon het domein niet toevoegen. Probeer het opnieuw.",
-      "removeFailed": "Kon het domein niet verwijderen. Probeer het opnieuw."
+      "addFailed": "Het domein kon niet worden toegevoegd. Probeer het opnieuw.",
+      "removeFailed": "Het domein kon niet worden verwijderd. Probeer het opnieuw."
     },
     "apiTokens": {
       "description": "Gebruik API-tokens om deze inbox uit te lezen en berichten te beoordelen vanuit een andere applicatie.",
@@ -816,11 +816,11 @@
       "creating": "Token aanmaken…",
       "invalidName": "Voer een naam in van maximaal 100 tekens.",
       "limit": "Deze organisatie mag maximaal {{limit}} actieve tokens hebben. Trek er eerst één in om een nieuw token aan te maken.",
-      "createFailed": "Kon het token niet aanmaken.",
+      "createFailed": "Het token kon niet worden aangemaakt.",
       "issued": "Kopieer dit token nu. Rondyr laat het maar één keer zien.",
       "copy": "Token kopiëren",
       "copied": "Token gekopieerd",
-      "copyFailed": "Kon het token niet kopiëren. Selecteer de tekst van het token om het te kopiëren.",
+      "copyFailed": "Het token kon niet worden gekopieerd. Selecteer de tekst van het token om het handmatig te kopiëren.",
       "hide": "Token verbergen",
       "empty": "Geen actieve API-tokens.",
       "revokeLabel": "{{name}} intrekken",
@@ -829,8 +829,8 @@
       "confirmDescription": "Verzoeken met {{name}} (eindigend op {{suffix}}) werken direct niet meer.",
       "confirm": "Token intrekken",
       "revoking": "Token intrekken…",
-      "revokeFailed": "Kon het token niet intrekken.",
-      "loadFailed": "Kon de API-tokens niet laden.",
+      "revokeFailed": "Het token kon niet worden ingetrokken.",
+      "loadFailed": "De API-tokens konden niet worden geladen.",
       "retry": "Tokens opnieuw laden"
     },
     "quotas": {
@@ -839,13 +839,13 @@
       "submissions": "Daglimiet voor berichten",
       "classifications": "Daglimiet voor AI-analyses",
       "autoReplies": "Daglimiet voor automatische antwoorden",
-      "junk": "Bij ontvangst ter beoordeling gestuurd",
-      "junkHint": "Berichten die het honeypotveld invullen, Turnstile niet doorstaan, eerdere berichten herhalen of een geblokkeerd woord bevatten gaan ter beoordeling en tellen hier mee, niet bij de berichtenlimiet. Hun daglimiet is hetzelfde aantal. Zodra die is bereikt, weigert Rondyr ze tot middernacht UTC en blijft het andere berichten accepteren.",
+      "junk": "Bij ontvangst ter beoordeling doorgestuurd",
+      "junkHint": "Berichten waarin het honeypotveld is ingevuld, die niet door Turnstile komen, eerdere berichten herhalen of een geblokkeerd woord bevatten, worden ter beoordeling doorgestuurd en tellen hier mee, niet bij de berichtenlimiet. Hun daglimiet is hetzelfde aantal. Zodra die limiet is bereikt, weigert Rondyr ze tot middernacht UTC en blijft het andere berichten accepteren.",
       "used": "{{used}} van {{limit}} gebruikt",
       "saving": "Quota opslaan…",
       "saved": "Quota opgeslagen.",
-      "saveFailed": "Kon de quota niet opslaan.",
-      "loadFailed": "Kon de dagelijkse quota niet laden.",
+      "saveFailed": "De quota konden niet worden opgeslagen.",
+      "loadFailed": "De dagelijkse quota konden niet worden geladen.",
       "retry": "Opnieuw proberen"
     },
     "policy": {
@@ -864,36 +864,36 @@
         "lowRelevance": "Off-topic"
       },
       "hints": {
-        "probableSpam": "Een bericht met een spamscore gelijk aan of boven deze waarde gaat ter beoordeling als waarschijnlijk spam.",
-        "ambiguous": "Een bericht met een spamscore gelijk aan of boven deze waarde maar onder de drempel voor waarschijnlijk spam gaat ter beoordeling als mogelijk spam; deze waarde mag niet hoger zijn dan die drempel.",
-        "solicitation": "Een bericht met een score voor commerciële acquisitie boven deze waarde gaat ter beoordeling.",
-        "lowRelevance": "Een bericht met een relevantiescore onder deze waarde is off-topic: het gaat ter beoordeling, of wordt geaccepteerd met het label Off-topic als je off-topic berichten accepteert."
+        "probableSpam": "Een bericht met een spamscore op of boven deze waarde wordt ter beoordeling doorgestuurd als waarschijnlijk spam.",
+        "ambiguous": "Een bericht met een spamscore op of boven deze waarde, maar onder de drempel voor waarschijnlijk spam, wordt ter beoordeling doorgestuurd als mogelijk spam. Deze waarde mag niet hoger zijn dan die drempel.",
+        "solicitation": "Een bericht met een score voor commerciële acquisitie boven deze waarde wordt ter beoordeling doorgestuurd.",
+        "lowRelevance": "Een bericht met een relevantiescore onder deze waarde is off-topic: het wordt ter beoordeling doorgestuurd, of geaccepteerd met het label Off-topic als je off-topic berichten accepteert."
       },
       "offTopic": "Off-topic berichten",
       "escalation": "Een tweede model gebruiken voor mogelijk spam",
       "escalationHint": "{{model}} geeft mogelijk spam een tweede spamscore. De regels voor commerciële acquisitie en off-topic blijven gelden.",
-      "escalationUnavailable": "Deze deployment heeft geen tweede model, dus mogelijk spam gaat ter beoordeling.",
-      "review": "Ter beoordeling sturen",
+      "escalationUnavailable": "Deze deployment heeft geen tweede model, dus mogelijk spam wordt ter beoordeling doorgestuurd.",
+      "review": "Ter beoordeling doorsturen",
       "accept": "Accepteren met het label Off-topic",
       "save": "Instellingen voor AI-analyse opslaan",
       "saving": "Opslaan…",
       "saved": "Instellingen opgeslagen.",
       "invalid": "Controleer of de drempelwaarden tussen 0 en 1 liggen en of mogelijk spam gelijk is aan of lager is dan waarschijnlijk spam.",
-      "saveFailed": "Kon de instellingen voor AI-analyse niet opslaan. Probeer het opnieuw.",
-      "loadFailed": "Kon de instellingen voor AI-analyse niet laden.",
+      "saveFailed": "De instellingen voor AI-analyse konden niet worden opgeslagen. Probeer het opnieuw.",
+      "loadFailed": "De instellingen voor AI-analyse konden niet worden geladen.",
       "retry": "Opnieuw proberen"
     },
     "origins": {
       "label": "Toegestane origins van formulier {{name}}",
       "description": "De sites waarvan pagina’s dit formulier vanuit een browser mogen verzenden. Een lege lijst staat alle sites toe.",
       "loading": "Origins laden…",
-      "loadFailed": "Kon de toegestane origins niet laden.",
+      "loadFailed": "De toegestane origins konden niet worden geladen.",
       "empty": "Geen origins ingesteld: alle sites zijn toegestaan.",
       "origin": "Origin",
       "placeholder": "https://www.example.com",
       "add": "Origin toevoegen",
       "removeLabel": "{{origin}} verwijderen",
-      "inUse": "De doorverwijzing van dit formulier wijst naar deze origin. Verwijder eerst de doorverwijzing.",
+      "inUse": "De redirect-URL van dit formulier wijst naar deze origin. Verwijder eerst de redirect-URL.",
       "refusals": {
         "invalid-origin": "Voer een volledige origin in, bijvoorbeeld https://www.example.com.",
         "wildcard": "Wildcards worden niet geaccepteerd. Voeg elke origin afzonderlijk toe.",
@@ -908,12 +908,12 @@
     },
     "blockedTerms": {
       "label": "Geblokkeerde woorden van formulier {{name}}",
-      "description": "Berichten die een van deze hele woorden, zinsdelen, domeinen of e-mailadressen bevatten gaan zonder AI-analyse ter beoordeling. Hoofdletters, accenten en leestekens maken geen verschil. Maximaal {{limit}} items.",
-      "empty": "Geen geblokkeerde woorden. Voeg tot {{limit}} woorden, zinsdelen, domeinen of e-mailadressen toe om berichten die ermee overeenkomen zonder AI-analyse ter beoordeling te sturen.",
-      "organizationDescription": "Geldt voor elk formulier in deze organisatie. Berichten die een van deze hele woorden, zinsdelen, domeinen of e-mailadressen bevatten gaan zonder AI-analyse ter beoordeling. Hoofdletters, accenten en leestekens maken geen verschil. Maximaal {{limit}} items.",
+      "description": "Berichten die een van deze hele woorden, zinsdelen, domeinen of e-mailadressen bevatten, worden zonder AI-analyse ter beoordeling doorgestuurd. Hoofdletters, accenten en leestekens maken geen verschil. Maximaal {{limit}} items.",
+      "empty": "Geen geblokkeerde woorden. Voeg tot {{limit}} woorden, zinsdelen, domeinen of e-mailadressen toe om berichten die ermee overeenkomen zonder AI-analyse ter beoordeling door te sturen.",
+      "organizationDescription": "Geldt voor elk formulier in deze organisatie. Berichten die een van deze hele woorden, zinsdelen, domeinen of e-mailadressen bevatten, worden zonder AI-analyse ter beoordeling doorgestuurd. Hoofdletters, accenten en leestekens maken geen verschil. Maximaal {{limit}} items.",
       "organizationEmpty": "Geen geblokkeerde woorden ingesteld voor deze organisatie.",
       "loading": "Geblokkeerde woorden laden…",
-      "loadFailed": "Kon de geblokkeerde woorden niet laden.",
+      "loadFailed": "De geblokkeerde woorden konden niet worden geladen.",
       "term": "Geblokkeerd woord, zinsdeel, domein of adres",
       "placeholder": "gastblog, spam.example",
       "add": "Woord toevoegen",
@@ -932,7 +932,7 @@
     "destinations": {
       "notSaved": "De wijziging kon niet worden opgeslagen. Probeer het opnieuw.",
       "test": {
-        "send": "Test sturen",
+        "send": "Test versturen",
         "sending": "Test versturen…",
         "delivered": "Testbericht afgeleverd",
         "deliveredWithId": "$t(inbox.destinations.test.delivered), ID {{id}}.",
@@ -940,12 +940,12 @@
         "permanentFailure": "Het testbericht is mislukt: {{summary}}",
         "alreadyRunning": "Er loopt al een test voor deze bestemming.",
         "notSent": "Het testbericht kon niet worden verzonden. Probeer het opnieuw.",
-        "limited": "Deze bestemming kreeg deze minuut al 3 tests. Wacht een minuut en probeer het opnieuw.",
+        "limited": "Deze bestemming heeft deze minuut al 3 tests ontvangen. Wacht een minuut en probeer het opnieuw.",
         "limitUnavailable": "Rondyr kon de testlimiet van deze bestemming niet controleren en heeft niets verzonden. Probeer het over een minuut opnieuw."
       },
       "label": "Bestemmingen van formulier {{name}}",
       "loading": "Bestemmingen laden…",
-      "loadFailed": "Kon de bestemmingen niet laden.",
+      "loadFailed": "De bestemmingen konden niet worden geladen.",
       "empty": "Geen bestemmingen voor dit formulier.",
       "new": "Nieuwe bestemming",
       "kinds": {
@@ -956,12 +956,12 @@
       "active": "Berichten sturen naar {{name}}"
     },
     "webhooks": {
-      "description": "Elk geaccepteerd bericht wordt in een POST-verzoek naar deze URL’s gestuurd, ondertekend met de webhook-secret.",
-      "previousSecret": "De vorige secret ondertekent ook verzoeken tot {{date}}.",
+      "description": "Elk geaccepteerd bericht wordt in een POST-verzoek naar deze URL’s gestuurd, ondertekend met het webhook-secret.",
+      "previousSecret": "Het vorige secret ondertekent verzoeken ook nog tot {{date}}.",
       "rotate": "Secret vernieuwen",
       "secret": {
-        "title": "Ondertekeningssecret",
-        "description": "Secret van <code>{{url}}</code>. Deze wordt niet nog eens getoond. Kopieer hem nu naar de configuratie van de ontvanger.",
+        "title": "Signing secret",
+        "description": "Secret voor <code>{{url}}</code>. Dit wordt niet nog een keer getoond. Kopieer het nu naar de configuratie van de ontvanger.",
         "copy": "Secret kopiëren",
         "copied": "Secret gekopieerd",
         "hide": "Verbergen"
@@ -970,7 +970,7 @@
       "placeholder": "https://",
       "add": "Webhook toevoegen",
       "notAdded": "De webhook kon niet worden toegevoegd. Probeer het opnieuw.",
-      "missingSecretsKey": "De Worker heeft geen RONDYR_SECRETS_KEY en kan daarom geen secret van een webhook of connector opslaan.",
+      "missingSecretsKey": "De Worker heeft geen RONDYR_SECRETS_KEY en kan daarom geen secret voor een webhook of connector opslaan.",
       "refusals": {
         "invalid-url": "Dit is geen geldige URL.",
         "not-https": "De URL moet beginnen met https://.",
@@ -984,13 +984,13 @@
     "emails": {
       "description": "Elk geaccepteerd bericht wordt als platte tekst naar de ontvangers van elke bestemming gestuurd, in de taal van de bestemming.",
       "recipients": "Ontvangers, één per regel",
-      "language": "Taal van e-mail",
-      "languageValue": "Taal van e-mail: {{language}}",
+      "language": "Taal van de e-mail",
+      "languageValue": "Taal van de e-mail: {{language}}",
       "placeholder": "team@example.com",
       "editRecipients": "Ontvangers bewerken",
       "add": "Bestemming toevoegen",
       "notAdded": "De e-mailbestemming kon niet worden toegevoegd. Probeer het opnieuw.",
-      "missingProvider": "Het verzenden van e-mail is niet geconfigureerd op deze Worker. RESEND_API_KEY en RONDYR_EMAIL_FROM zijn nodig.",
+      "missingProvider": "E-mail verzenden is niet geconfigureerd op deze Worker. Hiervoor zijn RESEND_API_KEY en RONDYR_EMAIL_FROM nodig.",
       "refusals": {
         "no-recipients": "Voer minstens één e-mailadres in.",
         "too-many-recipients": "Een bestemming accepteert maximaal {{max}} adressen.",
@@ -999,13 +999,13 @@
       },
       "customTemplates": {
         "summary": "Aangepast onderwerp en berichttekst (optioneel)",
-        "hint": "Laat leeg om de standaardopmaak van Rondyr te gebruiken. Een aangepaste berichttekst wordt alleen als platte tekst verzonden. Toegestane tijdelijke aanduidingen: {{list}}.",
+        "hint": "Laat dit leeg om de standaardopmaak van Rondyr te gebruiken. Met een aangepaste berichttekst wordt alleen platte tekst verzonden. Toegestane placeholders: {{list}}.",
         "subject": "Aangepast onderwerp",
         "subjectPlaceholder": "Nieuw bericht van {{formPlaceholder}}",
         "body": "Aangepaste berichttekst",
         "bodyPlaceholder": "{{fieldsPlaceholder}}\n\nAfleverings-ID: {{deliveryPlaceholder}}",
         "reset": "Terugzetten naar standaard",
-        "active": "Aangepaste sjabloon ingesteld",
+        "active": "Aangepast sjabloon ingesteld",
         "fields": {
           "subject": "Onderwerp",
           "body": "Berichttekst"
@@ -1013,11 +1013,11 @@
         "refusals": {
           "empty": "{{field}} mag niet leeg zijn.",
           "too-long": "{{field}} mag maximaal {{max}} tekens bevatten.",
-          "control-characters": "{{field}} bevat niet-ondersteunde stuurtekens.",
-          "unclosed-placeholder": "{{field}} heeft een niet-gesloten tijdelijke aanduiding.",
-          "unknown-placeholder": "{{field}} gebruikt een onbekende of niet-toegestane tijdelijke aanduiding.",
+          "control-characters": "{{field}} bevat niet-ondersteunde besturingstekens.",
+          "unclosed-placeholder": "{{field}} bevat een niet-afgesloten placeholder.",
+          "unknown-placeholder": "{{field}} gebruikt een onbekende of niet-toegestane placeholder.",
           "invalid-field-name": "{{field}} verwijst naar een ongeldige veldnaam.",
-          "too-many-placeholders": "{{field}} gebruikt meer dan {{max}} tijdelijke aanduidingen."
+          "too-many-placeholders": "{{field}} gebruikt meer dan {{max}} placeholders."
         }
       },
       "confirmationNote": "Rondyr stuurt elk nieuw adres eenmalig per organisatie een e-mail met een bevestigingslink. Berichten en tests gaan alleen naar bevestigde adressen.",
@@ -1025,9 +1025,9 @@
         "pending": "Wacht op bevestiging",
         "confirmed": "Bevestigd"
       },
-      "resendLabel": "Bevestigingsmail opnieuw sturen naar {{address}}",
+      "resendLabel": "Bevestigingsmail opnieuw versturen naar {{address}}",
       "resend": {
-        "action": "Opnieuw sturen",
+        "action": "Opnieuw versturen",
         "sent": "Bevestigingsmail verstuurd naar {{address}}.",
         "confirmed": "{{address}} is al bevestigd. Vernieuw de pagina om het te zien.",
         "limit": "{{address}} heeft vandaag al 3 bevestigingsmails ontvangen. Probeer het morgen opnieuw.",
@@ -1036,13 +1036,13 @@
       }
     },
     "connectors": {
-      "description": "Elk geaccepteerd bericht wordt ook naar deze diensten gestuurd. Een mislukte verzending wordt opnieuw geprobeerd, en de afleveringen van een bericht tonen elke poging.",
+      "description": "Elk geaccepteerd bericht wordt ook naar deze diensten gestuurd. Een mislukte verzending wordt opnieuw geprobeerd en bij de afleveringen van een bericht zie je elke poging.",
       "name": "Naam",
       "nameHint": "Wordt getoond in deze lijst en bij de afleveringen van een bericht. De naam van het kanaal of de tabel werkt goed.",
       "optional": "{{label}} (optioneel)",
       "setting": "{{label}}: {{value}}",
-      "secretSaved": "{{label}}: opgeslagen, en wordt niet meer getoond",
-      "secretAgain": "Vul elke secret opnieuw in. Rondyr laat opgeslagen secrets nooit zien.",
+      "secretSaved": "{{label}}: opgeslagen en wordt niet meer getoond",
+      "secretAgain": "Vul elk secret opnieuw in. Rondyr toont opgeslagen secrets nooit.",
       "edit": "Instellingen bewerken",
       "add": "Connector toevoegen",
       "notAdded": "De connector kon niet worden toegevoegd. Probeer het opnieuw.",
@@ -1075,7 +1075,7 @@
           "about": "Voegt elk bericht toe als rij in een Airtable-tabel. De tabel heeft voor elk formulierveld een kolom met dezelfde naam nodig. Een test voegt een lege rij toe.",
           "fields": {
             "token": {
-              "label": "Persoonlijk toegangstoken",
+              "label": "Personal access token",
               "hint": "Maak dit aan in de Airtable Builder Hub, met de scope data.records:write en toegang tot de base."
             },
             "baseId": {
@@ -1084,11 +1084,11 @@
             },
             "table": {
               "label": "Tabel",
-              "hint": "De naam van de tabel, of het ID ervan, dat begint met tbl."
+              "hint": "De naam van de tabel, of het ID ervan (begint met tbl)."
             },
             "idColumn": {
               "label": "ID-kolom",
-              "hint": "De naam van een tekstkolom die het ID van elk bericht krijgt. Hiermee werkt een nieuwe poging de eerder toegevoegde rij bij en maakt nooit een tweede aan. Kies een naam die geen enkel formulierveld gebruikt: het ID vervangt de waarde van een veld met die naam."
+              "hint": "De naam van een tekstkolom die het ID van elk bericht krijgt. Hiermee werkt een nieuwe poging de eerder toegevoegde rij bij in plaats van een tweede aan te maken. Kies een naam die geen enkel formulierveld gebruikt: het ID vervangt de waarde van een veld met die naam."
             }
           }
         }
@@ -1107,7 +1107,7 @@
       "removeLabel": "{{name}} verwijderen",
       "removing": "Verwijderen…",
       "confirmTitle": "Dit lid verwijderen?",
-      "confirmDescription": "{{name}} ({{email}}) verliest direct de toegang tot deze organisatie. Het account blijft bestaan en een beheerder kan het opnieuw uitnodigen.",
+      "confirmDescription": "{{name}} ({{email}}) verliest direct de toegang tot deze organisatie. Het account blijft bestaan en een beheerder kan deze persoon opnieuw uitnodigen.",
       "confirmTokens_one": "Hiermee wordt ook het API-token ingetrokken dat dit lid heeft aangemaakt. Een integratie die het gebruikt, zoals een website, kan de inbox dan niet meer uitlezen.",
       "confirmTokens_other": "Hiermee worden ook de {{count}} API-tokens ingetrokken die dit lid heeft aangemaakt. Een integratie die een van deze tokens gebruikt, zoals een website, kan de inbox dan niet meer uitlezen.",
       "confirm": "Lid verwijderen",
@@ -1116,10 +1116,10 @@
       "stepDown": "Beoordelaar worden",
       "steppingDown": "Je rol wijzigen…",
       "inviteTitle": "Iemand uitnodigen",
-      "inviteDescription": "De uitnodigingslink werkt één keer, gedurende 7 dagen. Rondyr mailt hem als deze server e-mail verstuurt, en je kunt hem in elk geval kopiëren.",
+      "inviteDescription": "De uitnodigingslink werkt één keer en is 7 dagen geldig. Rondyr mailt de link als deze server e-mail verstuurt, en je kunt hem altijd kopiëren.",
       "email": "E-mailadres",
       "role": "Rol",
-      "rolesHint": "Beoordelaars lezen berichten en beslissen erover. Beheerders kunnen alles, inclusief leden uitnodigen en verwijderen.",
+      "rolesHint": "Beoordelaars lezen berichten en beslissen erover. Beheerders kunnen alles, waaronder leden uitnodigen en verwijderen.",
       "invite": "Uitnodigen",
       "inviting": "Uitnodigen…",
       "copyLink": "Link kopiëren",
@@ -1129,7 +1129,7 @@
       "emails": {
         "sent": "Uitnodiging gemaild naar {{email}}. De link hieronder wordt alleen nu getoond.",
         "no-provider": "Deze server verstuurt geen e-mail. Kopieer deze link en stuur hem naar {{email}}: hij wordt alleen nu getoond.",
-        "limit-reached": "{{email}} kreeg de afgelopen 24 uur al 3 uitnodigingsmails. Kopieer deze link en stuur hem zelf: hij wordt alleen nu getoond.",
+        "limit-reached": "{{email}} heeft de afgelopen 24 uur al 3 uitnodigingsmails ontvangen. Kopieer deze link en stuur hem zelf: hij wordt alleen nu getoond.",
         "failed": "De e-mail naar {{email}} kon niet worden verzonden. Kopieer deze link en stuur hem zelf: hij wordt alleen nu getoond."
       },
       "pending": "Openstaande uitnodigingen",
@@ -1138,7 +1138,7 @@
       "expired": "Verlopen",
       "cancelInvitation": "Annuleren",
       "cancelLabel": "Uitnodiging van {{email}} annuleren",
-      "loadFailed": "Kon de leden niet laden.",
+      "loadFailed": "De leden konden niet worden geladen.",
       "retry": "Opnieuw proberen",
       "problems": {
         "lastAdmin": "Een organisatie houdt altijd minstens één beheerder. Maak eerst een ander lid beheerder.",
@@ -1151,14 +1151,14 @@
       }
     },
     "retention": {
-      "title": "Hoe lang berichten bewaren",
+      "title": "Bewaartermijn voor berichten",
       "description": "Rondyr verwijdert elk uur berichten die ouder zijn dan deze termijnen, gerekend vanaf ontvangst. Laat een veld leeg om berichten onbeperkt te bewaren. Verwijderde berichten kunnen niet vanuit het dashboard worden hersteld.",
       "accepted": "Geaccepteerde berichten, in dagen",
       "quarantine": "Te beoordelen en gearchiveerde berichten, in dagen",
-      "hint": "Van 1 tot {{maximum}} dagen, of leeg om ze te bewaren.",
+      "hint": "Van 1 tot {{maximum}} dagen, of laat leeg om onbeperkt te bewaren.",
       "unlimited": "Onbeperkt",
       "saving": "Opslaan…",
-      "loadFailed": "Kon de bewaartermijnen niet laden.",
+      "loadFailed": "De bewaartermijnen konden niet worden geladen.",
       "retry": "Opnieuw proberen",
       "outcomes": {
         "saved": "Bewaartermijnen opgeslagen.",
@@ -1172,12 +1172,12 @@
     "invalidTitle": "Uitnodiging niet beschikbaar",
     "invalid": "Deze uitnodigingslink is verlopen, geannuleerd of al gebruikt. Vraag een beheerder van de organisatie om een nieuwe.",
     "openDashboard": "Dashboard openen",
-    "loadFailed": "Kon de uitnodiging niet laden.",
+    "loadFailed": "De uitnodiging kon niet worden geladen.",
     "retry": "Opnieuw proberen",
     "title": "Deelnemen aan {{organization}}",
     "as": {
-      "reviewer": "Je bent uitgenodigd als beoordelaar, met het adres {{email}}.",
-      "admin": "Je bent uitgenodigd als beheerder, met het adres {{email}}."
+      "reviewer": "Je bent uitgenodigd als beoordelaar met het adres {{email}}.",
+      "admin": "Je bent uitgenodigd als beheerder met het adres {{email}}."
     },
     "email": "E-mailadres",
     "name": "Je naam",
@@ -1191,14 +1191,14 @@
       "otherAccount": "Deze uitnodiging is voor een ander adres dan het adres waarmee je bent ingelogd.",
       "signInRequired": "Er is al een account met dit adres. Log daarmee in om te accepteren.",
       "rejected": "Controleer je naam en probeer je passkey opnieuw te registreren.",
-      "cancelled": "De passkey-prompt is geannuleerd. Er is geen account aangemaakt.",
+      "cancelled": "Het passkey-verzoek is geannuleerd. Er is geen account aangemaakt.",
       "unsupported": "Deze browser ondersteunt geen passkeys.",
       "failed": "De uitnodiging kon niet worden geaccepteerd. Probeer het opnieuw."
     }
   },
   "recipientConfirmation": {
     "title": "Bevestig je e-mailadres",
-    "description": "Bevestig dat dit adres berichten mag ontvangen van een websiteformulier dat door Rondyr wordt afgehandeld. Als je die niet wilt ontvangen, sluit je deze pagina: er wordt niets naar je verstuurd.",
+    "description": "Bevestig dat dit adres berichten mag ontvangen van een websiteformulier dat door Rondyr wordt afgehandeld. Wil je deze berichten niet ontvangen? Sluit dan deze pagina: er wordt niets naar je verstuurd.",
     "confirm": "Mijn adres bevestigen",
     "confirming": "Bevestigen…",
     "failed": "Het adres kon niet worden bevestigd. Probeer het opnieuw.",

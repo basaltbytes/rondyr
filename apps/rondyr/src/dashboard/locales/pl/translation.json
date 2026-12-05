@@ -8,8 +8,8 @@
     "retry": "Spróbuj ponownie",
     "readFailure": {
       "unreachable": "Serwer nie odpowiedział. Sprawdź połączenie i spróbuj ponownie.",
-      "unreadable": "Panel nie mógł odczytać odpowiedzi serwera, co zdarza się, gdy mają różne wersje. Odśwież stronę.",
-      "status": "Serwer odpowiedział błędem (HTTP {{status}})."
+      "unreadable": "Panel nie mógł odczytać odpowiedzi serwera. Zdarza się to przy niezgodności wersji. Odśwież stronę.",
+      "status": "Serwer zwrócił błąd (HTTP {{status}})."
     }
   },
   "languages": {
@@ -33,7 +33,7 @@
   },
   "notFound": {
     "title": "Nie znaleziono strony",
-    "description": "Pod tym adresem nic nie ma albo należy on do organizacji, do której Twoje konto nie należy.",
+    "description": "Pod tym adresem nic nie ma albo zasób należy do organizacji, do której Twoje konto nie ma dostępu.",
     "messages": "Przejdź do wiadomości"
   },
   "errorBoundary": {
@@ -43,7 +43,7 @@
     "reload": "Odśwież stronę",
     "home": "Przejdź do wiadomości",
     "sectionTitle": "Nie udało się wyświetlić tej sekcji.",
-    "sectionDescription": "Wystąpił tu nieoczekiwany błąd wyświetlania. Reszta strony działa normalnie."
+    "sectionDescription": "Wystąpił nieoczekiwany błąd wyświetlania. Pozostała część strony działa normalnie."
   },
   "sidebar": {
     "menu": "Menu",
@@ -58,7 +58,7 @@
     },
     "signIn": {
       "title": "Logowanie",
-      "description": "Konto tej instalacji Rondyr.",
+      "description": "Konto tej instancji Rondyra.",
       "email": "Adres e-mail",
       "submit": "Zaloguj się kluczem dostępu",
       "pending": "Logowanie…",
@@ -66,18 +66,18 @@
         "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
         "unavailable": "Usługa logowania jest niedostępna.",
         "refused": "Ten klucz dostępu nie został rozpoznany.",
-        "cancelled": "Anulowano okno klucza dostępu.",
+        "cancelled": "Anulowano uwierzytelnianie kluczem dostępu.",
         "unsupported": "Ta przeglądarka nie obsługuje kluczy dostępu.",
         "failed": "Logowanie nie powiodło się. Spróbuj ponownie."
       },
       "sessionEnded": "Twoja sesja wygasła. Zaloguj się ponownie, aby wrócić na poprzednią stronę.",
-      "noPasskeyHint": "Nie masz klucza dostępu dla tej strony? Osoba zarządzająca tym Rondyr może ustawić sekret RONDYR_RECOVERY_TOKEN na Workerze. Następnie odśwież tę stronę, aby zarejestrować klucz dostępu."
+      "noPasskeyHint": "Nie masz klucza dostępu dla tej witryny? Osoba zarządzająca tą instancją Rondyra może ustawić sekret RONDYR_RECOVERY_TOKEN na Workerze. Następnie odśwież tę stronę, aby zarejestrować klucz dostępu."
     },
     "otp": {
-      "toggle": "Lub zaloguj się kodem e-mail",
+      "toggle": "Lub zaloguj się kodem z e-maila",
       "send": "Wyślij kod logowania",
       "sending": "Wysyłanie…",
-      "sent": "Jeśli konto używa adresu {{email}}, 6-cyfrowy kod jest już w drodze. Wygasa za 10 minut.",
+      "sent": "Jeśli istnieje konto z adresem {{email}}, wysłaliśmy 6-cyfrowy kod. Wygasa za 10 minut.",
       "code": "6-cyfrowy kod",
       "verify": "Zaloguj się kodem",
       "verifying": "Weryfikacja…",
@@ -85,17 +85,17 @@
       "back": "Powrót do logowania kluczem dostępu",
       "problems": {
         "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
-        "noProvider": "Ten serwer nie wysyła e-maili, więc kody e-mail są niedostępne.",
-        "invalid": "Ten kod jest nieprawidłowy lub wygasł. Poproś o nowy.",
+        "noProvider": "Ten serwer nie obsługuje wysyłki e-maili, więc logowanie kodem jest niedostępne.",
+        "invalid": "Kod jest nieprawidłowy lub wygasł. Poproś o nowy.",
         "failed": "Nie udało się zalogować tym kodem. Spróbuj ponownie."
       }
     },
     "recovery": {
       "toggle": "Odzyskaj dostęp",
       "title": "Odzyskaj dostęp",
-      "description": "Użyj tokenu odzyskiwania wdrożenia, aby zarejestrować nowy klucz dostępu w tej domenie dla istniejącego konta.",
+      "description": "Użyj tokenu odzyskiwania z konfiguracji wdrożenia, aby zarejestrować nowy klucz dostępu w tej domenie dla istniejącego konta.",
       "token": "Token odzyskiwania",
-      "tokenHint": "Sekret RONDYR_RECOVERY_TOKEN Workera, co najmniej {{minimum}} znaków.",
+      "tokenHint": "Sekret RONDYR_RECOVERY_TOKEN ustawiony na Workerze (co najmniej {{minimum}} znaków).",
       "deleteReminder": "Po zalogowaniu usuń RONDYR_RECOVERY_TOKEN z ustawień Cloudflare.",
       "submit": "Zarejestruj klucz dostępu i zaloguj się",
       "pending": "Rejestrowanie klucza dostępu…",
@@ -103,8 +103,8 @@
       "problems": {
         "rateLimited": "Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.",
         "refused": "Sprawdź token odzyskiwania i adres e-mail.",
-        "rejected": "Nie udało się zarejestrować tego klucza dostępu. Spróbuj innego.",
-        "cancelled": "Anulowano okno klucza dostępu.",
+        "rejected": "Nie udało się zarejestrować tego klucza dostępu. Użyj innego.",
+        "cancelled": "Anulowano uwierzytelnianie kluczem dostępu.",
         "unsupported": "Ta przeglądarka nie obsługuje kluczy dostępu.",
         "failed": "Odzyskiwanie dostępu nie powiodło się. Spróbuj ponownie."
       }
@@ -122,22 +122,22 @@
       "passkeyName": "Nazwa klucza dostępu",
       "renameLabel": "Zmień nazwę klucza dostępu {{name}}",
       "deleteLabel": "Usuń klucz dostępu {{name}}",
-      "lastPasskeyHint": "Dodaj inny klucz dostępu dla tej domeny przed usunięciem ostatniego: kody logowania e-mail nie są włączone na tym serwerze.",
+      "lastPasskeyHint": "Przed usunięciem ostatniego klucza dostępu dla tej domeny dodaj inny: logowanie kodem z e-maila nie jest włączone na tym serwerze.",
       "newPasskeyName": "Nazwa nowego klucza dostępu (opcjonalnie)",
       "newPasskeyPlaceholder": "Laptop Touch ID",
       "add": "Dodaj klucz dostępu",
       "adding": "Dodawanie klucza dostępu…",
       "problems": {
-        "lastPasskey": "Nie możesz usunąć ostatniego klucza dostępu dla tej domeny, gdy kody e-mail są wyłączone.",
+        "lastPasskey": "Nie możesz usunąć ostatniego klucza dostępu dla tej domeny, gdy logowanie kodem z e-maila jest wyłączone.",
         "exists": "Ten klucz dostępu jest już zarejestrowany.",
-        "cancelled": "Anulowano okno klucza dostępu.",
+        "cancelled": "Anulowano uwierzytelnianie kluczem dostępu.",
         "unsupported": "Ta przeglądarka nie obsługuje kluczy dostępu.",
         "failed": "Nie udało się zaktualizować kluczy dostępu. Spróbuj ponownie."
       },
       "unnamed": "Klucz dostępu",
       "deleteSignsOut": "Usunięcie klucza dostępu wylogowuje Twoje konto na wszystkich innych urządzeniach.",
       "deleteConfirmTitle": "Usunąć ten klucz dostępu?",
-      "deleteConfirmDescription": "„{{name}}” nie pozwoli już na logowanie na Twoje konto, a konto zostanie wylogowane na wszystkich innych urządzeniach.",
+      "deleteConfirmDescription": "Klucz „{{name}}” nie będzie już umożliwiać logowania na Twoje konto, a Twoje konto zostanie wylogowane na wszystkich innych urządzeniach.",
       "deleteConfirm": "Usuń klucz dostępu",
       "deleting": "Usuwanie…"
     },
@@ -149,21 +149,21 @@
   },
   "setup": {
     "title": "Utwórz konto właściciela",
-    "description": "Ten Rondyr nie ma jeszcze żadnego konta. Wpisz token konfiguracji ustawiony podczas wdrożenia, a następnie zarejestruj klucz dostępu dla konta właściciela.",
+    "description": "Ta instancja Rondyra nie ma jeszcze żadnego konta. Wpisz token konfiguracji wybrany podczas wdrożenia, a następnie zarejestruj klucz dostępu dla konta właściciela.",
     "token": "Token konfiguracji",
-    "tokenHint": "Sekret RONDYR_SETUP_TOKEN Workera, co najmniej {{minimum}} znaków.",
+    "tokenHint": "Sekret RONDYR_SETUP_TOKEN ustawiony na Workerze (co najmniej {{minimum}} znaków).",
     "name": "Twoje imię i nazwisko",
     "email": "Adres e-mail",
     "submit": "Utwórz konto z kluczem dostępu",
     "creating": "Tworzenie…",
-    "tokenMissing": "Ten Rondyr nie ma jeszcze tokenu konfiguracji, więc nikt nie może utworzyć konta właściciela.",
-    "tokenTooShort": "Token konfiguracji tego Rondyr ma mniej niż {{minimum}} znaków, więc Rondyr go odrzuca.",
-    "addToken": "W panelu Cloudflare otwórz Workers & Pages, wybierz tego Workera, a następnie Settings › Variables and Secrets. Dodaj sekret o nazwie RONDYR_SETUP_TOKEN z hasłem o długości co najmniej {{minimum}} znaków, po czym odśwież tę stronę.",
+    "tokenMissing": "Ta instancja Rondyra nie ma jeszcze tokenu konfiguracji, więc nikt nie może utworzyć konta właściciela.",
+    "tokenTooShort": "Token konfiguracji tej instancji Rondyra ma mniej niż {{minimum}} znaków, więc Rondyr go odrzuca.",
+    "addToken": "W panelu Cloudflare otwórz Workers & Pages, wybierz tego Workera, a następnie Settings › Variables and Secrets. Dodaj sekret o nazwie RONDYR_SETUP_TOKEN z frazą o długości co najmniej {{minimum}} znaków, a potem odśwież tę stronę.",
     "problems": {
       "rejected": "Sprawdź imię i nazwisko oraz adres e-mail.",
-      "refused": "Ten token konfiguracji nie pasuje lub konto właściciela już istnieje.",
+      "refused": "Podany token konfiguracji jest nieprawidłowy lub konto właściciela już istnieje.",
       "rateLimited": "Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.",
-      "cancelled": "Anulowano okno klucza dostępu. Konto nie zostało utworzone.",
+      "cancelled": "Anulowano uwierzytelnianie kluczem dostępu. Konto nie zostało utworzone.",
       "unsupported": "Ta przeglądarka nie obsługuje kluczy dostępu.",
       "failed": "Nie udało się utworzyć konta. Spróbuj ponownie."
     }
@@ -175,9 +175,9 @@
       "low-relevance": "Nie na temat",
       "solicitation": "Oferta handlowa",
       "classification-error": "Błąd analizy AI",
-      "honeypot": "Wypełniono pole pułapkę",
+      "honeypot": "Wypełniono pole honeypot",
       "repetition": "Powtarzające się wiadomości",
-      "turnstile-failed": "Turnstile odrzucił zgłoszenie",
+      "turnstile-failed": "Odrzucone przez Turnstile",
       "blocked-term": "Zablokowane słowo",
       "quota": "Osiągnięto limit dzienny"
     },
@@ -195,7 +195,7 @@
     "unavailable": "Stan przetwarzania jest niedostępny. Spróbuj ponownie.",
     "cron": {
       "last": "Ostatnie udane uruchomienie zadania Cron: <value>{{date}}</value>",
-      "never": "Ostatnie udane uruchomienie zadania Cron: <value>brak wpisów</value>"
+      "never": "Ostatnie udane uruchomienie zadania Cron: <value>brak danych</value>"
     },
     "noOrganizations": "Brak organizacji.",
     "organization": "Stan organizacji {{name}}",
@@ -208,16 +208,16 @@
     },
     "stuck": {
       "title": "Zatrzymane wiadomości",
-      "description": "Zadanie Cron przestało przekazywać te wiadomości po 12 próbach. Są one zapisane. Gdy usuniesz przyczynę, ponawiaj je pojedynczo.",
+      "description": "Zadanie Cron przestało przekazywać te wiadomości po 12 próbach. Wiadomości są zachowane. Po usunięciu przyczyny ponawiaj je pojedynczo.",
       "loading": "Ładowanie zatrzymanych wiadomości…",
       "loadFailed": "Zatrzymane wiadomości są niedostępne. Odśwież stronę.",
       "received": "Odebrano {{date}}",
       "retry": "Ponów",
-      "retryFailed": "Nie udało się zapisać ponowienia. Spróbuj ponownie.",
-      "more_one": "{{count}} kolejna wiadomość nie jest pokazana na liście.",
-      "more_few": "{{count}} kolejne wiadomości nie są pokazane na liście.",
-      "more_many": "{{count}} kolejnych wiadomości nie jest pokazanych na liście.",
-      "more_other": "{{count}} kolejnej wiadomości nie pokazano na liście."
+      "retryFailed": "Nie udało się zlecić ponowienia. Spróbuj ponownie.",
+      "more_one": "{{count}} kolejna wiadomość nie została wyświetlona na liście.",
+      "more_few": "{{count}} kolejne wiadomości nie zostały wyświetlone na liście.",
+      "more_many": "{{count}} kolejnych wiadomości nie zostało wyświetlonych na liście.",
+      "more_other": "{{count}} kolejnej wiadomości nie wyświetlono na liście."
     },
     "deliveries": {
       "title": "Dostarczenia"
@@ -242,19 +242,19 @@
       "notDelivered": "Wiadomość nie została dostarczona.",
       "archivedAfter": "Trafiła do sprawdzenia ({{reason}}) i nie została dostarczona.",
       "queued": "Oczekuje na analizę AI",
-      "queuedDetail": "Żadna kontrola przy odbiorze nie skierowała jej do sprawdzenia. Czeka w kolejce na analizę AI.",
+      "queuedDetail": "Żadna kontrola przy odbiorze nie skierowała wiadomości do sprawdzenia. Czeka w kolejce na analizę AI.",
       "stuck": "Zatrzymana w kolejce",
-      "stuckDetail_one": "Przekazywanie do analizy AI zatrzymało się po {{count}} próbie. Gdy usuniesz przyczynę, ponów próbę w Operacje → Stan.",
-      "stuckDetail_few": "Przekazywanie do analizy AI zatrzymało się po {{count}} próbach. Gdy usuniesz przyczynę, ponów próbę w Operacje → Stan.",
-      "stuckDetail_many": "Przekazywanie do analizy AI zatrzymało się po {{count}} próbach. Gdy usuniesz przyczynę, ponów próbę w Operacje → Stan.",
-      "stuckDetail_other": "Przekazywanie do analizy AI zatrzymało się po {{count}} próbach. Gdy usuniesz przyczynę, ponów próbę w Operacje → Stan.",
+      "stuckDetail_one": "Przekazywanie do analizy AI zatrzymało się po {{count}} próbie. Po usunięciu przyczyny ponów je w sekcji Operacje → Stan.",
+      "stuckDetail_few": "Przekazywanie do analizy AI zatrzymało się po {{count}} próbach. Po usunięciu przyczyny ponów je w sekcji Operacje → Stan.",
+      "stuckDetail_many": "Przekazywanie do analizy AI zatrzymało się po {{count}} próbach. Po usunięciu przyczyny ponów je w sekcji Operacje → Stan.",
+      "stuckDetail_other": "Przekazywanie do analizy AI zatrzymało się po {{count}} próby. Po usunięciu przyczyny ponów je w sekcji Operacje → Stan.",
       "analyzing": "Trwa analiza AI",
-      "analyzingDetail": "Żadna kontrola przy odbiorze nie skierowała jej do sprawdzenia. Analiza AI jest w toku.",
+      "analyzingDetail": "Żadna kontrola przy odbiorze nie skierowała wiadomości do sprawdzenia. Analiza AI jest w toku.",
       "atIntake": "Skierowano do sprawdzenia przy odbiorze, przed analizą AI.",
-      "sameContent_one": "Taki sam tekst otrzymano już {{count}} raz w ciągu {{days}} dni",
-      "sameContent_few": "Taki sam tekst otrzymano już {{count}} razy w ciągu {{days}} dni",
-      "sameContent_many": "Taki sam tekst otrzymano już {{count}} razy w ciągu {{days}} dni",
-      "sameContent_other": "Taki sam tekst otrzymano już {{count}} raza w ciągu {{days}} dni",
+      "sameContent_one": "Taki sam tekst odebrano już {{count}} raz w ciągu {{days}} dni",
+      "sameContent_few": "Taki sam tekst odebrano już {{count}} razy w ciągu {{days}} dni",
+      "sameContent_many": "Taki sam tekst odebrano już {{count}} razy w ciągu {{days}} dni",
+      "sameContent_other": "Taki sam tekst odebrano już {{count}} raza w ciągu {{days}} dni",
       "sameSender_one": "{{count}} wcześniejsza wiadomość z tego samego adresu w ciągu {{days}} dni",
       "sameSender_few": "{{count}} wcześniejsze wiadomości z tego samego adresu w ciągu {{days}} dni",
       "sameSender_many": "{{count}} wcześniejszych wiadomości z tego samego adresu w ciągu {{days}} dni",
@@ -263,7 +263,7 @@
       "sameSenderToo_few": "Oraz {{count}} wcześniejsze wiadomości z tego samego adresu.",
       "sameSenderToo_many": "Oraz {{count}} wcześniejszych wiadomości z tego samego adresu.",
       "sameSenderToo_other": "Oraz {{count}} wcześniejszej wiadomości z tego samego adresu.",
-      "honeypot": "Wypełniono pole pułapkę",
+      "honeypot": "Wypełniono pole honeypot",
       "honeypotDetail": "Ukryte pole „{{field}}” zawierało tekst. Odwiedzający go nie widzą; wypełniają je boty.",
       "turnstile": "Turnstile odrzucił wiadomość",
       "blockedTerm": "Zawiera „{{term}}”",
@@ -282,15 +282,15 @@
       "classificationErrorCode_many": "{{reason}} {{count}} prób, kod błędu {{code}}. Użyj przycisku Analizuj ponownie na górze wiadomości.",
       "classificationErrorCode_other": "{{reason}} {{count}} próby, kod błędu {{code}}. Użyj przycisku Analizuj ponownie na górze wiadomości.",
       "byAi": "Skierowano do sprawdzenia przez analizę AI ({{reason}})",
-      "unrecordedScores": "Oceny nie są zapisane dla wiadomości przeanalizowanych przed tą aktualizacją.",
+      "unrecordedScores": "Dla wiadomości przeanalizowanych przed tą aktualizacją oceny nie były zapisywane.",
       "probableSpam": "{{classifier}} ocenia prawdopodobieństwo spamu na {{score}}",
-      "ambiguous": "{{classifier}} ocenia prawdopodobieństwo spamu na {{score}}, bez pewności",
+      "ambiguous": "{{classifier}} ocenia prawdopodobieństwo spamu na {{score}} (bez pewności)",
       "solicitation": "Prawdopodobna oferta handlowa ({{score}})",
       "lowRelevance": "Dopasowanie do Twojej działalności: {{score}}",
       "fromThreshold": "Trafia do sprawdzenia od {{threshold}}.",
       "aboveThreshold": "Trafia do sprawdzenia powyżej {{threshold}}.",
       "belowMinimum": "Trafia do sprawdzenia poniżej {{threshold}}.",
-      "secondOpinionKept": "Druga opinia podtrzymała wątpliwość, więc wiadomość czeka na Twoją decyzję.",
+      "secondOpinionKept": "Druga opinia nie rozwiała wątpliwości, więc wiadomość czeka na Twoją decyzję.",
       "otherRules_one": "{{count}} inna reguła również skierowałaby tę wiadomość do sprawdzenia.",
       "otherRules_few": "{{count}} inne reguły również skierowałyby tę wiadomość do sprawdzenia.",
       "otherRules_many": "{{count}} innych reguł również skierowałoby tę wiadomość do sprawdzenia.",
@@ -314,13 +314,13 @@
     "checks": {
       "origin": {
         "name": "Origin",
-        "allowed": "dozwolone",
+        "allowed": "dozwolony",
         "noHeader": "brak nagłówka Origin",
-        "unrestricted": "dowolne źródło",
-        "server": "wysyłka z serwera"
+        "unrestricted": "dowolny",
+        "server": "zgłoszenie z serwera"
       },
       "honeypot": {
-        "name": "Pole pułapka",
+        "name": "Pole honeypot",
         "notConfigured": "nieskonfigurowane",
         "empty": "pozostawiono puste",
         "filled": "wypełniono"
@@ -328,9 +328,9 @@
       "turnstile": {
         "name": "Turnstile",
         "notConfigured": "wyłączony",
-        "server": "wysyłka z serwera",
+        "server": "zgłoszenie z serwera",
         "passed": "zweryfikowano",
-        "unavailable": "niezweryfikowano, przepuszczono",
+        "unavailable": "nie zweryfikowano, przepuszczono",
         "refused": "odrzucono"
       },
       "sender": {
@@ -360,7 +360,7 @@
       "escalation": {
         "name": "Druga opinia · {{classifier}}",
         "cleared": "wątpliwość rozwiana",
-        "confirmed": "wątpliwość podtrzymana",
+        "confirmed": "wątpliwość utrzymana",
         "skipped": "nie zapytano",
         "failed": "niepowodzenie"
       },
@@ -383,10 +383,10 @@
       "queued": "Czeka w kolejce.",
       "analyzing": "Analiza w toku.",
       "unrecorded": "Nie zapisano ocen dla tej wiadomości.",
-      "byAfterAttempts_one": "{{classifier}} · powiodło się po {{count}} próbie",
-      "byAfterAttempts_few": "{{classifier}} · powiodło się po {{count}} próbach",
-      "byAfterAttempts_many": "{{classifier}} · powiodło się po {{count}} próbach",
-      "byAfterAttempts_other": "{{classifier}} · powiodło się po {{count}} próbach",
+      "byAfterAttempts_one": "{{classifier}} · zakończono po {{count}} próbie",
+      "byAfterAttempts_few": "{{classifier}} · zakończono po {{count}} próbach",
+      "byAfterAttempts_many": "{{classifier}} · zakończono po {{count}} próbach",
+      "byAfterAttempts_other": "{{classifier}} · zakończono po {{count}} próby",
       "signals": "Sygnały wysłane do AI: {{signals}}.",
       "signalLinks": "linki lub HTML poza głównym polem",
       "signalDomain": "adres w domenie Twojej organizacji"
@@ -409,20 +409,20 @@
       "stillQuarantined": "Nadal do sprawdzenia ({{reason}})",
       "containsTerm": "zawiera „{{term}}”",
       "error": "Analiza AI nie powiodłaby się. {{reason}}",
-      "notRechecked": "Powtórzenia, pole pułapka i Turnstile nie są sprawdzane ponownie.",
-      "dryRun": "Symulacja: nic nie zmieniono dla tej wiadomości.",
-      "quotaReached": "Osiągnięto dzienny limit analiz AI, więc test nie mógł się uruchomić. Spróbuj ponownie jutro lub zwiększ limit w sekcji Limity dzienne.",
+      "notRechecked": "Powtórzenia, pole honeypot i Turnstile nie są sprawdzane ponownie.",
+      "dryRun": "Symulacja: w tej wiadomości nic nie zmieniono.",
+      "quotaReached": "Osiągnięto dzienny limit analiz AI, więc nie udało się uruchomić testu. Spróbuj ponownie jutro lub zwiększ limit w sekcji Limity dzienne.",
       "failed": "Nie udało się uruchomić testu. Spróbuj ponownie."
     },
     "technical": {
       "title": "Historia i szczegóły techniczne",
       "submissionId": "ID wiadomości",
-      "intakeTrace": "ID śladu odbioru",
+      "intakeTrace": "Trace ID odbioru",
       "model": "Model",
       "rulesVersion": "Wersja reguł",
       "rulesVersionValue": "v{{version}}",
       "handedOffAt": "Przekazanie do kolejki",
-      "testTrace": "ID śladu testu"
+      "testTrace": "Trace ID testu"
     },
     "timeline": {
       "received": "Odebrano wiadomość",
@@ -452,7 +452,7 @@
       "organization": "listy organizacji"
     },
     "failures": {
-      "missing-ai-binding": "Workers AI nie jest powiązane w tym wdrożeniu.",
+      "missing-ai-binding": "Brak powiązania Workers AI w tym wdrożeniu.",
       "policy-unavailable": "Nie udało się odczytać ustawień analizy AI z bazy danych.",
       "policy-unreadable": "Zapisane ustawienia analizy AI lub nazwa modelu są nieprawidłowe.",
       "message-unreadable": "Nie udało się odczytać zapisanej wiadomości do analizy AI.",
@@ -513,9 +513,9 @@
       "unavailable": {
         "title": "Rondyr nie może wyświetlić Twoich organizacji",
         "unreachable": "Serwer nie odpowiedział. Sprawdź połączenie i spróbuj ponownie.",
-        "status": "Serwer odpowiedział błędem (HTTP {{status}}). Jeśli zarządzasz tą instancją, sprawdź logi Workera i upewnij się, że migracje bazy danych zostały zastosowane.",
+        "status": "Serwer zwrócił błąd (HTTP {{status}}). Jeśli zarządzasz tą instancją, sprawdź logi Workera i upewnij się, że zastosowano migracje bazy danych.",
         "signedOut": "Twoja sesja wygasła. Wyloguj się i zaloguj ponownie.",
-        "unreadable": "Panel nie mógł odczytać odpowiedzi serwera, co zdarza się, gdy mają różne wersje. Odśwież stronę.",
+        "unreadable": "Panel nie mógł odczytać odpowiedzi serwera. Zdarza się to przy niezgodności wersji. Odśwież stronę.",
         "retry": "Spróbuj ponownie"
       }
     },
@@ -531,7 +531,7 @@
     },
     "noOrganization": {
       "title": "Nie należysz do żadnej organizacji",
-      "description": "Twoje konto nie należy do żadnej organizacji na tym Rondyr. Poproś administratora organizacji o zaproszenie, a następnie otwórz otrzymany link."
+      "description": "Twoje konto nie należy do żadnej organizacji w tej instancji Rondyra. Poproś administratora organizacji o zaproszenie, a następnie otwórz otrzymany link."
     },
     "business": {
       "label": "Działalność organizacji",
@@ -633,17 +633,17 @@
         "deleted_few": "Usunięto {{count}} wiadomości",
         "deleted_many": "Usunięto {{count}} wiadomości",
         "deleted_other": "Usunięto {{count}} wiadomości",
-        "failed_one": "Nie udało się zmienić {{count}} wiadomości. Lista została odświeżona.",
-        "failed_few": "Nie udało się zmienić {{count}} wiadomości. Lista została odświeżona.",
-        "failed_many": "Nie udało się zmienić {{count}} wiadomości. Lista została odświeżona.",
-        "failed_other": "Nie udało się zmienić {{count}} wiadomości. Lista została odświeżona.",
+        "failed_one": "Nie udało się zaktualizować {{count}} wiadomości. Lista została odświeżona.",
+        "failed_few": "Nie udało się zaktualizować {{count}} wiadomości. Lista została odświeżona.",
+        "failed_many": "Nie udało się zaktualizować {{count}} wiadomości. Lista została odświeżona.",
+        "failed_other": "Nie udało się zaktualizować {{count}} wiadomości. Lista została odświeżona.",
         "delete": {
           "action": "Usuń zaznaczone wiadomości",
           "title_one": "Usunąć {{count}} wiadomość?",
           "title_few": "Usunąć {{count}} wiadomości?",
           "title_many": "Usunąć {{count}} wiadomości?",
           "title_other": "Usunąć {{count}} wiadomości?",
-          "description": "Wiadomości, ich dostarczenia oraz próby dostarczenia zostaną trwale usunięte. Rondyr zachowa jedynie wpis informujący, kto, którą wiadomość i kiedy usunął.",
+          "description": "Wiadomości oraz historia ich dostarczeń i prób zostaną trwale usunięte. Rondyr zachowa jedynie wpis informujący, kto, którą wiadomość i kiedy usunął.",
           "failed": "Nie udało się usunąć wiadomości. Spróbuj ponownie."
         }
       }
@@ -675,12 +675,12 @@
         "notSaved": "Nie udało się zapisać decyzji. Spróbuj ponownie.",
         "alreadyHandled": "Ta wiadomość została już obsłużona.",
         "alreadyHandledRefresh": "Ta wiadomość została już obsłużona. Odśwież listę, aby zobaczyć jej stan.",
-        "classificationQuotaReached": "Dzienny limit analiz AI tej organizacji został osiągnięty, więc wiadomość pozostaje tutaj. Spróbuj ponownie po północy UTC lub zwiększ limit w Ustawienia → Limity dzienne."
+        "classificationQuotaReached": "Osiągnięto dzienny limit analiz AI tej organizacji, więc wiadomość pozostaje tutaj. Spróbuj ponownie po północy UTC lub zwiększ limit w sekcji Ustawienia → Limity dzienne."
       },
       "delete": {
         "action": "Usuń tę wiadomość",
         "title": "Usunąć tę wiadomość?",
-        "description": "Wiadomość, jej dostarczenia oraz próby dostarczenia zostaną trwale usunięte. Rondyr zachowa jedynie wpis informujący, kto, którą wiadomość i kiedy usunął.",
+        "description": "Wiadomość oraz historia jej dostarczeń i prób zostaną trwale usunięte. Rondyr zachowa jedynie wpis informujący, kto, którą wiadomość i kiedy usunął.",
         "confirm": "Usuń trwale",
         "deleting": "Usuwanie…",
         "failed": "Nie udało się usunąć wiadomości. Spróbuj ponownie."
@@ -714,8 +714,8 @@
       },
       "retry": "Ponów dostarczenie",
       "problems": {
-        "noLongerFailed": "To dostarczenie nie ma już statusu niepowodzenia. Lista została odświeżona.",
-        "retryNotSaved": "Nie udało się zapisać ponowienia. Spróbuj ponownie."
+        "noLongerFailed": "To dostarczenie nie jest już oznaczone jako nieudane. Lista została odświeżona.",
+        "retryNotSaved": "Nie udało się zlecić ponowienia. Spróbuj ponownie."
       }
     },
     "forms": {
@@ -745,9 +745,9 @@
         "new": "Formularz otrzymuje adres wysyłki w momencie utworzenia. Adres nigdy się nie zmienia."
       },
       "redirect": {
-        "confirmationPage": "Po wysłaniu formularza HTML odwiedzający widzi stronę potwierdzenia Rondyr. $t(inbox.forms.redirect.origin)",
+        "confirmationPage": "Po wysłaniu formularza HTML odwiedzający widzi stronę potwierdzenia Rondyra. $t(inbox.forms.redirect.origin)",
         "redirects": "Po wysłaniu formularza HTML odwiedzający przechodzi pod ten adres URL. $t(inbox.forms.redirect.origin)",
-        "origin": "Źródło (origin) adresu przekierowania musi znajdować się na liście dozwolonych źródeł formularza.",
+        "origin": "Źródło (Origin) adresu przekierowania musi znajdować się na liście dozwolonych źródeł formularza.",
         "url": "URL przekierowania",
         "placeholder": "https://www.example.com/dziekujemy",
         "refusals": {
@@ -759,7 +759,7 @@
       },
       "honeypot": {
         "instructions": "Dodaj do formularza pole tekstowe o tej nazwie, ukryte za pomocą CSS, z atrybutami <code>tabindex=\"-1\"</code> i <code>autocomplete=\"off\"</code>. Odwiedzający zostawiają je puste. Wiadomość z wypełnionym polem trafia do sprawdzenia bez analizy AI.",
-        "name": "Nazwa pola pułapki",
+        "name": "Nazwa pola honeypot",
         "placeholder": "_hp"
       },
       "turnstile": {
@@ -772,8 +772,8 @@
           "checking": "Sprawdzanie zapisanego tajnego klucza w Cloudflare…",
           "working": "Cloudflare akceptuje zapisany tajny klucz.",
           "off": "Turnstile nie chroni tego formularza",
-          "refused": "Cloudflare nie rozpoznaje już zapisanego tajnego klucza. Rondyr nie może weryfikować tokenów Turnstile, więc przekazuje wiadomości z tokenem do analizy AI bez tej kontroli. Skopiuj tajny klucz z ustawień widżetu w panelu Cloudflare i zapisz oba klucze ponownie.",
-          "unreadable": "Rondyr nie może odszyfrować zapisanego tajnego klucza, co dzieje się po zmianie RONDYR_SECRETS_KEY. Nie może weryfikować tokenów Turnstile, więc przekazuje wiadomości z tokenem do analizy AI bez tej kontroli. Zapisz oba klucze ponownie.",
+          "refused": "Cloudflare nie rozpoznaje już zapisanego tajnego klucza. Rondyr nie może weryfikować tokenów Turnstile, więc przekazuje wiadomości z tokenem do analizy AI bez tej weryfikacji. Skopiuj tajny klucz z ustawień widżetu w panelu Cloudflare i zapisz oba klucze ponownie.",
+          "unreadable": "Rondyr nie może odszyfrować zapisanego tajnego klucza, co zdarza się po zmianie RONDYR_SECRETS_KEY. Nie może weryfikować tokenów Turnstile, więc przekazuje wiadomości z tokenem do analizy AI bez tej weryfikacji. Zapisz oba klucze ponownie.",
           "unchecked": "Nie udało się sprawdzić zapisanego tajnego klucza, ponieważ Cloudflare nie odpowiedział. Odśwież stronę, aby spróbować ponownie.",
           "requestFailed": "Nie udało się sprawdzić zapisanego tajnego klucza. Odśwież stronę, aby spróbować ponownie."
         },
@@ -782,7 +782,7 @@
         "save": "Zapisz klucze Turnstile",
         "saving": "Zapisywanie ustawień Turnstile…",
         "disable": "Wyłącz Turnstile",
-        "embed": "Wklej ten kod HTML wewnątrz formularza. Załaduj skrypt tylko raz na stronie.",
+        "embed": "Wklej ten kod HTML wewnątrz formularza. Skrypt ładuj tylko raz na stronie.",
         "copy": "Kopiuj HTML",
         "copied": "Skopiowano HTML.",
         "copyFailed": "Nie udało się skopiować. Zaznacz i skopiuj powyższy kod HTML.",
@@ -800,7 +800,7 @@
       "autoReply": {
         "title": "Automatyczna odpowiedź",
         "label": "Automatyczna odpowiedź formularza {{name}}",
-        "description": "Wysyła zwykły tekstowy e-mail z potwierdzeniem do odwiedzającego po zaakceptowaniu jego wiadomości przez Rondyr. Wiadomości w kwarantannie i zarchiwizowane nigdy nie uruchamiają automatycznej odpowiedzi.",
+        "description": "Wysyła e-mail z potwierdzeniem (zwykły tekst) do odwiedzającego po zaakceptowaniu jego wiadomości przez Rondyr. Wiadomości w kwarantannie i zarchiwizowane nigdy nie uruchamiają automatycznej odpowiedzi.",
         "loading": "Ładowanie ustawień automatycznej odpowiedzi…",
         "loadFailed": "Nie udało się wczytać ustawień automatycznej odpowiedzi.",
         "active": "Wysyłaj automatyczną odpowiedź na zaakceptowane wiadomości",
@@ -813,7 +813,7 @@
         "language": "Język e-maila",
         "subject": "Temat",
         "body": "Treść",
-        "placeholders": "Dozwolone symbole zastępcze: {{list}}. Pól formularza odwiedzającego nie można wstawiać do automatycznych odpowiedzi.",
+        "placeholders": "Dozwolone zmienne: {{list}}. Do automatycznych odpowiedzi nie można wstawiać pól formularza odwiedzającego.",
         "preview": "Podgląd na żywo",
         "previewLabel": "Podgląd wygenerowanej automatycznej odpowiedzi",
         "previewReplyTo": "Reply-To: {{address}}",
@@ -823,7 +823,7 @@
         "notSaved": "Nie udało się zapisać ustawień automatycznej odpowiedzi. Spróbuj ponownie.",
         "test": "Wyślij test",
         "testing": "Wysyłanie testu…",
-        "testHint": "Wysyła jeden tekstowy e-mail testowy z przykładowymi danymi na adres e-mail Twojego konta. Najpierw zapisz zmiany.",
+        "testHint": "Wysyła jeden testowy e-mail (zwykły tekst) z przykładowymi wartościami na adres e-mail Twojego konta. Najpierw zapisz zmiany.",
         "refusals": {
           "emailField": "Wpisz prawidłową nazwę pola o długości od 1 do 100 znaków bez znaków sterujących.",
           "invalidReplyTo": "Wpisz sam adres e-mail, na przykład support@example.com, bez nazwy i nawiasów ostrych.",
@@ -835,11 +835,11 @@
         "notChanged": "Nie udało się zmienić formularza. Sprawdź pola i spróbuj ponownie.",
         "statusNotChanged": "Nie udało się zmienić statusu. Spróbuj ponownie.",
         "redirectNotSaved": "Nie udało się zapisać przekierowania. Spróbuj ponownie.",
-        "honeypotNotSaved": "Nie udało się zapisać pola pułapki. Sprawdź nazwę i spróbuj ponownie."
+        "honeypotNotSaved": "Nie udało się zapisać pola honeypot. Sprawdź nazwę i spróbuj ponownie."
       }
     },
     "domains": {
-      "description": "Zadeklaruj maksymalnie {{limit}} domen dla tej organizacji. Analiza AI sprawdza, czy przesłany adres e-mail korzysta z jednej z tych domen lub jej subdomeny.",
+      "description": "Zadeklaruj maksymalnie {{limit}} domen dla tej organizacji. Analiza AI sprawdza, czy przesłany adres e-mail należy do jednej z tych domen lub jej subdomeny.",
       "empty": "Nie zadeklarowano żadnych domen.",
       "hostname": "Nazwa domeny",
       "placeholder": "example.com",
@@ -854,7 +854,7 @@
       "removeFailed": "Nie udało się usunąć domeny. Spróbuj ponownie."
     },
     "apiTokens": {
-      "description": "Używaj tokenów API do odczytywania tej skrzynki i rozstrzygania wiadomości do sprawdzenia z innej aplikacji.",
+      "description": "Używaj tokenów API do odczytywania tej skrzynki i rozstrzygania wiadomości do sprawdzenia z poziomu innej aplikacji.",
       "name": "Nazwa tokenu",
       "create": "Utwórz token",
       "creating": "Tworzenie tokenu…",
@@ -884,7 +884,7 @@
       "classifications": "Dzienny limit analiz AI",
       "autoReplies": "Dzienny limit automatycznych odpowiedzi",
       "junk": "Skierowane do sprawdzenia przy odbiorze",
-      "junkHint": "Wiadomości, które wypełniają pole pułapkę, nie przechodzą weryfikacji Turnstile, powtarzają wcześniejsze lub zawierają zablokowane słowo, trafiają do sprawdzenia i są zliczane tutaj, a nie w ramach limitu wiadomości. Ich dzienny limit ma tę samą wartość. Po jego osiągnięciu Rondyr odrzuca je do północy UTC, jednocześnie nadal przyjmując pozostałe wiadomości.",
+      "junkHint": "Wiadomości, które wypełniają pole honeypot, nie przechodzą weryfikacji Turnstile, powtarzają wcześniejsze lub zawierają zablokowane słowo, trafiają do sprawdzenia i są zliczane tutaj, a nie w ramach limitu wiadomości. Ich dzienny limit ma tę samą wartość. Po jego osiągnięciu Rondyr odrzuca je do północy UTC, nadal przyjmując pozostałe wiadomości.",
       "used": "Wykorzystano {{used}} z {{limit}}",
       "saving": "Zapisywanie limitów…",
       "saved": "Zapisano limity.",
@@ -908,14 +908,14 @@
         "lowRelevance": "Nie na temat"
       },
       "hints": {
-        "probableSpam": "Wiadomość z wynikiem spamu równym tej wartości lub wyższym trafia do sprawdzenia jako prawdopodobny spam.",
-        "ambiguous": "Wiadomość z wynikiem spamu równym tej wartości lub wyższym, ale poniżej progu prawdopodobnego spamu, trafia do sprawdzenia jako możliwy spam; ta wartość nie może przekraczać tamtego progu.",
-        "solicitation": "Wiadomość z wynikiem oferty handlowej powyżej tej wartości trafia do sprawdzenia.",
-        "lowRelevance": "Wiadomość z wynikiem dopasowania poniżej tej wartości jest nie na temat: trafia do sprawdzenia albo zostaje zaakceptowana z etykietą Nie na temat, jeśli akceptujesz takie wiadomości."
+        "probableSpam": "Wiadomość z oceną spamu równą tej wartości lub wyższą trafia do sprawdzenia jako prawdopodobny spam.",
+        "ambiguous": "Wiadomość z oceną spamu równą tej wartości lub wyższą, ale niższą od progu prawdopodobnego spamu, trafia do sprawdzenia jako możliwy spam; ta wartość nie może przekraczać progu prawdopodobnego spamu.",
+        "solicitation": "Wiadomość z oceną oferty handlowej powyżej tej wartości trafia do sprawdzenia.",
+        "lowRelevance": "Wiadomość z oceną dopasowania poniżej tej wartości jest uznawana za nie na temat: trafia do sprawdzenia albo zostaje zaakceptowana z etykietą Nie na temat, jeśli akceptujesz takie wiadomości."
       },
       "offTopic": "Wiadomości nie na temat",
       "escalation": "Użyj drugiego modelu dla możliwego spamu",
-      "escalationHint": "{{model}} wystawia możliwemu spamowi drugą ocenę spamu. Reguły dla ofert handlowych i wiadomości nie na temat nadal obowiązują.",
+      "escalationHint": "{{model}} wystawia możliwemu spamowi drugą ocenę. Reguły dotyczące ofert handlowych i wiadomości nie na temat nadal obowiązują.",
       "escalationUnavailable": "To wdrożenie nie ma drugiego modelu, więc możliwy spam trafia do sprawdzenia.",
       "review": "Skieruj do sprawdzenia",
       "accept": "Zaakceptuj z etykietą Nie na temat",
@@ -933,7 +933,7 @@
       "loading": "Ładowanie źródeł…",
       "loadFailed": "Nie udało się wczytać dozwolonych źródeł.",
       "empty": "Brak źródeł: wszystkie strony są dozwolone.",
-      "origin": "Źródło (origin)",
+      "origin": "Źródło (Origin)",
       "placeholder": "https://www.example.com",
       "add": "Dodaj źródło",
       "removeLabel": "Usuń {{origin}}",
@@ -941,9 +941,9 @@
       "refusals": {
         "invalid-origin": "Wpisz pełne źródło, na przykład https://www.example.com.",
         "wildcard": "Symbole wieloznaczne nie są akceptowane. Dodaj każde źródło osobno.",
-        "not-https": "Źródło musi zaczynać się od https://. Tylko localhost i adresy pętli zwrotnej akceptują http://.",
+        "not-https": "Źródło musi zaczynać się od https://. Protokół http:// jest dozwolony tylko dla localhost i adresów pętli zwrotnej (loopback).",
         "credentials": "Usuń nazwę użytkownika i hasło ze źródła.",
-        "not-an-origin": "Usuń ścieżkę, parametry zapytania i fragment. Zostaw protokół, host i port."
+        "not-an-origin": "Usuń ścieżkę, parametry zapytania i fragment. Zostaw tylko protokół, host i port."
       },
       "problems": {
         "notAdded": "Nie udało się dodać źródła. Spróbuj ponownie.",
@@ -952,9 +952,9 @@
     },
     "blockedTerms": {
       "label": "Zablokowane słowa formularza {{name}}",
-      "description": "Wiadomości zawierające którekolwiek z tych całych słów, fraz, domen lub adresów e-mail trafiają do sprawdzenia bez analizy AI. Dopasowanie ignoruje wielkość liter, znaki diakrytyczne i interpunkcję. Maksymalnie {{limit}} wpisów.",
+      "description": "Wiadomości zawierające którekolwiek z tych całych słów, fraz, domen lub adresów e-mail trafiają do sprawdzenia bez analizy AI. Dopasowanie nie uwzględnia wielkości liter, znaków diakrytycznych ani interpunkcji. Maksymalnie {{limit}} wpisów.",
       "empty": "Brak zablokowanych słów. Dodaj do {{limit}} słów, fraz, domen lub adresów e-mail, aby kierować pasujące wiadomości do sprawdzenia bez analizy AI.",
-      "organizationDescription": "Dotyczy wszystkich formularzy w tej organizacji. Wiadomości zawierające którekolwiek z tych całych słów, fraz, domen lub adresów e-mail trafiają do sprawdzenia bez analizy AI. Dopasowanie ignoruje wielkość liter, znaki diakrytyczne i interpunkcję. Maksymalnie {{limit}} wpisów.",
+      "organizationDescription": "Dotyczy wszystkich formularzy w tej organizacji. Wiadomości zawierające którekolwiek z tych całych słów, fraz, domen lub adresów e-mail trafiają do sprawdzenia bez analizy AI. Dopasowanie nie uwzględnia wielkości liter, znaków diakrytycznych ani interpunkcji. Maksymalnie {{limit}} wpisów.",
       "organizationEmpty": "Nie zadeklarowano żadnych zablokowanych słów dla tej organizacji.",
       "loading": "Ładowanie zablokowanych słów…",
       "loadFailed": "Nie udało się wczytać zablokowanych słów.",
@@ -984,7 +984,7 @@
         "permanentFailure": "Wysyłka wiadomości testowej nie powiodła się: {{summary}}",
         "alreadyRunning": "Test dla tego miejsca docelowego już trwa.",
         "notSent": "Nie udało się wysłać wiadomości testowej. Spróbuj ponownie.",
-        "limited": "To miejsce docelowe otrzymało już 3 testy w tej minucie. Odczekaj minutę i spróbuj ponownie.",
+        "limited": "Dla tego miejsca docelowego wysłano już 3 testy w ciągu ostatniej minuty. Odczekaj minutę i spróbuj ponownie.",
         "limitUnavailable": "Rondyr nie mógł sprawdzić limitu testów dla tego miejsca docelowego, więc nic nie wysłał. Spróbuj ponownie za minutę."
       },
       "label": "Miejsca docelowe formularza {{name}}",
@@ -1002,7 +1002,7 @@
     "webhooks": {
       "description": "Każda zaakceptowana wiadomość jest wysyłana w żądaniu POST pod te adresy URL i podpisywana sekretem webhooka.",
       "previousSecret": "Poprzedni sekret również podpisuje żądania do {{date}}.",
-      "rotate": "Zrotuj sekret",
+      "rotate": "Rotuj sekret",
       "secret": {
         "title": "Sekret podpisujący",
         "description": "Sekret dla <code>{{url}}</code>. Nie zostanie pokazany ponownie. Skopiuj go teraz do konfiguracji odbiorcy.",
@@ -1022,7 +1022,7 @@
         "custom-port": "Użyj domyślnego portu HTTPS, bez numeru portu.",
         "local-hostname": "Ta nazwa hosta wskazuje na sieć lokalną.",
         "reserved-address": "Ten adres IP jest prywatny lub zarezerwowany.",
-        "worker-origin": "Webhook nie może wskazywać na samego Rondyr."
+        "worker-origin": "Webhook nie może wskazywać na sam Rondyr."
       }
     },
     "emails": {
@@ -1043,7 +1043,7 @@
       },
       "customTemplates": {
         "summary": "Własny temat i treść (opcjonalnie)",
-        "hint": "Pozostaw puste, aby użyć domyślnego formatu Rondyr. Ustawienie własnej treści powoduje wysyłanie wyłącznie zwykłego tekstu. Dozwolone symbole zastępcze: {{list}}.",
+        "hint": "Pozostaw puste, aby użyć domyślnego formatu Rondyra. Ustawienie własnej treści powoduje wysyłanie wyłącznie zwykłego tekstu. Dozwolone zmienne: {{list}}.",
         "subject": "Własny temat",
         "subjectPlaceholder": "Nowa wiadomość z {{formPlaceholder}}",
         "body": "Własna treść",
@@ -1058,13 +1058,13 @@
           "empty": "Pole {{field}} nie może być puste.",
           "too-long": "Pole {{field}} może mieć maksymalnie {{max}} znaków.",
           "control-characters": "Pole {{field}} zawiera nieobsługiwane znaki sterujące.",
-          "unclosed-placeholder": "Pole {{field}} zawiera niedomknięty symbol zastępczy.",
-          "unknown-placeholder": "Pole {{field}} używa nieznanego lub niedozwolonego symbolu zastępczego.",
+          "unclosed-placeholder": "Pole {{field}} zawiera niedomkniętą zmienną.",
+          "unknown-placeholder": "Pole {{field}} używa nieznanej lub niedozwolonej zmiennej.",
           "invalid-field-name": "Pole {{field}} odwołuje się do nieprawidłowej nazwy pola.",
-          "too-many-placeholders": "Pole {{field}} używa więcej niż {{max}} symboli zastępczych."
+          "too-many-placeholders": "Pole {{field}} używa więcej niż {{max}} zmiennych."
         }
       },
-      "confirmationNote": "Rondyr wysyła na każdy nowy adres e-mail z linkiem potwierdzającym, raz na organizację. Wiadomości i testy trafiają wyłącznie na potwierdzone adresy.",
+      "confirmationNote": "Rondyr wysyła na każdy nowy adres e-mail z linkiem potwierdzającym (raz na organizację). Wiadomości i testy trafiają wyłącznie na potwierdzone adresy.",
       "statuses": {
         "pending": "Oczekuje na potwierdzenie",
         "confirmed": "Potwierdzony"
@@ -1075,7 +1075,7 @@
         "sent": "Wysłano e-mail potwierdzający na adres {{address}}.",
         "confirmed": "Adres {{address}} jest już potwierdzony. Odśwież stronę, aby to zobaczyć.",
         "limit": "Adres {{address}} otrzymał już dzisiaj 3 e-maile potwierdzające. Spróbuj ponownie jutro.",
-        "noProvider": "Ten serwer nie wysyła e-maili, więc nie można wysłać potwierdzenia.",
+        "noProvider": "Ten serwer nie obsługuje wysyłki e-maili, więc nie można wysłać potwierdzenia.",
         "failed": "Nie udało się wysłać e-maila potwierdzającego na adres {{address}}. Spróbuj ponownie."
       }
     },
@@ -1107,7 +1107,7 @@
           }
         },
         "slack": {
-          "about": "Publikuje każdą wiadomość na kanale Slack przez przychodzący webhook aplikacji Slack. Test publikuje tam wiadomość testową.",
+          "about": "Publikuje każdą wiadomość na kanale Slacka przez przychodzący webhook aplikacji Slack. Test publikuje tam wiadomość testową.",
           "fields": {
             "webhookUrl": {
               "label": "URL webhooka",
@@ -1132,7 +1132,7 @@
             },
             "idColumn": {
               "label": "Kolumna ID",
-              "hint": "Nazwa kolumny tekstowej, do której trafia ID każdej wiadomości. Dzięki niej ponowienie aktualizuje już dodany wiersz i nigdy nie dodaje drugiego. Wybierz nazwę, której nie ma żadne pole formularza: ID zastępuje wartość pola o tej nazwie."
+              "hint": "Nazwa kolumny tekstowej, do której trafia ID każdej wiadomości. Dzięki temu ponowienie aktualizuje już dodany wiersz zamiast tworzyć kolejny. Wybierz nazwę, której nie ma żadne pole formularza: ID nadpisuje wartość pola o tej samej nazwie."
             }
           }
         }
@@ -1140,32 +1140,32 @@
     },
     "members": {
       "title": "Członkowie",
-      "description": "Recenzent przegląda skrzynkę i dostarczenia, a następnie akceptuje lub archiwizuje wiadomości. Administrator zarządza także formularzami, miejscami docelowymi, członkami i ustawieniami.",
+      "description": "Moderator przegląda skrzynkę i dostarczenia, a następnie akceptuje lub archiwizuje wiadomości. Administrator zarządza także formularzami, miejscami docelowymi, członkami i ustawieniami.",
       "you": "(Ty)",
       "roleOf": "Rola użytkownika {{name}}",
       "roles": {
-        "reviewer": "Recenzent",
+        "reviewer": "Moderator",
         "admin": "Administrator"
       },
       "remove": "Usuń",
       "removeLabel": "Usuń {{name}}",
       "removing": "Usuwanie…",
       "confirmTitle": "Usunąć tego członka?",
-      "confirmDescription": "{{name}} ({{email}}) natychmiast utraci dostęp do tej organizacji. Konto pozostaje aktywne i administrator może zaprosić je ponownie.",
+      "confirmDescription": "{{name}} ({{email}}) natychmiast utraci dostęp do tej organizacji. Konto pozostanie aktywne i administrator będzie mógł zaprosić tę osobę ponownie.",
       "confirmTokens_one": "Unieważni to również token API utworzony przez tę osobę. Integracja, która go używa (na przykład strona internetowa), przestanie odczytywać skrzynkę.",
-      "confirmTokens_few": "Unieważni to również {{count}} tokeny API utworzone przez tę osobę. Integracja, która używa jednego z nich (na przykład strona internetowa), przestanie odczytywać skrzynkę.",
-      "confirmTokens_many": "Unieważni to również {{count}} tokenów API utworzonych przez tę osobę. Integracja, która używa jednego z nich (na przykład strona internetowa), przestanie odczytywać skrzynkę.",
-      "confirmTokens_other": "Unieważni to również {{count}} tokenu API utworzonego przez tę osobę. Integracja, która używa jednego z nich (na przykład strona internetowa), przestanie odczytywać skrzynkę.",
+      "confirmTokens_few": "Unieważni to również {{count}} tokeny API utworzone przez tę osobę. Integracja korzystająca z jednego z nich (na przykład strona internetowa) przestanie odczytywać skrzynkę.",
+      "confirmTokens_many": "Unieważni to również {{count}} tokenów API utworzonych przez tę osobę. Integracja korzystająca z jednego z nich (na przykład strona internetowa) przestanie odczytywać skrzynkę.",
+      "confirmTokens_other": "Unieważni to również {{count}} tokenu API utworzonego przez tę osobę. Integracja korzystająca z jednego z nich (na przykład strona internetowa) przestanie odczytywać skrzynkę.",
       "confirm": "Usuń członka",
       "stepDownTitle": "Zrezygnować z roli administratora?",
       "stepDownDescription": "Nadal będziesz czytać i przeglądać wiadomości, ale stracisz możliwość zarządzania formularzami, miejscami docelowymi, członkami i ustawieniami. Tylko inny administrator będzie mógł ponownie nadać Ci rolę administratora.",
-      "stepDown": "Zostań recenzentem",
+      "stepDown": "Zostań moderatorem",
       "steppingDown": "Zmienianie Twojej roli…",
       "inviteTitle": "Zaproś osobę",
       "inviteDescription": "Link zaproszenia działa jednorazowo przez 7 dni. Rondyr wysyła go e-mailem, jeśli ten serwer obsługuje pocztę, a w każdym przypadku możesz go skopiować.",
       "email": "Adres e-mail",
       "role": "Rola",
-      "rolesHint": "Recenzenci czytają wiadomości i podejmują w ich sprawie decyzje. Administratorzy mogą robić wszystko, w tym zapraszać i usuwać członków.",
+      "rolesHint": "Moderatorzy czytają wiadomości i podejmują w ich sprawie decyzje. Administratorzy mają pełne uprawnienia, w tym zapraszanie i usuwanie członków.",
       "invite": "Zaproś",
       "inviting": "Zapraszanie…",
       "copyLink": "Kopiuj link",
@@ -1174,7 +1174,7 @@
       "copyFailed": "Nie udało się skopiować linku. Zaznacz go i skopiuj ręcznie.",
       "emails": {
         "sent": "Zaproszenie wysłano e-mailem na adres {{email}}. Poniższy link jest wyświetlany tylko teraz.",
-        "no-provider": "Ten serwer nie wysyła e-maili. Skopiuj ten link i wyślij go na adres {{email}}: jest wyświetlany tylko teraz.",
+        "no-provider": "Ten serwer nie obsługuje wysyłki e-maili. Skopiuj ten link i wyślij go na adres {{email}}: jest wyświetlany tylko teraz.",
         "limit-reached": "Adres {{email}} otrzymał już 3 e-maile z zaproszeniem w ciągu ostatnich 24 godzin. Skopiuj ten link i wyślij go samodzielnie: jest wyświetlany tylko teraz.",
         "failed": "Nie udało się wysłać e-maila na adres {{email}}. Skopiuj ten link i wyślij go samodzielnie: jest wyświetlany tylko teraz."
       },
@@ -1222,7 +1222,7 @@
     "retry": "Spróbuj ponownie",
     "title": "Dołącz do {{organization}}",
     "as": {
-      "reviewer": "Zaproszono Cię w roli recenzenta dla adresu {{email}}.",
+      "reviewer": "Zaproszono Cię w roli moderatora dla adresu {{email}}.",
       "admin": "Zaproszono Cię w roli administratora dla adresu {{email}}."
     },
     "email": "Adres e-mail",
@@ -1234,23 +1234,23 @@
     "otherAccount": "Zalogowano jako {{signedIn}}. Wyloguj się, a następnie otwórz link ponownie, aby zaakceptować zaproszenie jako {{invited}}.",
     "problems": {
       "invalid": "Ten link zaproszenia wygasł, został anulowany lub był już użyty.",
-      "otherAccount": "To zaproszenie jest przeznaczone dla innego adresu niż ten, na którym trwa bieżąca sesja.",
+      "otherAccount": "To zaproszenie jest przeznaczone dla innego adresu niż adres bieżącej sesji.",
       "signInRequired": "Istnieje już konto z tym adresem. Zaloguj się na nie, aby zaakceptować zaproszenie.",
       "rejected": "Sprawdź swoje imię i nazwisko oraz spróbuj ponownie zarejestrować klucz dostępu.",
-      "cancelled": "Anulowano okno klucza dostępu. Konto nie zostało utworzone.",
+      "cancelled": "Anulowano uwierzytelnianie kluczem dostępu. Konto nie zostało utworzone.",
       "unsupported": "Ta przeglądarka nie obsługuje kluczy dostępu.",
       "failed": "Nie udało się zaakceptować zaproszenia. Spróbuj ponownie."
     }
   },
   "recipientConfirmation": {
     "title": "Potwierdź swój adres e-mail",
-    "description": "Potwierdź, że ten adres może otrzymywać wiadomości z formularza na stronie obsługiwanej przez Rondyr. Jeśli ich nie chcesz, zamknij tę stronę: nic nie zostanie do Ciebie wysłane.",
+    "description": "Potwierdź, że ten adres może otrzymywać wiadomości z formularza na stronie obsługiwanej przez Rondyr. Jeśli nie chcesz ich otrzymywać, zamknij tę stronę: nic nie zostanie do Ciebie wysłane.",
     "confirm": "Potwierdź mój adres",
     "confirming": "Potwierdzanie…",
     "failed": "Nie udało się potwierdzić adresu. Spróbuj ponownie.",
     "confirmed": {
       "title": "Adres potwierdzony",
-      "body": "Ten adres otrzymuje teraz wiadomości wysyłane na niego przez Rondyr. Możesz zamknąć tę stronę."
+      "body": "Na ten adres będą teraz przychodzić wiadomości wysyłane przez Rondyr. Możesz zamknąć tę stronę."
     },
     "invalid": {
       "title": "Link jest niedostępny",

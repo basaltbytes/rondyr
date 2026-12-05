@@ -7,7 +7,7 @@ export const ptBr: DomainMessages = {
   },
   emailLayout: {
     brand: "Rondyr",
-    linkFallback: "Se o botão não funcionar, copie este link no seu navegador:",
+    linkFallback: "Se o botão não funcionar, copie e cole este link no navegador:",
     footer: "Rondyr, backend de formulários auto-hospedado.",
   },
   submissionEmail: {
@@ -24,37 +24,37 @@ export const ptBr: DomainMessages = {
     testIntro: (form) =>
       `Mensagem de teste enviada pelo painel do Rondyr para o formulário “${form}”.`,
     testNote:
-      "Nenhum visitante enviou esta mensagem. Ela verifica se os e-mails deste formulário chegam a estes destinatários.",
+      "Nenhum visitante enviou esta mensagem. Ela serve para verificar se os e-mails deste formulário chegam a estes destinatários.",
     sent: "Enviada em",
     testId: "ID do teste",
   },
   recipientConfirmationEmail: {
-    subject: "Confirme seu endereço de e-mail para o Rondyr",
+    subject: "Confirme seu endereço de e-mail no Rondyr",
     title: "Confirme seu endereço de e-mail",
     greeting: "Olá,",
     intro:
-      "Alguém adicionou este endereço como destinatário das mensagens de um formulário de site gerenciado pelo Rondyr. Você só começará a recebê-las depois de confirmar.",
+      "Alguém adicionou este endereço como destinatário das mensagens de um formulário gerenciado pelo Rondyr. Você só começará a recebê-las após confirmar.",
     open: (until) =>
-      `Para confirmar, abra este link e clique no botão. Ele funciona uma vez, até ${until} UTC:`,
+      `Para confirmar, abra este link e clique no botão. Ele funciona uma única vez, até ${until} UTC:`,
     action: "Confirmar endereço de e-mail",
     ignore:
-      "Se você não quiser receber estas mensagens, ignore este e-mail: nada será enviado para você.",
+      "Se você não quiser receber estas mensagens, basta ignorar este e-mail: nada será enviado para você.",
     reason:
-      "Você está recebendo este e-mail porque este endereço foi adicionado a um destino de formulário do Rondyr.",
+      "Você recebeu este e-mail porque este endereço foi adicionado como destino de um formulário no Rondyr.",
   },
   invitationEmail: {
     subject: "Convite para o Rondyr",
     title: "Convite para o Rondyr",
     greeting: "Olá,",
     intro:
-      "Alguém convidou você para participar de uma organização no Rondyr, onde as mensagens dos formulários do site são revisadas.",
+      "Alguém convidou você para participar de uma organização no Rondyr, onde são revisadas as mensagens dos formulários do site.",
     open: (until) =>
-      `Abra este link para ver a organização e aceitar. Ele funciona uma vez, até ${until} UTC:`,
+      `Abra este link para ver a organização e aceitar o convite. Ele funciona uma única vez, até ${until} UTC:`,
     action: "Ver convite",
     ignore:
-      "Se você não esperava este convite, ignore este e-mail: nada acontece sem a sua confirmação.",
+      "Se você não esperava este convite, basta ignorar este e-mail: nada será alterado sem a sua confirmação.",
     reason:
-      "Você está recebendo este e-mail porque um administrador convidou este endereço para o Rondyr.",
+      "Você recebeu este e-mail porque um administrador convidou este endereço para o Rondyr.",
   },
   otpEmail: {
     subject: "Seu código de acesso ao Rondyr",
@@ -62,9 +62,9 @@ export const ptBr: DomainMessages = {
     greeting: "Olá,",
     enterCode: "Digite este código na página de login do Rondyr:",
     validity:
-      "Este código vale por 10 minutos e funciona uma vez. Se você não o solicitou, ignore este e-mail.",
+      "Este código vale por 10 minutos e pode ser usado apenas uma vez. Se você não o solicitou, basta ignorar este e-mail.",
     reason:
-      "Você está recebendo este e-mail porque alguém solicitou um código de acesso para sua conta do Rondyr.",
+      "Você recebeu este e-mail porque alguém solicitou um código de acesso para a sua conta do Rondyr.",
   },
   autoReply: {
     starter: {
@@ -72,7 +72,7 @@ export const ptBr: DomainMessages = {
       body: [
         "Olá,",
         "",
-        "Recebemos sua mensagem enviada por {{form.name}} em {{submission.received_at}}.",
+        "Recebemos sua mensagem enviada via {{form.name}} em {{submission.received_at}}.",
         "",
         "Referência: {{submission.id}}",
       ].join("\n"),

@@ -7,8 +7,8 @@ export const it: DomainMessages = {
   },
   emailLayout: {
     brand: "Rondyr",
-    linkFallback: "Se il pulsante non funziona, copia questo link nel tuo browser:",
-    footer: "Rondyr, backend per moduli self-hosted.",
+    linkFallback: "Se il pulsante non funziona, copia e incolla questo link nel browser:",
+    footer: "Rondyr, backend self-hosted per moduli.",
   },
   submissionEmail: {
     colon: ":",
@@ -16,16 +16,16 @@ export const it: DomainMessages = {
     subject: "Nuovo messaggio",
     intro: (form) => `Nuovo messaggio ricevuto tramite il modulo “${form}”.`,
     form: "Modulo",
-    received: "Ricevuto il",
+    received: "Ricevuto",
     deliveryId: "ID consegna",
     duplicates:
-      "Rondyr può inviare la stessa consegna due volte. Due messaggi con lo stesso ID consegna sono duplicati.",
+      "Rondyr potrebbe inviare la stessa consegna più di una volta. Due messaggi con lo stesso ID consegna sono duplicati.",
     testSubject: "Messaggio di prova",
     testIntro: (form) =>
       `Messaggio di prova inviato dalla dashboard di Rondyr per il modulo “${form}”.`,
     testNote:
-      "Nessun visitatore ha inviato questo messaggio. Serve a verificare che le email di questo modulo raggiungano questi destinatari.",
-    sent: "Inviato il",
+      "Questo messaggio non è stato inviato da un visitatore: serve a verificare che le email del modulo raggiungano correttamente questi destinatari.",
+    sent: "Inviato",
     testId: "ID test",
   },
   recipientConfirmationEmail: {
@@ -33,34 +33,35 @@ export const it: DomainMessages = {
     title: "Conferma il tuo indirizzo email",
     greeting: "Ciao,",
     intro:
-      "Qualcuno ha aggiunto questo indirizzo come destinatario dei messaggi di un modulo web gestito da Rondyr. Li riceverai solo dopo la conferma.",
+      "Qualcuno ha aggiunto questo indirizzo come destinatario dei messaggi di un modulo web gestito da Rondyr. Li riceverai solo dopo aver confermato.",
     open: (until) =>
-      `Per confermare, apri questo link e premi il pulsante. Funziona una sola volta, fino al ${until} UTC:`,
+      `Per confermare, apri questo link e fai clic sul pulsante. Il link è valido una sola volta, fino al ${until} UTC:`,
     action: "Conferma indirizzo email",
-    ignore: "Se non desideri questi messaggi, ignora questa email: non ti verrà inviato nulla.",
+    ignore:
+      "Se non vuoi ricevere questi messaggi, ignora questa email: non ti verrà inviato nulla.",
     reason:
-      "Ricevi questa email perché questo indirizzo è stato aggiunto a una destinazione di un modulo Rondyr.",
+      "Ricevi questa email perché questo indirizzo è stato aggiunto come destinazione di un modulo Rondyr.",
   },
   invitationEmail: {
     subject: "Invito a Rondyr",
     title: "Invito a Rondyr",
     greeting: "Ciao,",
     intro:
-      "Qualcuno ti ha invitato a unirti a un’organizzazione su Rondyr, dove vengono esaminati i messaggi dei moduli del sito.",
+      "Hai ricevuto un invito a unirti a un’organizzazione su Rondyr, dove vengono gestiti ed esaminati i messaggi dei moduli del sito.",
     open: (until) =>
-      `Apri questo link per vedere l’organizzazione e accettare. Funziona una sola volta, fino al ${until} UTC:`,
+      `Apri questo link per visualizzare l’organizzazione e accettare l’invito. Il link è valido una sola volta, fino al ${until} UTC:`,
     action: "Visualizza invito",
     ignore:
-      "Se non ti aspettavi questo invito, ignora questa email: non succede nulla senza il tuo intervento.",
+      "Se non ti aspettavi questo invito, ignora questa email: non verrà effettuata alcuna operazione senza la tua conferma.",
     reason: "Ricevi questa email perché un amministratore ha invitato questo indirizzo su Rondyr.",
   },
   otpEmail: {
-    subject: "Il tuo codice di accesso Rondyr",
+    subject: "Il tuo codice di accesso per Rondyr",
     title: "Il tuo codice di accesso",
     greeting: "Ciao,",
     enterCode: "Inserisci questo codice nella pagina di accesso di Rondyr:",
     validity:
-      "Questo codice resta valido per 10 minuti e funziona una sola volta. Se non lo hai richiesto, ignora questa email.",
+      "Questo codice è valido per 10 minuti ed è utilizzabile una sola volta. Se non lo hai richiesto, ignora questa email.",
     reason:
       "Ricevi questa email perché è stato richiesto un codice di accesso per il tuo account Rondyr.",
   },

@@ -5,11 +5,11 @@
     "refresh": "更新",
     "save": "保存",
     "saved": "保存しました",
-    "retry": "もう一度試す",
+    "retry": "再試行",
     "readFailure": {
-      "unreachable": "サーバーから応答がありませんでした。接続を確認してから、もう一度お試しください。",
-      "unreadable": "ダッシュボードがサーバーの応答を読み取れませんでした。バージョンが一致していない可能性があります。ページを再読み込みしてください。",
-      "status": "サーバーがエラーを返しました（HTTP {{status}}）。"
+      "unreachable": "サーバーから応答がありません。通信環境を確認のうえ、再度お試しください。",
+      "unreadable": "サーバーの応答を読み取れませんでした。ダッシュボードとサーバーのバージョンが一致していない可能性があります。ページを再読み込みしてください。",
+      "status": "サーバーエラーが発生しました（HTTP {{status}}）。"
     }
   },
   "languages": {
@@ -33,17 +33,17 @@
   },
   "notFound": {
     "title": "ページが見つかりません",
-    "description": "このアドレスには何も存在しないか、お使いのアカウントが所属していない組織のページです。",
-    "messages": "メッセージへ移動"
+    "description": "このURLのページは存在しないか、所属していない組織のページです。",
+    "messages": "メッセージ一覧へ"
   },
   "errorBoundary": {
     "title": "エラーが発生しました",
-    "description": "この画面を表示できませんでした。もう一度試すか、ページを再読み込みしてください。",
-    "retry": "もう一度試す",
+    "description": "この画面を表示できませんでした。再試行するか、ページを再読み込みしてください。",
+    "retry": "再試行",
     "reload": "ページを再読み込み",
-    "home": "メッセージへ移動",
+    "home": "メッセージ一覧へ",
     "sectionTitle": "このセクションを表示できませんでした。",
-    "sectionDescription": "ここで予期しない表示エラーが発生しました。ページの他の部分は引き続き利用できます。"
+    "sectionDescription": "この領域で予期しない表示エラーが発生しました。ページの他の部分は引き続き利用できます。"
   },
   "sidebar": {
     "menu": "メニュー",
@@ -58,123 +58,123 @@
     },
     "signIn": {
       "title": "サインイン",
-      "description": "このRondyrインスタンスのアカウントです。",
+      "description": "このRondyrインスタンスのアカウントでサインインします。",
       "email": "メールアドレス",
       "submit": "パスキーでサインイン",
       "pending": "サインイン中…",
       "problems": {
-        "rateLimited": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
-        "unavailable": "サインインサービスを利用できません。",
+        "rateLimited": "試行回数が多すぎます。しばらくしてから再度お試しください。",
+        "unavailable": "現在サインインサービスを利用できません。",
         "refused": "このパスキーは認識されませんでした。",
-        "cancelled": "パスキーの入力がキャンセルされました。",
+        "cancelled": "パスキーの認証がキャンセルされました。",
         "unsupported": "このブラウザはパスキーに対応していません。",
-        "failed": "サインインに失敗しました。もう一度お試しください。"
+        "failed": "サインインに失敗しました。再度お試しください。"
       },
-      "sessionEnded": "セッションが終了しました。元のページに戻るには、もう一度サインインしてください。",
-      "noPasskeyHint": "このサイトのパスキーをお持ちでない場合は、このRondyrの管理者がWorkerにRONDYR_RECOVERY_TOKENシークレットを設定できます。設定後にこのページを再読み込みしてパスキーを登録してください。"
+      "sessionEnded": "セッションが終了しました。元のページに戻るには、再度サインインしてください。",
+      "noPasskeyHint": "このサイトのパスキーをお持ちでない場合は、管理者にWorkerのRONDYR_RECOVERY_TOKENシークレットの設定を依頼し、設定後にこのページを再読み込みしてパスキーを登録してください。"
     },
     "otp": {
       "toggle": "またはメールコードでサインイン",
       "send": "サインインコードを送信",
       "sending": "送信中…",
-      "sent": "{{email}}を使用するアカウントがある場合、6桁のコードを送信しました。有効期限は10分間です。",
+      "sent": "{{email}}のアカウントが存在する場合、6桁のコードを送信しました。有効期限は10分間です。",
       "code": "6桁のコード",
       "verify": "コードでサインイン",
       "verifying": "確認中…",
-      "changeEmail": "別のメールアドレスを使う",
-      "back": "パスキーサインインに戻る",
+      "changeEmail": "別のメールアドレスを使用",
+      "back": "パスキーでのサインインに戻る",
       "problems": {
-        "rateLimited": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+        "rateLimited": "試行回数が多すぎます。しばらくしてから再度お試しください。",
         "noProvider": "このサーバーではメール送信が設定されていないため、メールコードは利用できません。",
-        "invalid": "コードが無効か有効期限が切れています。新しいコードをリクエストしてください。",
-        "failed": "そのコードではサインインできませんでした。もう一度お試しください。"
+        "invalid": "コードが無効か、有効期限が切れています。新しいコードを再送信してください。",
+        "failed": "このコードではサインインできませんでした。再度お試しください。"
       }
     },
     "recovery": {
       "toggle": "アクセスを復旧",
       "title": "アクセスを復旧",
-      "description": "デプロイのリカバリートークンを使用して、既存のアカウント用にこのドメインで新しいパスキーを登録します。",
+      "description": "リカバリートークンを使用して、既存のアカウントにこのドメイン用の新しいパスキーを登録します。",
       "token": "リカバリートークン",
-      "tokenHint": "WorkerのRONDYR_RECOVERY_TOKENシークレット（{{minimum}}文字以上）。",
-      "deleteReminder": "サインインが完了したら、Cloudflareの設定からRONDYR_RECOVERY_TOKENを削除してください。",
+      "tokenHint": "WorkerのRONDYR_RECOVERY_TOKENシークレット（{{minimum}}文字以上）",
+      "deleteReminder": "サインイン後、Cloudflareの設定からRONDYR_RECOVERY_TOKENを削除してください。",
       "submit": "パスキーを登録してサインイン",
       "pending": "パスキーを登録中…",
       "back": "サインインに戻る",
       "problems": {
-        "rateLimited": "試行回数が多すぎます。1分ほど待ってからもう一度お試しください。",
+        "rateLimited": "試行回数が多すぎます。1分ほど待ってから再度お試しください。",
         "refused": "リカバリートークンとメールアドレスを確認してください。",
         "rejected": "このパスキーは登録できませんでした。別のパスキーをお試しください。",
-        "cancelled": "パスキーの入力がキャンセルされました。",
+        "cancelled": "パスキーの認証がキャンセルされました。",
         "unsupported": "このブラウザはパスキーに対応していません。",
-        "failed": "復旧に失敗しました。もう一度お試しください。"
+        "failed": "復旧に失敗しました。再度お試しください。"
       }
     },
     "security": {
       "title": "セキュリティ",
-      "description": "アカウントへのサインインに使用できるパスキーを管理します。",
+      "description": "アカウントのサインインに使用できるパスキーを管理します。",
       "close": "閉じる",
       "passkeys": "パスキー",
       "loadFailed": "パスキーを読み込めませんでした。",
-      "empty": "このアカウントにはまだパスキーが登録されていません。",
-      "otherDomain": "別のドメイン（{{domain}}）",
+      "empty": "登録されているパスキーはまだありません。",
+      "otherDomain": "別ドメイン（{{domain}}）",
       "addedNeverUsed": "{{date}}に追加 · 未使用",
       "addedLastUsed": "{{added}}に追加 · 最終使用 {{lastUsed}}",
       "passkeyName": "パスキー名",
       "renameLabel": "パスキー「{{name}}」の名前を変更",
       "deleteLabel": "パスキー「{{name}}」を削除",
-      "lastPasskeyHint": "このサーバーではメールサインインコードが無効なため、最後のパスキーを削除する前に、このドメイン用の別のパスキーを追加してください。",
+      "lastPasskeyHint": "メールコードによるサインインが無効になっているため、最後のパスキーを削除する前に、このドメイン用の別のパスキーを追加してください。",
       "newPasskeyName": "新しいパスキー名（任意）",
       "newPasskeyPlaceholder": "ノートPCのTouch ID",
       "add": "パスキーを追加",
       "adding": "パスキーを追加中…",
       "problems": {
-        "lastPasskey": "メールコードが無効な場合、このドメインの最後のパスキーは削除できません。",
-        "exists": "そのパスキーはすでに登録されています。",
-        "cancelled": "パスキーの入力がキャンセルされました。",
+        "lastPasskey": "メールコードが無効なため、このドメインの最後のパスキーは削除できません。",
+        "exists": "このパスキーはすでに登録されています。",
+        "cancelled": "パスキーの認証がキャンセルされました。",
         "unsupported": "このブラウザはパスキーに対応していません。",
-        "failed": "パスキーを更新できませんでした。もう一度お試しください。"
+        "failed": "パスキーを更新できませんでした。再度お試しください。"
       },
       "unnamed": "パスキー",
       "deleteSignsOut": "パスキーを削除すると、他のすべてのデバイスからサインアウトされます。",
       "deleteConfirmTitle": "このパスキーを削除しますか？",
-      "deleteConfirmDescription": "「{{name}}」はアカウントへのサインインに使用できなくなり、他のすべてのデバイスからサインアウトされます。",
+      "deleteConfirmDescription": "「{{name}}」ではサインインできなくなり、他のすべてのデバイスからサインアウトされます。",
       "deleteConfirm": "パスキーを削除",
       "deleting": "削除中…"
     },
     "signOut": {
       "submit": "サインアウト",
       "pending": "サインアウト中…",
-      "failed": "サインアウトに失敗しました。もう一度お試しください。"
+      "failed": "サインアウトに失敗しました。再度お試しください。"
     }
   },
   "setup": {
     "title": "オーナーアカウントを作成",
-    "description": "このRondyrにはまだアカウントがありません。デプロイ時に設定したセットアップトークンを入力し、オーナーアカウント用のパスキーを登録してください。",
+    "description": "このRondyrインスタンスにはまだアカウントがありません。デプロイ時に設定したセットアップトークンを入力し、オーナーアカウント用のパスキーを登録してください。",
     "token": "セットアップトークン",
-    "tokenHint": "WorkerのRONDYR_SETUP_TOKENシークレット（{{minimum}}文字以上）。",
-    "name": "お名前",
+    "tokenHint": "WorkerのRONDYR_SETUP_TOKENシークレット（{{minimum}}文字以上）",
+    "name": "名前",
     "email": "メールアドレス",
     "submit": "パスキーでアカウントを作成",
     "creating": "作成中…",
-    "tokenMissing": "このRondyrにはセットアップトークンがまだ設定されていないため、オーナーアカウントを作成できません。",
-    "tokenTooShort": "このRondyrのセットアップトークンは{{minimum}}文字未満のため、Rondyrが受け付けません。",
-    "addToken": "Cloudflareダッシュボードで「Workers & Pages」を開き、このWorkerを選択して「Settings › Variables and Secrets」へ進みます。RONDYR_SETUP_TOKENという名前のシークレット（{{minimum}}文字以上のパスフレーズ）を追加し、このページを再読み込みしてください。",
+    "tokenMissing": "セットアップトークンが未設定のため、オーナーアカウントを作成できません。",
+    "tokenTooShort": "セットアップトークンが{{minimum}}文字未満のため、受け付けられません。",
+    "addToken": "Cloudflareダッシュボードで「Workers & Pages」を開き、このWorkerの「Settings › Variables and Secrets」から、{{minimum}}文字以上のパスフレーズをRONDYR_SETUP_TOKENシークレットとして追加し、このページを再読み込みしてください。",
     "problems": {
       "rejected": "名前とメールアドレスを確認してください。",
-      "refused": "セットアップトークンが一致しないか、オーナーアカウントがすでに存在します。",
-      "rateLimited": "試行回数が多すぎます。1分ほど待ってからもう一度お試しください。",
-      "cancelled": "パスキーの入力がキャンセルされました。アカウントは作成されませんでした。",
+      "refused": "セットアップトークンが一致しないか、オーナーアカウントがすでに作成されています。",
+      "rateLimited": "試行回数が多すぎます。1分ほど待ってから再度お試しください。",
+      "cancelled": "パスキーの登録がキャンセルされたため、アカウントは作成されませんでした。",
       "unsupported": "このブラウザはパスキーに対応していません。",
-      "failed": "アカウントを作成できませんでした。もう一度お試しください。"
+      "failed": "アカウントを作成できませんでした。再度お試しください。"
     }
   },
   "status": {
     "reasons": {
       "probable-spam": "スパムの可能性高",
       "ambiguous": "スパムの疑い",
-      "low-relevance": "業務外",
+      "low-relevance": "対象外",
       "solicitation": "営業目的",
-      "classification-error": "AI分析に失敗",
+      "classification-error": "AI分析エラー",
       "honeypot": "ハニーポット入力あり",
       "repetition": "繰り返し送信",
       "turnstile-failed": "Turnstile拒否",
@@ -185,17 +185,17 @@
       "pending": "待機中",
       "processing": "送信中",
       "delivered": "配信済み",
-      "retrying": "再試行予定",
+      "retrying": "再試行待ち",
       "failed": "失敗"
     }
   },
   "operations": {
     "title": "ステータス",
     "loading": "ステータスを読み込み中…",
-    "unavailable": "処理ステータスを取得できません。もう一度お試しください。",
+    "unavailable": "処理ステータスを取得できませんでした。再度お試しください。",
     "cron": {
-      "last": "直近の正常なCron実行：<value>{{date}}</value>",
-      "never": "直近の正常なCron実行：<value>記録なし</value>"
+      "last": "最終Cron正常実行：<value>{{date}}</value>",
+      "never": "最終Cron正常実行：<value>記録なし</value>"
     },
     "noOrganizations": "組織がありません。",
     "organization": "{{name}}のステータス",
@@ -204,17 +204,17 @@
       "pending": "待機中のイベント",
       "oldestAge": "最古の待機時間",
       "empty": "なし",
-      "stuck": "滞留"
+      "stuck": "滞留中"
     },
     "stuck": {
       "title": "滞留中のメッセージ",
-      "description": "Cronは12回の試行後にこれらのメッセージの投入を停止しました。メッセージは保存されています。原因を解消してから1件ずつ再試行してください。",
+      "description": "12回の試行後にCronによるキュー投入が停止されました。メッセージ自体は保存されています。原因を解消してから1件ずつ再試行してください。",
       "loading": "滞留中のメッセージを読み込み中…",
-      "loadFailed": "滞留中のメッセージを取得できません。ページを更新してください。",
+      "loadFailed": "滞留中のメッセージを取得できませんでした。ページを更新してください。",
       "received": "{{date}}に受信",
       "retry": "再試行",
-      "retryFailed": "再試行を保存できませんでした。もう一度お試しください。",
-      "more_other": "他に{{count}}件が一覧に表示されていません。"
+      "retryFailed": "再試行を保存できませんでした。再度お試しください。",
+      "more_other": "他{{count}}件は一覧に表示されていません。"
     },
     "deliveries": {
       "title": "配信"
@@ -229,61 +229,61 @@
     "title": "分類",
     "verdicts": {
       "acceptedAutomatic": "{{classifier}}により自動承認",
-      "nothingFired": "要確認に振り分けるチェックはありませんでした。",
-      "offTopic": "「業務外」ラベルを付与：業務との関連性スコアは{{score}}です。",
+      "nothingFired": "要確認となるチェックには該当しませんでした。",
+      "offTopic": "「対象外」ラベルを付与（事業との関連性スコア：{{score}}）。",
       "acceptedManual": "{{actor}}により承認",
       "byHand": "手動で判定されました。",
-      "byHandAfter": "手動で判定されました。以前は要確認（{{reason}}）でした。",
+      "byHandAfter": "手動で判定されました（要確認の理由：{{reason}}）。",
       "archived": "{{actor}}によりアーカイブ",
       "archivedGeneric": "アーカイブ済み",
       "notDelivered": "このメッセージは配信されませんでした。",
       "archivedAfter": "要確認（{{reason}}）となり、配信されませんでした。",
       "queued": "AI分析の待機中",
-      "queuedDetail": "受信時チェックでは要確認になりませんでした。キューでAI分析を待機しています。",
+      "queuedDetail": "受信時チェックを通過し、キューでAI分析を待機しています。",
       "stuck": "キューで滞留中",
       "stuckDetail_other": "{{count}}回の試行後、AI分析への引き渡しが停止しました。原因を解消してから「運用 → ステータス」で再試行してください。",
       "analyzing": "AI分析を実行中",
-      "analyzingDetail": "受信時チェックでは要確認になりませんでした。現在AI分析を実行しています。",
-      "atIntake": "AI分析の前に、受信時のチェックで要確認になりました。",
-      "sameContent_other": "{{days}}日以内に同じ本文が{{count}}回受信されています",
-      "sameSender_other": "{{days}}日以内に同じアドレスから{{count}}件のメッセージがあります",
-      "sameSenderToo_other": "さらに同じアドレスから{{count}}件の過去のメッセージがあります。",
-      "honeypot": "ハニーポットフィールドに入力がありました",
-      "honeypotDetail": "非表示フィールド「{{field}}」にテキストが入っていました。通常の訪問者には見えず、ボットが入力する項目です。",
-      "turnstile": "Turnstileがこのメッセージを拒否しました",
+      "analyzingDetail": "受信時チェックを通過し、現在AI分析を実行しています。",
+      "atIntake": "AI分析前の受信時チェックで要確認になりました。",
+      "sameContent_other": "{{days}}日以内に同じ本文を{{count}}回受信",
+      "sameSender_other": "{{days}}日以内に同じアドレスから{{count}}件受信",
+      "sameSenderToo_other": "同じアドレスからの過去のメッセージも{{count}}件あります。",
+      "honeypot": "ハニーポットに入力がありました",
+      "honeypotDetail": "非表示フィールド「{{field}}」に値が入力されていました。通常の訪問者には見えないため、ボットによる送信と考えられます。",
+      "turnstile": "Turnstileによる検証で拒否されました",
       "blockedTerm": "「{{term}}」を含んでいます",
-      "blockedTermDetail": "{{scope}}のブロックワードに一致しました。AI分析の前に受信時チェックで要確認になりました。",
-      "quota": "1日のAI分析上限に達しました",
-      "quotaDetail": "その日のAI分析は{{limit}}件中{{used}}件を使用済みです。メッセージはあなたの判断を待っています。",
-      "waitsForYou": "このメッセージはあなたの判断を待っています。",
+      "blockedTermDetail": "{{scope}}のブロックワードに一致したため、AI分析前の受信時チェックで要確認になりました。",
+      "quota": "1日のAI分析上限に到達しました",
+      "quotaDetail": "当日のAI分析は{{limit}}件中{{used}}件を使用済みのため、確認待ちになっています。",
+      "waitsForYou": "確認・判定待ちです。",
       "classificationError": "AI分析に失敗しました",
-      "classificationErrorDetail": "{{reason}} メッセージ上部の「再分析」を使用してください。",
-      "classificationErrorAttempts_other": "{{reason}} {{count}}回試行しました。メッセージ上部の「再分析」を使用してください。",
-      "classificationErrorCode_other": "{{reason}} {{count}}回試行しました（エラーコード {{code}}）。メッセージ上部の「再分析」を使用してください。",
+      "classificationErrorDetail": "{{reason}} メッセージ上部の「再分析」を実行してください。",
+      "classificationErrorAttempts_other": "{{reason}}（{{count}}回試行）メッセージ上部の「再分析」を実行してください。",
+      "classificationErrorCode_other": "{{reason}}（{{count}}回試行、エラーコード：{{code}}）メッセージ上部の「再分析」を実行してください。",
       "byAi": "AI分析により要確認（{{reason}}）",
       "unrecordedScores": "このアップデート以前に分析されたメッセージのスコアは記録されていません。",
-      "probableSpam": "{{classifier}}のスパム判定スコアは{{score}}です",
-      "ambiguous": "{{classifier}}のスパム判定スコアは{{score}}で、確実ではありません",
+      "probableSpam": "{{classifier}}のスパム判定スコア：{{score}}",
+      "ambiguous": "{{classifier}}のスパム判定スコア：{{score}}（判定不確実）",
       "solicitation": "営業目的の可能性あり（{{score}}）",
-      "lowRelevance": "業務との関連性スコア：{{score}}",
+      "lowRelevance": "事業との関連性スコア：{{score}}",
       "fromThreshold": "{{threshold}}以上で要確認になります。",
       "aboveThreshold": "{{threshold}}を超えると要確認になります。",
       "belowMinimum": "{{threshold}}未満で要確認になります。",
-      "secondOpinionKept": "二次判定でも疑いが残ったため、あなたの判断を待っています。",
-      "otherRules_other": "他の{{count}}件のルールでも要確認になっていました。"
+      "secondOpinionKept": "二次判定でも疑いが残ったため、確認待ちになっています。",
+      "otherRules_other": "他の{{count}}件のルールにも該当していました。"
     },
     "table": {
       "caption": "このメッセージの分類チェック一覧",
       "check": "チェック項目",
       "onArrival": "受信時",
-      "intake": "受信チェック",
+      "intake": "受信時チェック",
       "ai": "AI分析",
       "result": "結果"
     },
     "results": {
       "accepted": "承認済み",
       "quarantined": "要確認",
-      "error": "AI分析に失敗",
+      "error": "AI分析エラー",
       "pending": "処理中",
       "archived": "アーカイブ済み"
     },
@@ -296,7 +296,7 @@
         "server": "サーバー送信"
       },
       "honeypot": {
-        "name": "ハニーポットフィールド",
+        "name": "ハニーポット",
         "notConfigured": "未設定",
         "empty": "空欄",
         "filled": "入力あり"
@@ -305,7 +305,7 @@
         "name": "Turnstile",
         "notConfigured": "オフ",
         "server": "サーバー送信",
-        "passed": "認証済み",
+        "passed": "検証済み",
         "unavailable": "未検証のまま通過",
         "refused": "拒否"
       },
@@ -346,8 +346,8 @@
       },
       "relevance": {
         "name": "関連性",
-        "notConfigured": "説明未設定",
-        "offTopic": "{{score}} · 業務外"
+        "notConfigured": "事業内容未設定",
+        "offTopic": "{{score}} · 対象外"
       },
       "classifier": {
         "timeout": "タイムアウト",
@@ -355,18 +355,18 @@
       }
     },
     "ai": {
-      "skipped": "未実行：このメッセージはすでに要確認となっていたため、AI分析は使用されませんでした。",
+      "skipped": "未実行：すでに要確認となっていたため、AI分析はスキップされました。",
       "queued": "キューで待機中です。",
       "analyzing": "分析中です。",
       "unrecorded": "このメッセージのスコアは記録されていません。",
-      "byAfterAttempts_other": "{{classifier}} · {{count}}回の試行で成功",
-      "signals": "AIに送信されたシグナル：{{signals}}。",
+      "byAfterAttempts_other": "{{classifier}} · {{count}}回の試行で完了",
+      "signals": "AIに渡されたシグナル：{{signals}}",
       "signalLinks": "メイン項目以外のリンクまたはHTML",
       "signalDomain": "組織のドメインに一致するメールアドレス"
     },
     "test": {
       "action": "現在のルールでテスト",
-      "retest": "もう一度テスト",
+      "retest": "再テスト",
       "running": "テスト中…",
       "dismiss": "テストを閉じる",
       "column": "テスト",
@@ -375,20 +375,20 @@
       "legendRecorded": "受信時",
       "legendTest": "テスト",
       "accepted": "承認されます",
-      "acceptedOffTopic": "「業務外」ラベル付きで承認されます",
+      "acceptedOffTopic": "「対象外」ラベル付きで承認されます",
       "stillAccepted": "引き続き承認されます",
-      "stillAcceptedOffTopic": "引き続き「業務外」ラベル付きで承認されます",
+      "stillAcceptedOffTopic": "引き続き「対象外」ラベル付きで承認されます",
       "quarantined": "要確認になります（{{reason}}）",
       "stillQuarantined": "引き続き要確認になります（{{reason}}）",
       "containsTerm": "「{{term}}」を含む",
-      "error": "AI分析が失敗します。{{reason}}",
-      "notRechecked": "繰り返し送信、ハニーポットフィールド、Turnstileは再チェックされません。",
-      "dryRun": "シミュレーション：このメッセージには変更を加えていません。",
-      "quotaReached": "1日のAI分析上限に達しているため、テストを実行できませんでした。明日もう一度試すか、「1日の上限」で上限を引き上げてください。",
-      "failed": "テストを実行できませんでした。もう一度お試しください。"
+      "error": "AI分析でエラーが発生します。{{reason}}",
+      "notRechecked": "繰り返し送信、ハニーポット、Turnstileは再チェックされません。",
+      "dryRun": "シミュレーション：このメッセージの状態は変更されていません。",
+      "quotaReached": "1日のAI分析上限に達しているため、テストを実行できませんでした。翌日以降に再試行するか、「1日の上限」で上限を引き上げてください。",
+      "failed": "テストを実行できませんでした。再度お試しください。"
     },
     "technical": {
-      "title": "履歴と技術詳細",
+      "title": "履歴と技術情報",
       "submissionId": "メッセージID",
       "intakeTrace": "受信トレースID",
       "model": "モデル",
@@ -399,12 +399,12 @@
     },
     "timeline": {
       "received": "メッセージを受信",
-      "quarantinedAtIntake": "受信時に要確認へ振り分け（{{reason}}）",
-      "classificationStarted": "AI分析へ送信",
+      "quarantinedAtIntake": "受信時チェックで要確認へ（{{reason}}）",
+      "classificationStarted": "AI分析を開始",
       "reclassificationRequested": "{{actor}}が再分析をリクエスト",
       "quarantined": "要確認へ振り分け（{{reason}}）",
       "acceptedAutomatic": "{{classifier}}により自動承認",
-      "acceptedAutomaticOffTopic": "{{classifier}}により自動承認（業務外）",
+      "acceptedAutomaticOffTopic": "{{classifier}}により自動承認（対象外）",
       "acceptedManual": "{{actor}}により手動承認",
       "archived": "{{actor}}によりアーカイブ"
     },
@@ -412,26 +412,26 @@
       "unknown": "運用担当者",
       "member": "チームメンバー",
       "apiToken": "APIトークン",
-      "apiTokenOnlyName": "APIトークン {{name}}",
-      "apiTokenNamed": "APIトークン {{name}}（…{{suffix}}）"
+      "apiTokenOnlyName": "APIトークン「{{name}}」",
+      "apiTokenNamed": "APIトークン「{{name}}」（…{{suffix}}）"
     },
     "turnstileCauses": {
       "missing-token": "メッセージにTurnstileトークンが含まれていませんでした。",
-      "rejected": "CloudflareがTurnstileトークンを拒否しました。",
+      "rejected": "CloudflareによってTurnstileトークンが拒否されました。",
       "key-changed": "検証中にフォームのTurnstileシークレットキーが変更されました。"
     },
     "blockedScopes": {
-      "form": "フォームのリスト",
-      "organization": "組織のリスト"
+      "form": "フォーム別リスト",
+      "organization": "組織共通リスト"
     },
     "failures": {
       "missing-ai-binding": "このデプロイではWorkers AIがバインドされていません。",
       "policy-unavailable": "データベースからAI分析設定を読み取れませんでした。",
       "policy-unreadable": "保存されているAI分析設定またはモデル名が無効です。",
-      "message-unreadable": "AI分析用に保存済みメッセージを読み取れませんでした。",
+      "message-unreadable": "AI分析用の保存済みメッセージを読み取れませんでした。",
       "timeout": "AIモデルが12秒以内に応答しませんでした。",
-      "upstream-error": "AIサービスがエラーを返しました。",
-      "invalid-response": "AIモデルが不完全または読み取れない応答を返しました。",
+      "upstream-error": "AIサービスからエラーが返されました。",
+      "invalid-response": "AIモデルから不完全または読み取れない応答が返されました。",
       "reservation-unavailable": "1日のAI分析上限を確認できませんでした。"
     }
   },
@@ -454,8 +454,8 @@
     "folderTotal": "{{folder}} · {{total}}",
     "sections": {
       "forms": "フォーム",
-      "destinations": "送信先",
-      "origins": "許可するオリジン",
+      "destinations": "配信先",
+      "origins": "許可されたオリジン",
       "blockedTerms": "ブロックワード",
       "domains": "組織のドメイン",
       "classification": "AI分析",
@@ -472,56 +472,56 @@
       "quarantined": "要確認",
       "archived": "アーカイブ済み"
     },
-    "offTopicLabel": "業務外",
+    "offTopicLabel": "対象外",
     "unknownSender": "不明な送信者",
     "organizations": {
-      "switcher": "組織：{{name}}。組織を切り替え",
+      "switcher": "組織：{{name}}（組織を切り替え）",
       "title": "組織",
       "forms_zero": "フォームなし",
       "forms_other": "{{count}}件のフォーム",
       "loading": "組織を読み込み中…",
       "unavailable": {
         "title": "組織を表示できません",
-        "unreachable": "サーバーから応答がありませんでした。接続を確認してから、もう一度お試しください。",
-        "status": "サーバーがエラーを返しました（HTTP {{status}}）。このインスタンスを運用している場合は、Workerのログを確認し、データベースマイグレーションが適用されているか確認してください。",
-        "signedOut": "セッションが終了しました。サインアウトしてから、もう一度サインインしてください。",
-        "unreadable": "ダッシュボードがサーバーの応答を読み取れませんでした。バージョンが一致していない可能性があります。ページを再読み込みしてください。",
-        "retry": "もう一度試す"
+        "unreachable": "サーバーから応答がありません。通信環境を確認のうえ、再度お試しください。",
+        "status": "サーバーエラーが発生しました（HTTP {{status}}）。このインスタンスを運用している場合は、Workerのログとデータベースマイグレーションの適用状況を確認してください。",
+        "signedOut": "セッションが終了しました。サインアウトしてから再度サインインしてください。",
+        "unreadable": "サーバーの応答を読み取れませんでした。ダッシュボードとサーバーのバージョンが一致していない可能性があります。ページを再読み込みしてください。",
+        "retry": "再試行"
       }
     },
     "setup": {
-      "description": "組織ごとに独自の受信トレイ、フォーム、送信先を持ちます。",
+      "description": "組織ごとに独立した受信トレイ、フォーム、配信先を持ちます。",
       "organization": "組織名",
       "firstForm": "最初のフォーム名",
       "firstFormPlaceholder": "お問い合わせ",
       "submit": "組織を作成",
       "pending": "作成中…",
       "forbidden": "新しい組織を作成できるのは、既存組織の管理者のみです。",
-      "failed": "組織を作成できませんでした。入力内容を確認してもう一度お試しください。"
+      "failed": "組織を作成できませんでした。入力内容を確認して再度お試しください。"
     },
     "noOrganization": {
       "title": "所属している組織がありません",
-      "description": "お使いのアカウントはこのRondyrのどの組織にも所属していません。組織の管理者に招待を依頼し、招待リンクを開いてください。"
+      "description": "このRondyrインスタンスのどの組織にも所属していません。組織の管理者に招待を依頼し、招待リンクから参加してください。"
     },
     "business": {
       "label": "組織の事業内容",
-      "hint": "任意。メッセージが事業に関連しているかをAI分析が判断する際に使用されます。"
+      "hint": "任意。メッセージが事業に関連しているかをAI分析が判定する際に使用されます。"
     },
     "list": {
       "label": "メッセージ一覧",
       "loading": "メッセージを読み込み中…",
       "loadFailed": "メッセージを読み込めませんでした。",
-      "more": "さらにメッセージを表示",
+      "more": "さらに読み込む",
       "loadingMore": "読み込み中…",
       "yesterday": "昨日",
       "empty": {
         "quarantined": {
-          "title": "要確認はありません",
-          "note": "確認が必要なメッセージは、あなたが判定するまでここに表示されます。"
+          "title": "要確認のメッセージはありません",
+          "note": "確認が必要なメッセージは、承認またはアーカイブされるまでここに表示されます。"
         },
         "accepted": {
           "title": "メッセージはありません",
-          "note": "分類またはあなたの操作で承認されたメッセージがここに表示されます。"
+          "note": "自動分類または手動で承認されたメッセージがここに表示されます。"
         },
         "archived": {
           "title": "メッセージはありません",
@@ -529,14 +529,14 @@
         },
         "all": {
           "title": "受信したメッセージはありません",
-          "note": "フォームから送信されたメッセージはここに届きます。各フォームの送信先アドレスは「フォーム」で確認できます。"
+          "note": "フォームから送信されたメッセージはここに届きます。各フォームの送信URLは「フォーム」で確認できます。"
         }
       },
       "form": {
         "empty": {
-          "title": "{{name}}からのメッセージはありません",
-          "others_zero": "他のフォームにもここにメッセージはありません。",
-          "others_other": "他のフォームのメッセージがここに{{count}}件あります。",
+          "title": "「{{name}}」のメッセージはありません",
+          "others_zero": "他のフォームにもメッセージはありません。",
+          "others_other": "他のフォームのメッセージが{{count}}件あります。",
           "showAll": "すべてのフォームを表示"
         }
       },
@@ -559,10 +559,10 @@
       "export": {
         "label": "この一覧をエクスポート",
         "csv": "CSV",
-        "csvAbout": "表計算ソフト向け。よく使われる項目ごとに列を作成します。",
+        "csvAbout": "表計算ソフト向け。主要な項目ごとに列を分けて出力します。",
         "jsonl": "JSON Lines",
         "jsonlAbout": "メッセージ1件につき1つのJSONオブジェクトとして、すべての項目を出力します。",
-        "limit": "現在の絞り込み条件で、最新の最大10,000件までエクスポートされます。"
+        "limit": "現在の絞り込み条件に一致する最新の最大10,000件が対象です。"
       },
       "unread": "未読",
       "selection": {
@@ -583,8 +583,8 @@
         "delete": {
           "action": "選択したメッセージを削除",
           "title_other": "{{count}}件のメッセージを削除しますか？",
-          "description": "メッセージ、配信、および試行履歴は完全に削除されます。Rondyrには誰がどのメッセージをいつ削除したかの1行の記録のみが残ります。",
-          "failed": "メッセージを削除できませんでした。もう一度お試しください。"
+          "description": "メッセージ、配信、試行履歴が完全に削除されます。誰がいつどのメッセージを削除したかの監査ログのみ残ります。",
+          "failed": "メッセージを削除できませんでした。再度お試しください。"
         }
       }
     },
@@ -596,31 +596,31 @@
       "acceptAndSend": "承認して送信",
       "reclassify": "再分析",
       "matchedTerm": "一致した語句：「{{term}}」",
-      "analyzing": "このメッセージのAI分析を実行中です。結果を見るには一覧を更新してください。",
-      "nothingToReview": "確認待ちはありません",
-      "noOpenMessage": "開いているメッセージはありません",
+      "analyzing": "このメッセージのAI分析を実行中です。結果を確認するには一覧を更新してください。",
+      "nothingToReview": "要確認のメッセージはありません",
+      "noOpenMessage": "メッセージが選択されていません",
       "position": "{{position}} / {{total}}",
       "previous": "前のメッセージ",
       "next": "次のメッセージ",
       "detail": {
-        "loadFailed": "メッセージ全文を読み込めませんでした。長い項目は途中で省略されています。",
-        "retry": "もう一度試す"
+        "loadFailed": "メッセージ全文を読み込めませんでした。長い項目は省略されています。",
+        "retry": "再試行"
       },
       "waiting_zero": "要確認のメッセージはありません。",
-      "waiting_other": "{{count}}件のメッセージが判断を待っています。一覧から開いてください。",
+      "waiting_other": "{{count}}件のメッセージが確認待ちです。一覧から開いてください。",
       "problems": {
-        "notSaved": "判定を保存できませんでした。もう一度お試しください。",
-        "alreadyHandled": "このメッセージはすでに処理されています。",
-        "alreadyHandledRefresh": "このメッセージはすでに処理されています。状態を確認するには一覧を更新してください。",
-        "classificationQuotaReached": "この組織の1日のAI分析上限に達しているため、メッセージはここに残ります。UTC 0時以降にもう一度試すか、「設定 → 1日の上限」で上限を引き上げてください。"
+        "notSaved": "判定を保存できませんでした。再度お試しください。",
+        "alreadyHandled": "このメッセージはすでに処理済みです。",
+        "alreadyHandledRefresh": "このメッセージはすでに処理済みです。一覧を更新して最新の状態を確認してください。",
+        "classificationQuotaReached": "この組織の1日のAI分析上限に達しているため、このまま保留されます。UTC 0時以降に再試行するか、「設定 → 1日の上限」で上限を引き上げてください。"
       },
       "delete": {
         "action": "このメッセージを削除",
         "title": "このメッセージを削除しますか？",
-        "description": "メッセージ、配信、および試行履歴は完全に削除されます。Rondyrには誰がどのメッセージをいつ削除したかの1行の記録のみが残ります。",
+        "description": "メッセージ、配信、試行履歴が完全に削除されます。誰がいつどのメッセージを削除したかの監査ログのみ残ります。",
         "confirm": "完全に削除",
         "deleting": "削除中…",
-        "failed": "メッセージを削除できませんでした。もう一度お試しください。"
+        "failed": "メッセージを削除できませんでした。再度お試しください。"
       },
       "loadFailed": "このメッセージを読み込めませんでした。",
       "markUnread": "未読にする"
@@ -628,8 +628,8 @@
     "deliveries": {
       "title": "配信",
       "refresh": "配信を更新",
-      "loading": "配信を読み込み中…",
-      "loadFailed": "配信を読み込めませんでした。",
+      "loading": "配信履歴を読み込み中…",
+      "loadFailed": "配信履歴を読み込めませんでした。",
       "empty": "このメッセージの配信はありません。",
       "webhook": "Webhook <code>{{url}}</code>",
       "email": "{{recipients}}へのメール",
@@ -644,12 +644,12 @@
         "delivered": "配信済み",
         "retryable-failure": "一時的な失敗",
         "permanent-failure": "恒久的な失敗",
-        "interrupted": "結果を得る前に中断"
+        "interrupted": "完了前に中断"
       },
       "retry": "配信を再試行",
       "problems": {
         "noLongerFailed": "この配信はすでに失敗状態ではありません。一覧を更新しました。",
-        "retryNotSaved": "再試行を保存できませんでした。もう一度お試しください。"
+        "retryNotSaved": "再試行を保存できませんでした。再度お試しください。"
       }
     },
     "forms": {
@@ -665,51 +665,51 @@
         "change": "絵文字を変更"
       },
       "status": "ステータス",
-      "businessPlaceholder": "AI分析が業務外のメッセージを判定できるよう、事業内容を記入してください。",
+      "businessPlaceholder": "事業内容を記入すると、AI分析が対象外のメッセージを判定できます。",
       "messages": "フォーム「{{name}}」のメッセージ",
       "add": "フォームを追加",
       "address": {
-        "title": "送信先アドレス",
-        "active": "フォームのaction属性に設定するか、POSTで呼び出すアドレスです。",
-        "suspended": "このフォームは新しいメッセージを拒否します。受信済みのメッセージは受信トレイに残ります。",
-        "copy": "アドレスをコピー",
-        "copied": "アドレスをコピーしました"
+        "title": "送信URL",
+        "active": "フォームのaction属性に設定するか、POSTリクエストを送るURLです。",
+        "suspended": "このフォームは新規メッセージの受付を停止しています。受信済みのメッセージは受信トレイに残ります。",
+        "copy": "URLをコピー",
+        "copied": "URLをコピーしました"
       },
       "details": {
-        "new": "フォームを作成すると送信先アドレスが発行されます。このアドレスは変更されません。"
+        "new": "フォームを作成すると送信URLが発行されます。このURLは変更されません。"
       },
       "redirect": {
-        "confirmationPage": "HTMLフォームから送信されると、訪問者にはRondyrの確認ページが表示されます。$t(inbox.forms.redirect.origin)",
+        "confirmationPage": "HTMLフォームから送信されると、訪問者にRondyrの確認ページが表示されます。$t(inbox.forms.redirect.origin)",
         "redirects": "HTMLフォームから送信されると、訪問者はこのURLへリダイレクトされます。$t(inbox.forms.redirect.origin)",
-        "origin": "リダイレクトURLのオリジンは、フォームの許可するオリジンに含まれている必要があります。",
+        "origin": "リダイレクトURLのオリジンは、このフォームの「許可されたオリジン」に含まれている必要があります。",
         "url": "リダイレクトURL",
         "placeholder": "https://www.example.com/thanks",
         "refusals": {
           "invalid-url": "完全なURLを入力してください（例：https://www.example.com/thanks）。",
           "not-https": "URLはhttps://で始まる必要があります。",
           "credentials": "URLからユーザー名とパスワードを削除してください。",
-          "origin-not-listed": "先にこのURLのオリジンをフォームの許可するオリジンに追加してください。"
+          "origin-not-listed": "先にこのURLのオリジンを、このフォームの「許可されたオリジン」に追加してください。"
         }
       },
       "honeypot": {
-        "instructions": "フォームにこの名前のテキストフィールドを追加し、CSSで非表示にして<code>tabindex=\"-1\"</code>と<code>autocomplete=\"off\"</code>を指定してください。通常の訪問者は空欄のまま送信します。この項目に入力があるメッセージはAI分析を行わずに要確認になります。",
+        "instructions": "この名前のテキストフィールドをフォームに追加し、CSSで非表示にして<code>tabindex=\"-1\"</code>と<code>autocomplete=\"off\"</code>を指定してください。通常の訪問者は空欄のまま送信しますが、入力がある場合はAI分析を行わずに要確認になります。",
         "name": "ハニーポットフィールド名",
         "placeholder": "_hp"
       },
       "turnstile": {
         "title": "Turnstile",
-        "description": "Cloudflare Turnstileウィジェットのサイトキーとシークレットキーを使用します。",
+        "description": "Cloudflare Turnstileウィジェットのサイトキーとシークレットキーを設定します。",
         "configure": "設定",
         "on": "オン",
         "off": "オフ",
         "key": {
           "checking": "保存済みのシークレットキーをCloudflareで確認中…",
           "working": "保存済みのシークレットキーはCloudflareで有効です。",
-          "off": "このフォームはTurnstileで保護されていません",
-          "refused": "Cloudflareが保存済みのシークレットキーを認識できなくなりました。RondyrはTurnstileトークンを検証できないため、トークン付きメッセージを検証なしでAI分析へ送っています。Cloudflareダッシュボードのウィジェット設定からシークレットキーをコピーし、両方のキーをもう一度保存してください。",
-          "unreadable": "保存済みのシークレットキーを復号できません（RONDYR_SECRETS_KEYが変更された場合に発生します）。Turnstileトークンを検証できないため、トークン付きメッセージを検証なしでAI分析へ送っています。両方のキーをもう一度保存してください。",
-          "unchecked": "Cloudflareから応答がなかったため、保存済みのシークレットキーを確認できませんでした。ページを再読み込みしてもう一度お試しください。",
-          "requestFailed": "保存済みのシークレットキーを確認できませんでした。ページを再読み込みしてもう一度お試しください。"
+          "off": "このフォームではTurnstileが無効です",
+          "refused": "保存済みのシークレットキーがCloudflareで認識されなくなりました。Turnstileトークンを検証できないため、トークン付きのメッセージも未検証のままAI分析へ送られます。Cloudflareダッシュボードのウィジェット設定からシークレットキーをコピーし、両方のキーを再保存してください。",
+          "unreadable": "保存済みのシークレットキーを復号できません（RONDYR_SECRETS_KEYが変更された場合に発生します）。Turnstileトークンを検証できないため、トークン付きのメッセージも未検証のままAI分析へ送られます。両方のキーを再保存してください。",
+          "unchecked": "Cloudflareから応答がなかったため、保存済みのシークレットキーを確認できませんでした。ページを再読み込みして再試行してください。",
+          "requestFailed": "保存済みのシークレットキーを確認できませんでした。ページを再読み込みして再試行してください。"
         },
         "siteKey": "サイトキー",
         "secretKey": "シークレットキー",
@@ -721,12 +721,12 @@
         "copied": "HTMLをコピーしました。",
         "copyFailed": "コピーできませんでした。上のHTMLを選択してコピーしてください。",
         "secretsKeyMissing": "Turnstileを有効にするには、WorkerにRONDYR_SECRETS_KEYを設定してください。",
-        "secretKeyRefused": "Cloudflareはこのシークレットキーを認識できませんでした。Cloudflareダッシュボードのウィジェット設定からもう一度コピーしてください。",
-        "siteverifyUnavailable": "Cloudflareがシークレットキーを確認できなかったため、設定は保存されませんでした。しばらくしてからもう一度お試しください。",
+        "secretKeyRefused": "このシークレットキーはCloudflareで認識されませんでした。Cloudflareダッシュボードのウィジェット設定から再度コピーしてください。",
+        "siteverifyUnavailable": "Cloudflareでシークレットキーを確認できなかったため、設定は保存されませんでした。しばらくしてから再度お試しください。",
         "saveFailed": "Turnstile設定を保存できませんでした。"
       },
       "suspension": {
-        "description": "一時停止中のフォームは新しいメッセージをステータス403で拒否します。受信済みのメッセージ、送信先、送信先アドレスは保持されます。",
+        "description": "一時停止中のフォームは新しいメッセージをステータス403で拒否します。受信済みのメッセージ、配信先、送信URLはそのまま保持されます。",
         "suspend": "フォームを一時停止",
         "confirm": "一時停止を確定",
         "reactivate": "フォームを再開"
@@ -734,15 +734,15 @@
       "autoReply": {
         "title": "送信者への自動返信",
         "label": "フォーム「{{name}}」の送信者への自動返信",
-        "description": "Rondyrがメッセージを承認した後に、訪問者へプレーンテキストの確認メールを送信します。要確認およびアーカイブ済みのメッセージでは自動返信は送信されません。",
+        "description": "メッセージが承認された後に、訪問者へプレーンテキストの確認メールを自動送信します。要確認やアーカイブ済みのメッセージには送信されません。",
         "loading": "自動返信の設定を読み込み中…",
         "loadFailed": "自動返信の設定を読み込めませんでした。",
         "active": "承認されたメッセージに自動返信を送信する",
         "edit": "編集",
         "emailField": "訪問者のメールアドレス項目名",
-        "emailFieldHint": "訪問者のメールアドレスが入るフォーム項目名です（既定はemail）。項目がないか無効な場合、Rondyrは自動返信をスキップします。",
+        "emailFieldHint": "訪問者のメールアドレスが入るフォームの項目名です（既定はemail）。項目がない、または無効な値の場合は自動返信をスキップします。",
         "replyTo": "Reply-Toアドレス（任意）",
-        "replyToHint": "訪問者からの返信先となるメールアドレスのみを入力します。Reply-Toを付けない場合は空欄にしてください。",
+        "replyToHint": "訪問者からの返信先となるメールアドレスのみを入力します。Reply-Toを設定しない場合は空欄にしてください。",
         "replyToPlaceholder": "support@example.com",
         "language": "メールの言語",
         "subject": "件名",
@@ -754,7 +754,7 @@
         "save": "自動返信を保存",
         "saving": "自動返信を保存中…",
         "saved": "自動返信を保存しました。",
-        "notSaved": "自動返信の設定を保存できませんでした。もう一度お試しください。",
+        "notSaved": "自動返信の設定を保存できませんでした。再度お試しください。",
         "test": "テストを送信",
         "testing": "テストを送信中…",
         "testHint": "サンプル値を使ったプレーンテキストのテストメールを、ご自身のアカウントのメールアドレスに1通送信します。先に変更を保存してください。",
@@ -765,15 +765,15 @@
         }
       },
       "problems": {
-        "notAdded": "フォームを追加できませんでした。入力内容を確認してもう一度お試しください。",
-        "notChanged": "フォームを更新できませんでした。入力内容を確認してもう一度お試しください。",
-        "statusNotChanged": "ステータスを変更できませんでした。もう一度お試しください。",
-        "redirectNotSaved": "リダイレクト設定を保存できませんでした。もう一度お試しください。",
-        "honeypotNotSaved": "ハニーポットフィールドを保存できませんでした。項目名を確認してもう一度お試しください。"
+        "notAdded": "フォームを追加できませんでした。入力内容を確認して再度お試しください。",
+        "notChanged": "フォームを更新できませんでした。入力内容を確認して再度お試しください。",
+        "statusNotChanged": "ステータスを変更できませんでした。再度お試しください。",
+        "redirectNotSaved": "リダイレクト設定を保存できませんでした。再度お試しください。",
+        "honeypotNotSaved": "ハニーポット設定を保存できませんでした。項目名を確認して再度お試しください。"
       }
     },
     "domains": {
-      "description": "この組織のドメインを最大{{limit}}件登録できます。AI分析は、送信されたメールアドレスがこれらのドメインまたはそのサブドメインを使用しているかを確認します。",
+      "description": "この組織のドメインを最大{{limit}}件まで登録できます。送信されたメールアドレスが登録ドメインまたはそのサブドメインに一致するかをAI分析で確認します。",
       "empty": "登録されたドメインはありません。",
       "hostname": "ドメイン名",
       "placeholder": "example.com",
@@ -781,30 +781,30 @@
       "remove": "削除",
       "removeLabel": "{{domain}}を削除",
       "invalid": "スキームやパスを含めない小文字のドメイン名を入力してください（例：example.com）。",
-      "limit": "この組織にはすでに{{limit}}件のドメインが登録されています。新しく追加するには1件削除してください。",
+      "limit": "この組織にはすでに{{limit}}件のドメインが登録されています。新しく追加するには既存のドメインを1件削除してください。",
       "loadFailed": "組織のドメインを読み込めませんでした。",
-      "retry": "もう一度試す",
-      "addFailed": "ドメインを追加できませんでした。もう一度お試しください。",
-      "removeFailed": "ドメインを削除できませんでした。もう一度お試しください。"
+      "retry": "再試行",
+      "addFailed": "ドメインを追加できませんでした。再度お試しください。",
+      "removeFailed": "ドメインを削除できませんでした。再度お試しください。"
     },
     "apiTokens": {
-      "description": "別のアプリケーションからこの受信トレイを読み取り、要確認メッセージを処理するためにAPIトークンを使用します。",
+      "description": "外部アプリケーションからこの受信トレイの読み取りや、要確認メッセージの処理を行うためのAPIトークンを管理します。",
       "name": "トークン名",
       "create": "トークンを作成",
       "creating": "トークンを作成中…",
       "invalidName": "100文字以内で名前を入力してください。",
       "limit": "この組織で有効にできるトークンは最大{{limit}}件です。新しく作成するには既存のトークンを失効させてください。",
       "createFailed": "トークンを作成できませんでした。",
-      "issued": "今すぐこのトークンをコピーしてください。Rondyrはこの1回しか表示しません。",
+      "issued": "今すぐこのトークンをコピーしてください。再表示はできません。",
       "copy": "トークンをコピー",
       "copied": "トークンをコピーしました",
       "copyFailed": "トークンをコピーできませんでした。テキストを選択してコピーしてください。",
       "hide": "トークンを隠す",
       "empty": "有効なAPIトークンはありません。",
-      "revokeLabel": "{{name}}を失効させる",
+      "revokeLabel": "{{name}}を失効",
       "revoke": "失効",
       "confirmTitle": "APIトークンを失効させますか？",
-      "confirmDescription": "{{name}}（末尾{{suffix}}）を使用しているリクエストは即座に動作しなくなります。",
+      "confirmDescription": "{{name}}（末尾{{suffix}}）を使用しているリクエストは即座に無効になります。",
       "confirm": "トークンを失効",
       "revoking": "トークンを失効中…",
       "revokeFailed": "トークンを失効できませんでした。",
@@ -818,16 +818,16 @@
       "classifications": "1日のAI分析上限",
       "autoReplies": "1日の自動返信上限",
       "junk": "受信時に要確認へ振り分け",
-      "junkHint": "ハニーポット入力、Turnstile失敗、繰り返し送信、ブロックワードに該当したメッセージは要確認になり、メッセージ上限ではなくここに計上されます。1日の上限数はメッセージ上限と同じです。上限に達するとUTC 0時までこれらは拒否されますが、通常のメッセージは引き続き受け付けます。",
-      "used": "{{limit}}件中 {{used}}件使用",
+      "junkHint": "ハニーポット入力、Turnstile失敗、繰り返し送信、ブロックワードに該当したメッセージは要確認になり、メッセージ上限とは別枠でここに計上されます。1日の上限数はメッセージ上限と同じです。上限に達するとUTC 0時まで該当メッセージは拒否されますが、通常のメッセージは引き続き受け付けます。",
+      "used": "{{used}} / {{limit}}件使用",
       "saving": "上限を保存中…",
       "saved": "上限を保存しました。",
       "saveFailed": "上限を保存できませんでした。",
       "loadFailed": "1日の上限を読み込めませんでした。",
-      "retry": "もう一度試す"
+      "retry": "再試行"
     },
     "policy": {
-      "description": "{{classifier}}がこの組織のメッセージを分析します。カスタム設定は新しい分析から適用されます。",
+      "description": "この組織のメッセージは{{classifier}}が分析します。カスタム設定は次回以降の分析から適用されます。",
       "models": {
         "jev": "Jev",
         "openai": "OpenAI Decisions"
@@ -839,93 +839,93 @@
         "probableSpam": "スパムの可能性高",
         "ambiguous": "スパムの疑い",
         "solicitation": "営業目的",
-        "lowRelevance": "業務外"
+        "lowRelevance": "対象外"
       },
       "hints": {
         "probableSpam": "スパムスコアがこの値以上のメッセージは「スパムの可能性高」として要確認になります。",
-        "ambiguous": "スパムスコアがこの値以上かつ「スパムの可能性高」未満のメッセージは「スパムの疑い」として要確認になります。この値は「スパムの可能性高」のしきい値以下である必要があります。",
+        "ambiguous": "スパムスコアがこの値以上かつ「スパムの可能性高」未満のメッセージは「スパムの疑い」として要確認になります。「スパムの可能性高」のしきい値以下に設定してください。",
         "solicitation": "営業目的スコアがこの値を超えるメッセージは要確認になります。",
-        "lowRelevance": "関連性スコアがこの値未満のメッセージは業務外と判定され、要確認になるか、業務外メッセージを承認する設定の場合は「業務外」ラベル付きで承認されます。"
+        "lowRelevance": "関連性スコアがこの値未満のメッセージは対象外と判定されます。要確認にするか、設定に応じて「対象外」ラベル付きで承認されます。"
       },
-      "offTopic": "業務外のメッセージ",
+      "offTopic": "対象外のメッセージ",
       "escalation": "スパムの疑いに2つ目のモデルを使用",
-      "escalationHint": "{{model}}がスパムの疑いのあるメッセージに2回目のスパムスコアを付与します。営業目的と業務外のルールは引き続き適用されます。",
-      "escalationUnavailable": "このデプロイには2つ目のモデルがないため、スパムの疑いは要確認になります。",
+      "escalationHint": "スパムの疑いがあるメッセージに対し、{{model}}で二次判定を行います。営業目的と対象外のルールは引き続き適用されます。",
+      "escalationUnavailable": "このデプロイでは2つ目のモデルが設定されていないため、スパムの疑いがあるメッセージは要確認になります。",
       "review": "要確認にする",
-      "accept": "「業務外」ラベル付きで承認",
+      "accept": "「対象外」ラベル付きで承認",
       "save": "AI分析設定を保存",
       "saving": "保存中…",
       "saved": "設定を保存しました。",
-      "invalid": "しきい値が0から1の範囲内であり、「スパムの疑い」が「スパムの可能性高」以下であることを確認してください。",
-      "saveFailed": "AI分析設定を保存できませんでした。もう一度お試しください。",
+      "invalid": "しきい値は0から1の範囲内で指定し、「スパムの疑い」は「スパムの可能性高」以下にしてください。",
+      "saveFailed": "AI分析設定を保存できませんでした。再度お試しください。",
       "loadFailed": "AI分析設定を読み込めませんでした。",
-      "retry": "もう一度試す"
+      "retry": "再試行"
     },
     "origins": {
-      "label": "フォーム「{{name}}」の許可するオリジン",
-      "description": "ブラウザからこのフォームを送信できるサイトです。空にするとすべてのサイトを許可します。",
+      "label": "フォーム「{{name}}」の許可されたオリジン",
+      "description": "ブラウザからこのフォームを送信できるサイトを指定します。空にするとすべてのサイトを許可します。",
       "loading": "オリジンを読み込み中…",
-      "loadFailed": "許可するオリジンを読み込めませんでした。",
-      "empty": "オリジン未設定：すべてのサイトを許可しています。",
+      "loadFailed": "許可されたオリジンを読み込めませんでした。",
+      "empty": "未設定：すべてのサイトを許可しています。",
       "origin": "オリジン",
       "placeholder": "https://www.example.com",
       "add": "オリジンを追加",
       "removeLabel": "{{origin}}を削除",
-      "inUse": "このフォームのリダイレクト先がこのオリジンを参照しています。先にリダイレクト設定を削除してください。",
+      "inUse": "このフォームのリダイレクト先がこのオリジンを参照しているため削除できません。先にリダイレクト設定を削除してください。",
       "refusals": {
         "invalid-origin": "完全なオリジンを入力してください（例：https://www.example.com）。",
-        "wildcard": "ワイルドカードは使用できません。オリジンを1つずつ追加してください。",
+        "wildcard": "ワイルドカードは使用できません。オリジンを1件ずつ追加してください。",
         "not-https": "オリジンはhttps://で始まる必要があります。http://はlocalhostおよびループバックアドレスのみ許可されます。",
         "credentials": "オリジンからユーザー名とパスワードを削除してください。",
-        "not-an-origin": "パス、クエリ、フラグメントを削除し、スキーム、ホスト、ポートのみを残してください。"
+        "not-an-origin": "パス、クエリ、フラグメントを削除し、スキーム、ホスト、ポートのみを入力してください。"
       },
       "problems": {
-        "notAdded": "オリジンを追加できませんでした。もう一度お試しください。",
-        "notRemoved": "オリジンを削除できませんでした。もう一度お試しください。"
+        "notAdded": "オリジンを追加できませんでした。再度お試しください。",
+        "notRemoved": "オリジンを削除できませんでした。再度お試しください。"
       }
     },
     "blockedTerms": {
       "label": "フォーム「{{name}}」のブロックワード",
-      "description": "これらの単語、フレーズ、ドメイン、メールアドレスのいずれかを含むメッセージは、AI分析を行わずに要確認になります。大文字・小文字、アクセント記号、句読点は区別されません。最大{{limit}}件まで登録できます。",
-      "empty": "ブロックワードはありません。単語、フレーズ、ドメイン、メールアドレスを最大{{limit}}件まで追加すると、該当するメッセージをAI分析なしで要確認にできます。",
-      "organizationDescription": "この組織のすべてのフォームに適用されます。これらの単語、フレーズ、ドメイン、メールアドレスのいずれかを含むメッセージは、AI分析を行わずに要確認になります。大文字・小文字、アクセント記号、句読点は区別されません。最大{{limit}}件まで登録できます。",
+      "description": "登録した単語、フレーズ、ドメイン、メールアドレスのいずれかを含むメッセージは、AI分析を行わずに要確認になります。大文字・小文字、アクセント記号、句読点は区別されません。最大{{limit}}件まで登録できます。",
+      "empty": "ブロックワードは登録されていません。単語、フレーズ、ドメイン、メールアドレスを最大{{limit}}件まで登録すると、該当メッセージをAI分析なしで要確認にできます。",
+      "organizationDescription": "この組織のすべてのフォームに適用されます。登録した単語、フレーズ、ドメイン、メールアドレスのいずれかを含むメッセージは、AI分析を行わずに要確認になります。大文字・小文字、アクセント記号、句読点は区別されません。最大{{limit}}件まで登録できます。",
       "organizationEmpty": "この組織に登録されたブロックワードはありません。",
       "loading": "ブロックワードを読み込み中…",
       "loadFailed": "ブロックワードを読み込めませんでした。",
-      "term": "ブロックする単語、フレーズ、ドメイン、またはアドレス",
+      "term": "ブロックする単語、フレーズ、ドメイン、またはメールアドレス",
       "placeholder": "guest post, spam.example",
       "add": "語句を追加",
       "removeLabel": "{{term}}を削除",
-      "limit": "このフォームにはすでに{{limit}}件のブロックワードが登録されています。新しく追加するには1件削除してください。",
-      "organizationLimit": "この組織にはすでに{{limit}}件のブロックワードが登録されています。新しく追加するには1件削除してください。",
+      "limit": "このフォームにはすでに{{limit}}件のブロックワードが登録されています。新しく追加するには既存の語句を1件削除してください。",
+      "organizationLimit": "この組織にはすでに{{limit}}件のブロックワードが登録されています。新しく追加するには既存の語句を1件削除してください。",
       "refusals": {
         "empty": "文字または数字を1文字以上入力してください。",
         "tooLong": "{{max}}文字以内で入力してください。"
       },
       "problems": {
-        "notAdded": "ブロックワードを追加できませんでした。もう一度お試しください。",
-        "notRemoved": "ブロックワードを削除できませんでした。もう一度お試しください。"
+        "notAdded": "ブロックワードを追加できませんでした。再度お試しください。",
+        "notRemoved": "ブロックワードを削除できませんでした。再度お試しください。"
       }
     },
     "destinations": {
-      "notSaved": "変更を保存できませんでした。もう一度お試しください。",
+      "notSaved": "変更を保存できませんでした。再度お試しください。",
       "test": {
         "send": "テストを送信",
         "sending": "テストを送信中…",
         "delivered": "テストメッセージを配信しました",
-        "deliveredWithId": "$t(inbox.destinations.test.delivered)（ID {{id}}）。",
-        "retryableFailure": "テストメッセージが一時的に失敗しました：{{summary}}",
-        "permanentFailure": "テストメッセージが失敗しました：{{summary}}",
-        "alreadyRunning": "この送信先ではすでにテストが実行中です。",
-        "notSent": "テストメッセージを送信できませんでした。もう一度お試しください。",
-        "limited": "この送信先では直近1分間にすでに3回テストを実行しています。1分ほど待ってからもう一度お試しください。",
-        "limitUnavailable": "この送信先のテスト上限を確認できなかったため、送信しませんでした。1分ほど待ってからもう一度お試しください。"
+        "deliveredWithId": "$t(inbox.destinations.test.delivered)（ID：{{id}}）。",
+        "retryableFailure": "テストメッセージの送信が一時的に失敗しました：{{summary}}",
+        "permanentFailure": "テストメッセージの送信に失敗しました：{{summary}}",
+        "alreadyRunning": "この配信先ではすでにテストが実行中です。",
+        "notSent": "テストメッセージを送信できませんでした。再度お試しください。",
+        "limited": "この配信先では直近1分間にすでに3回テストを実行しています。1分ほど待ってから再度お試しください。",
+        "limitUnavailable": "この配信先のテスト上限を確認できなかったため、送信を中止しました。1分ほど待ってから再度お試しください。"
       },
-      "label": "フォーム「{{name}}」の送信先",
-      "loading": "送信先を読み込み中…",
-      "loadFailed": "送信先を読み込めませんでした。",
-      "empty": "このフォームには送信先がありません。",
-      "new": "新しい送信先",
+      "label": "フォーム「{{name}}」の配信先",
+      "loading": "配信先を読み込み中…",
+      "loadFailed": "配信先を読み込めませんでした。",
+      "empty": "このフォームには配信先が設定されていません。",
+      "new": "新しい配信先",
       "kinds": {
         "webhook": "Webhook",
         "email": "メール"
@@ -934,12 +934,12 @@
       "active": "{{name}}へメッセージを送信"
     },
     "webhooks": {
-      "description": "承認された各メッセージは、Webhookシークレットで署名されたPOSTリクエストとしてこれらのURLに送信されます。",
-      "previousSecret": "以前のシークレットも{{date}}までリクエストの署名に使用されます。",
+      "description": "承認されたメッセージは、Webhookシークレットで署名されたPOSTリクエストとしてこれらのURLに送信されます。",
+      "previousSecret": "旧シークレットも{{date}}までリクエストの署名に使用されます。",
       "rotate": "シークレットをローテーション",
       "secret": {
         "title": "署名シークレット",
-        "description": "<code>{{url}}</code>のシークレットです。再度表示されることはありません。今すぐ受信側の設定にコピーしてください。",
+        "description": "<code>{{url}}</code>のシークレットです。再表示はできないため、今すぐ受信側の設定にコピーしてください。",
         "copy": "シークレットをコピー",
         "copied": "シークレットをコピーしました",
         "hide": "隠す"
@@ -947,7 +947,7 @@
       "url": "Webhook URL",
       "placeholder": "https://",
       "add": "Webhookを追加",
-      "notAdded": "Webhookを追加できませんでした。もう一度お試しください。",
+      "notAdded": "Webhookを追加できませんでした。再度お試しください。",
       "missingSecretsKey": "WorkerにRONDYR_SECRETS_KEYが設定されていないため、Webhookやコネクタのシークレットを保存できません。",
       "refusals": {
         "invalid-url": "有効なURLではありません。",
@@ -960,24 +960,24 @@
       }
     },
     "emails": {
-      "description": "承認された各メッセージは、送信先ごとに設定された言語のプレーンテキストメールとして宛先へ送信されます。",
+      "description": "承認されたメッセージは、配信先ごとに設定された言語のプレーンテキストメールとして宛先に送信されます。",
       "recipients": "宛先（1行につき1件）",
       "language": "メールの言語",
       "languageValue": "メールの言語：{{language}}",
       "placeholder": "team@example.com",
       "editRecipients": "宛先を編集",
-      "add": "送信先を追加",
-      "notAdded": "メール送信先を追加できませんでした。もう一度お試しください。",
-      "missingProvider": "このWorkerではメール送信が設定されていません。RESEND_API_KEYとRONDYR_EMAIL_FROMが必要です。",
+      "add": "配信先を追加",
+      "notAdded": "メール配信先を追加できませんでした。再度お試しください。",
+      "missingProvider": "このWorkerではメール送信が設定されていません。RESEND_API_KEYとRONDYR_EMAIL_FROMを設定してください。",
       "refusals": {
         "no-recipients": "メールアドレスを1件以上入力してください。",
-        "too-many-recipients": "1つの送信先に登録できるアドレスは最大{{max}}件です。",
-        "invalid-address": "無効なアドレスが含まれています。表示名や山括弧を含めないメールアドレスのみを入力してください（例：team@example.com）。",
-        "duplicate-address": "重複しているアドレスがあります。"
+        "too-many-recipients": "1つの配信先に登録できるアドレスは最大{{max}}件です。",
+        "invalid-address": "無効なメールアドレスが含まれています。表示名や山括弧を含めないアドレスのみを入力してください（例：team@example.com）。",
+        "duplicate-address": "重複しているメールアドレスがあります。"
       },
       "customTemplates": {
-        "summary": "カスタム件名と本文（任意）",
-        "hint": "空欄にするとRondyrの既定フォーマットを使用します。カスタム本文を設定した場合はプレーンテキストのみで送信されます。使用可能なプレースホルダー：{{list}}。",
+        "summary": "カスタム件名・本文（任意）",
+        "hint": "空欄にするとRondyrの既定フォーマットが使用されます。カスタム本文を設定した場合はプレーンテキストのみで送信されます。使用可能なプレースホルダー：{{list}}。",
         "subject": "カスタム件名",
         "subjectPlaceholder": "{{formPlaceholder}}からの新着メッセージ",
         "body": "カスタム本文",
@@ -993,12 +993,12 @@
           "too-long": "{{field}}は{{max}}文字以内で入力してください。",
           "control-characters": "{{field}}に未対応の制御文字が含まれています。",
           "unclosed-placeholder": "{{field}}に閉じられていないプレースホルダーがあります。",
-          "unknown-placeholder": "{{field}}に不明または使用不可のプレースホルダーが含まれています。",
+          "unknown-placeholder": "{{field}}に不明または使用できないプレースホルダーが含まれています。",
           "invalid-field-name": "{{field}}が無効な項目名を参照しています。",
           "too-many-placeholders": "{{field}}で使用しているプレースホルダーが{{max}}個を超えています。"
         }
       },
-      "confirmationNote": "Rondyrは新しく追加されたアドレスごとに、組織につき1回確認リンクをメール送信します。メッセージとテストは確認済みのアドレスにのみ送信されます。",
+      "confirmationNote": "新しく追加されたメールアドレスには、組織につき1回確認リンクがメール送信されます。メッセージやテストメールは確認済みのアドレスにのみ送信されます。",
       "statuses": {
         "pending": "確認待ち",
         "confirmed": "確認済み"
@@ -1007,25 +1007,25 @@
       "resend": {
         "action": "再送信",
         "sent": "{{address}}に確認メールを送信しました。",
-        "confirmed": "{{address}}はすでに確認済みです。ページを更新して状態を確認してください。",
-        "limit": "{{address}}には本日すでに3回確認メールを送信しています。明日もう一度お試しください。",
+        "confirmed": "{{address}}はすでに確認済みです。ページを更新して最新の状態を確認してください。",
+        "limit": "{{address}}には本日すでに3回確認メールを送信しています。翌日以降に再度お試しください。",
         "noProvider": "このサーバーではメール送信が設定されていないため、確認メールを送信できません。",
-        "failed": "{{address}}への確認メールを送信できませんでした。もう一度お試しください。"
+        "failed": "{{address}}への確認メールを送信できませんでした。再度お試しください。"
       }
     },
     "connectors": {
-      "description": "承認された各メッセージはこれらのサービスにも送信されます。失敗した送信は再試行され、メッセージの配信履歴にすべての試行が表示されます。",
+      "description": "承認されたメッセージはこれらのサービスにも送信されます。失敗時は自動的に再試行され、配信履歴ですべての試行を確認できます。",
       "name": "名前",
-      "nameHint": "この一覧やメッセージの配信履歴に表示されます。チャンネル名やテーブル名などが分かりやすくおすすめです。",
+      "nameHint": "この一覧やメッセージの配信履歴に表示されます。チャンネル名やテーブル名などを付けると分かりやすくなります。",
       "optional": "{{label}}（任意）",
       "setting": "{{label}}: {{value}}",
       "secretSaved": "{{label}}: 保存済み（再表示不可）",
-      "secretAgain": "各シークレットをもう一度入力してください。Rondyrは保存済みのシークレットを表示しません。",
+      "secretAgain": "保存済みのシークレットは再表示されないため、各シークレットを再入力してください。",
       "edit": "設定を編集",
       "add": "コネクタを追加",
-      "notAdded": "コネクタを追加できませんでした。もう一度お試しください。",
+      "notAdded": "コネクタを追加できませんでした。再度お試しください。",
       "refusals": {
-        "name": "送信先名は1〜{{max}}文字で入力してください。",
+        "name": "配信先名は1〜{{max}}文字で入力してください。",
         "missing": "「{{field}}」を入力してください。",
         "invalid": "「{{field}}」の値が無効です。下の説明を確認してください。",
         "unknown": "このコネクタには「{{field}}」という設定はありません。"
@@ -1045,7 +1045,7 @@
           "fields": {
             "webhookUrl": {
               "label": "Webhook URL",
-              "hint": "Slackアプリの設定でIncoming Webhooksを有効にし、チャンネルにWebhookを追加してURLをコピーしてください。https://hooks.slack.com/services/で始まります。"
+              "hint": "Slackアプリの設定でIncoming Webhooksを有効にし、チャンネルにWebhookを追加してURLをコピーしてください（https://hooks.slack.com/services/で始まります）。"
             }
           }
         },
@@ -1054,7 +1054,7 @@
           "fields": {
             "token": {
               "label": "パーソナルアクセストークン",
-              "hint": "Airtable Builder Hubでdata.records:writeスコープと対象ベースへのアクセス権を付与して作成します。"
+              "hint": "Airtable Builder Hubでdata.records:writeスコープと対象ベースへのアクセス権を付与して作成してください。"
             },
             "baseId": {
               "label": "Base ID",
@@ -1066,7 +1066,7 @@
             },
             "idColumn": {
               "label": "ID列",
-              "hint": "各メッセージのIDを格納するテキスト列の名前です。これを設定すると、再試行時に既存の行が更新され、重複行は作成されません。フォームの項目と重複しない名前を選んでください（同じ名前の項目があるとその値がIDで上書きされます）。"
+              "hint": "各メッセージのIDを格納するテキスト列の名前です。設定すると再試行時に既存の行が更新され、重複行が作成されなくなります。フォームの項目と重複しない名前を指定してください（同名の項目があるとその値がIDで上書きされます）。"
             }
           }
         }
@@ -1074,8 +1074,8 @@
     },
     "members": {
       "title": "メンバー",
-      "description": "レビュアーは受信トレイと配信を閲覧し、メッセージを承認またはアーカイブできます。管理者はさらにフォーム、送信先、メンバー、各種設定も管理できます。",
-      "you": "（あなた）",
+      "description": "レビュアーは受信トレイと配信履歴を閲覧し、メッセージを承認またはアーカイブできます。管理者はさらにフォーム、配信先、メンバー、各種設定も管理できます。",
+      "you": "（自分）",
       "roleOf": "{{name}}の権限",
       "roles": {
         "reviewer": "レビュアー",
@@ -1085,15 +1085,15 @@
       "removeLabel": "{{name}}を削除",
       "removing": "削除中…",
       "confirmTitle": "このメンバーを削除しますか？",
-      "confirmDescription": "{{name}}（{{email}}）はこの組織へのアクセス権を即座に失います。アカウント自体は残り、管理者が再度招待できます。",
-      "confirmTokens_other": "このメンバーが作成した{{count}}件のAPIトークンも失効します。それを使用しているWebサイトなどの連携は受信トレイを読み取れなくなります。",
+      "confirmDescription": "{{name}}（{{email}}）はこの組織へのアクセス権を直ちに失います。アカウント自体は残るため、管理者が再度招待できます。",
+      "confirmTokens_other": "このメンバーが作成した{{count}}件のAPIトークンも同時に失効します。該当トークンを使用しているWebサイトなどの連携は、受信トレイを読み取れなくなります。",
       "confirm": "メンバーを削除",
       "stepDownTitle": "管理者権限を解除しますか？",
-      "stepDownDescription": "メッセージの閲覧と確認は引き続き行えますが、フォーム、送信先、メンバー、設定の管理はできなくなります。再び管理者にするには他の管理者による操作が必要です。",
+      "stepDownDescription": "メッセージの閲覧と確認は引き続き行えますが、フォーム、配信先、メンバー、設定の管理はできなくなります。再び管理者にするには他の管理者による変更が必要です。",
       "stepDown": "レビュアーに変更",
       "steppingDown": "権限を変更中…",
       "inviteTitle": "メンバーを招待",
-      "inviteDescription": "招待リンクは1回限り、7日間有効です。このサーバーでメール送信が有効な場合はRondyrがメールで送信し、どちらの場合もリンクをコピーできます。",
+      "inviteDescription": "招待リンクは1回限り、7日間有効です。メール送信が設定されている場合はメールで送信され、いずれの場合もリンクをコピーして共有できます。",
       "email": "メールアドレス",
       "role": "権限",
       "rolesHint": "レビュアーはメッセージの閲覧と判定を行えます。管理者はメンバーの招待や削除を含むすべての操作を行えます。",
@@ -1105,9 +1105,9 @@
       "copyFailed": "リンクをコピーできませんでした。選択して手動でコピーしてください。",
       "emails": {
         "sent": "{{email}}に招待メールを送信しました。以下のリンクは今だけ表示されます。",
-        "no-provider": "このサーバーではメール送信が設定されていません。このリンクをコピーして{{email}}へ送ってください（今だけ表示されます）。",
-        "limit-reached": "{{email}}には過去24時間ですでに3回招待メールを送信しています。このリンクをコピーしてご自身で送ってください（今だけ表示されます）。",
-        "failed": "{{email}}へのメールを送信できませんでした。このリンクをコピーしてご自身で送ってください（今だけ表示されます）。"
+        "no-provider": "このサーバーではメール送信が設定されていません。このリンクをコピーして{{email}}へ共有してください（再表示はできません）。",
+        "limit-reached": "{{email}}には過去24時間ですでに3回招待メールを送信しています。このリンクをコピーして手動で共有してください（再表示はできません）。",
+        "failed": "{{email}}へのメールを送信できませんでした。このリンクをコピーして手動で共有してください（再表示はできません）。"
       },
       "pending": "保留中の招待",
       "noInvitations": "保留中の招待はありません。",
@@ -1116,76 +1116,76 @@
       "cancelInvitation": "キャンセル",
       "cancelLabel": "{{email}}への招待をキャンセル",
       "loadFailed": "メンバーを読み込めませんでした。",
-      "retry": "もう一度試す",
+      "retry": "再試行",
       "problems": {
         "lastAdmin": "組織には少なくとも1人の管理者が必要です。先に別のメンバーを管理者にしてください。",
-        "changeFailed": "権限を変更できませんでした。もう一度お試しください。",
-        "removeFailed": "メンバーを削除できませんでした。もう一度お試しください。",
-        "cancelFailed": "招待をキャンセルできませんでした。もう一度お試しください。",
-        "alreadyMember": "このアドレスはすでにメンバーです。",
-        "limit": "この組織には保留中の招待が20件あります。新しく招待するには1件キャンセルしてください。",
-        "inviteFailed": "招待を作成できませんでした。アドレスを確認してもう一度お試しください。"
+        "changeFailed": "権限を変更できませんでした。再度お試しください。",
+        "removeFailed": "メンバーを削除できませんでした。再度お試しください。",
+        "cancelFailed": "招待をキャンセルできませんでした。再度お試しください。",
+        "alreadyMember": "このメールアドレスはすでにメンバーです。",
+        "limit": "この組織には保留中の招待が20件あります。新しく招待するには既存の招待を1件キャンセルしてください。",
+        "inviteFailed": "招待を作成できませんでした。メールアドレスを確認して再度お試しください。"
       }
     },
     "retention": {
       "title": "メッセージの保存期間",
-      "description": "Rondyrは1時間ごとに、受信からこれらの日数を過ぎたメッセージを削除します。空欄にすると無期限で保存されます。削除されたメッセージはダッシュボードから復元できません。",
+      "description": "受信から指定の日数を過ぎたメッセージは、1時間ごとに自動削除されます。空欄にすると無期限で保存されます。削除されたメッセージはダッシュボードから復元できません。",
       "accepted": "承認済みメッセージ（日数）",
-      "quarantine": "要確認およびアーカイブ済みメッセージ（日数）",
-      "hint": "1〜{{maximum}}日、または無期限保存の場合は空欄。",
+      "quarantine": "要確認・アーカイブ済みメッセージ（日数）",
+      "hint": "1〜{{maximum}}日、または無期限の場合は空欄",
       "unlimited": "無期限",
       "saving": "保存中…",
       "loadFailed": "保存期間を読み込めませんでした。",
-      "retry": "もう一度試す",
+      "retry": "再試行",
       "outcomes": {
         "saved": "保存期間を保存しました。",
-        "invalid": "1から3,650の整数を入力するか、空欄にしてください。",
-        "failed": "保存期間を保存できませんでした。もう一度お試しください。"
+        "invalid": "1〜3,650の整数を入力するか、空欄にしてください。",
+        "failed": "保存期間を保存できませんでした。再度お試しください。"
       }
     }
   },
   "invitation": {
     "loading": "招待を読み込み中…",
     "invalidTitle": "招待を利用できません",
-    "invalid": "この招待リンクは有効期限が切れたか、キャンセルされたか、すでに使用されています。組織の管理者に新しい招待を依頼してください。",
+    "invalid": "この招待リンクは有効期限切れ、キャンセル済み、または使用済みです。組織の管理者に新しい招待を依頼してください。",
     "openDashboard": "ダッシュボードを開く",
     "loadFailed": "招待を読み込めませんでした。",
-    "retry": "もう一度試す",
+    "retry": "再試行",
     "title": "{{organization}}に参加",
     "as": {
-      "reviewer": "{{email}}としてレビュアーに招待されています。",
-      "admin": "{{email}}として管理者に招待されています。"
+      "reviewer": "{{email}}宛てにレビュアーとして招待されています。",
+      "admin": "{{email}}宛てに管理者として招待されています。"
     },
     "email": "メールアドレス",
-    "name": "お名前",
+    "name": "名前",
     "createAndJoin": "パスキーでアカウントを作成",
     "join": "組織に参加",
     "joining": "参加中…",
-    "signInFirst": "{{email}}を使用するアカウントがすでに存在します。そのアカウントでサインインして招待を承認してください。",
-    "otherAccount": "現在{{signedIn}}としてサインインしています。サインアウトしてからもう一度リンクを開き、{{invited}}として承認してください。",
+    "signInFirst": "{{email}}のアカウントがすでに存在します。サインインして招待を承認してください。",
+    "otherAccount": "現在{{signedIn}}でサインインしています。サインアウトしてから再度リンクを開き、{{invited}}で承認してください。",
     "problems": {
-      "invalid": "この招待リンクは有効期限が切れたか、キャンセルされたか、すでに使用されています。",
-      "otherAccount": "この招待は現在サインインしているアドレスとは別のアドレス宛てです。",
-      "signInRequired": "このアドレスを使用するアカウントがすでに存在します。そのアカウントでサインインして承認してください。",
-      "rejected": "お名前を確認して、もう一度パスキーを登録してください。",
-      "cancelled": "パスキーの入力がキャンセルされました。アカウントは作成されませんでした。",
+      "invalid": "この招待リンクは有効期限切れ、キャンセル済み、または使用済みです。",
+      "otherAccount": "この招待は現在サインイン中のアカウントとは別のメールアドレス宛てです。",
+      "signInRequired": "このメールアドレスのアカウントがすでに存在します。サインインして承認してください。",
+      "rejected": "名前を確認して、再度パスキーを登録してください。",
+      "cancelled": "パスキーの登録がキャンセルされたため、アカウントは作成されませんでした。",
       "unsupported": "このブラウザはパスキーに対応していません。",
-      "failed": "招待を承認できませんでした。もう一度お試しください。"
+      "failed": "招待を承認できませんでした。再度お試しください。"
     }
   },
   "recipientConfirmation": {
     "title": "メールアドレスの確認",
-    "description": "Rondyrで管理されているWebサイトのフォームから届くメッセージをこのアドレスで受信することを確認します。不要な場合はこのページを閉じてください。何も送信されません。",
+    "description": "Rondyrで管理しているWebサイトフォームからのメッセージをこのアドレスで受信することを確認します。不要な場合はこのページを閉じてください。何も送信されません。",
     "confirm": "メールアドレスを確認",
     "confirming": "確認中…",
-    "failed": "メールアドレスを確認できませんでした。もう一度お試しください。",
+    "failed": "メールアドレスを確認できませんでした。再度お試しください。",
     "confirmed": {
       "title": "メールアドレスを確認しました",
-      "body": "今後、Rondyr経由で送信されるメッセージがこのアドレスに届きます。このページは閉じて構いません。"
+      "body": "今後、Rondyr経由のメッセージがこのアドレスに届きます。このページは閉じて構いません。"
     },
     "invalid": {
       "title": "リンクを利用できません",
-      "body": "この確認リンクは有効期限が切れたか、すでに使用されています。アドレスを追加した担当者に再送信を依頼してください。"
+      "body": "この確認リンクは有効期限切れ、または使用済みです。メールアドレスを追加した担当者に再送信を依頼してください。"
     }
   }
 }

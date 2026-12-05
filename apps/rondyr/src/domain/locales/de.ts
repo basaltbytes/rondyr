@@ -7,39 +7,37 @@ export const de: DomainMessages = {
   },
   emailLayout: {
     brand: "Rondyr",
-    linkFallback:
-      "Falls die Schaltfläche nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:",
+    linkFallback: "Falls der Button nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:",
     footer: "Rondyr, selbst gehostetes Formular-Backend.",
   },
   submissionEmail: {
     colon: ":",
     empty: "(leer)",
     subject: "Neue Nachricht",
-    intro: (form) => `Neue Nachricht über das Formular „${form}“ erhalten.`,
+    intro: (form) => `Neue Nachricht über das Formular „${form}“ eingegangen.`,
     form: "Formular",
     received: "Eingegangen",
     deliveryId: "Zustellungs-ID",
     duplicates:
       "Rondyr kann dieselbe Zustellung zweimal senden. Zwei Nachrichten mit derselben Zustellungs-ID sind Duplikate.",
     testSubject: "Testnachricht",
-    testIntro: (form) =>
-      `Testnachricht aus dem Rondyr-Dashboard für das Formular „${form}“ gesendet.`,
+    testIntro: (form) => `Testnachricht aus dem Rondyr-Dashboard für das Formular „${form}“.`,
     testNote:
-      "Diese Nachricht stammt von keinem Besucher. Sie prüft, ob die E-Mails dieses Formulars diese Empfänger erreichen.",
+      "Diese Nachricht stammt nicht von einem Besucher. Sie prüft, ob die E-Mails dieses Formulars diese Empfänger erreichen.",
     sent: "Gesendet",
     testId: "Test-ID",
   },
   recipientConfirmationEmail: {
     subject: "Bestätigen Sie Ihre E-Mail-Adresse für Rondyr",
-    title: "Bestätigen Sie Ihre E-Mail-Adresse",
+    title: "E-Mail-Adresse bestätigen",
     greeting: "Hallo,",
     intro:
-      "Jemand hat diese Adresse als Empfänger für Nachrichten eines Website-Formulars hinzugefügt, das über Rondyr läuft. Sie erhalten diese erst nach Ihrer Bestätigung.",
+      "Jemand hat diese Adresse als Empfänger für Nachrichten eines Website-Formulars hinzugefügt, das über Rondyr läuft. Sie erhalten diese Nachrichten erst nach Ihrer Bestätigung.",
     open: (until) =>
-      `Öffnen Sie zum Bestätigen diesen Link und klicken Sie auf die Schaltfläche. Er ist einmalig gültig bis ${until} UTC:`,
+      `Öffnen Sie zum Bestätigen diesen Link und klicken Sie auf den Button. Der Link ist einmalig gültig bis ${until} UTC:`,
     action: "E-Mail-Adresse bestätigen",
     ignore:
-      "Wenn Sie diese Nachrichten nicht erhalten möchten, ignorieren Sie diese E-Mail: Es wird nichts an Sie gesendet.",
+      "Wenn Sie diese Nachrichten nicht erhalten möchten, ignorieren Sie diese E-Mail einfach: Es wird nichts an Sie gesendet.",
     reason:
       "Sie erhalten diese E-Mail, weil diese Adresse als Ziel eines Rondyr-Formulars hinzugefügt wurde.",
   },
@@ -48,12 +46,12 @@ export const de: DomainMessages = {
     title: "Einladung zu Rondyr",
     greeting: "Hallo,",
     intro:
-      "Jemand hat Sie in eine Organisation auf Rondyr eingeladen, in der die Nachrichten der Website-Formulare geprüft werden.",
+      "Sie wurden in eine Organisation auf Rondyr eingeladen, in der die Nachrichten der Website-Formulare geprüft werden.",
     open: (until) =>
-      `Öffnen Sie diesen Link, um die Organisation anzusehen und anzunehmen. Er ist einmalig gültig bis ${until} UTC:`,
+      `Öffnen Sie diesen Link, um die Organisation anzusehen und die Einladung anzunehmen. Der Link ist einmalig gültig bis ${until} UTC:`,
     action: "Einladung ansehen",
     ignore:
-      "Wenn Sie diese Einladung nicht erwartet haben, ignorieren Sie diese E-Mail: Ohne Ihre Zustimmung passiert nichts.",
+      "Wenn Sie diese Einladung nicht erwartet haben, ignorieren Sie diese E-Mail einfach: Ohne Ihre Zustimmung passiert nichts.",
     reason:
       "Sie erhalten diese E-Mail, weil ein Administrator diese Adresse zu Rondyr eingeladen hat.",
   },
@@ -63,7 +61,7 @@ export const de: DomainMessages = {
     greeting: "Hallo,",
     enterCode: "Geben Sie diesen Code auf der Rondyr-Anmeldeseite ein:",
     validity:
-      "Dieser Code ist 10 Minuten lang gültig und einmalig verwendbar. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail.",
+      "Dieser Code ist 10 Minuten gültig und einmalig verwendbar. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail einfach.",
     reason:
       "Sie erhalten diese E-Mail, weil für Ihr Rondyr-Konto ein Anmeldecode angefordert wurde.",
   },
@@ -81,6 +79,6 @@ export const de: DomainMessages = {
     subjectPrefix: "Bestätigung:",
     testPrefix: "[Test]",
     testBanner: (formName) =>
-      `Test der automatischen Antwort, gesendet aus dem Rondyr-Dashboard für „${formName}“. Kein Besucher hat diese E-Mail erhalten.`,
+      `Test der automatischen Antwort aus dem Rondyr-Dashboard für „${formName}“. Kein Besucher hat diese E-Mail erhalten.`,
   },
 };

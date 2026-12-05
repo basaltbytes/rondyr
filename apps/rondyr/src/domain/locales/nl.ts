@@ -24,7 +24,7 @@ export const nl: DomainMessages = {
     testIntro: (form) =>
       `Testbericht verzonden vanuit het Rondyr-dashboard voor het formulier “${form}”.`,
     testNote:
-      "Geen enkele bezoeker heeft dit bericht gestuurd. Het controleert of e-mails van dit formulier deze ontvangers bereiken.",
+      "Dit bericht is niet door een bezoeker verstuurd. Het is bedoeld om te controleren of e-mails van dit formulier deze ontvangers bereiken.",
     sent: "Verzonden",
     testId: "Test-ID",
   },
@@ -33,25 +33,26 @@ export const nl: DomainMessages = {
     title: "Bevestig je e-mailadres",
     greeting: "Hallo,",
     intro:
-      "Iemand heeft dit adres toegevoegd als ontvanger van berichten uit een websiteformulier dat door Rondyr wordt afgehandeld. Je ontvangt deze pas nadat je hebt bevestigd.",
+      "Iemand heeft dit e-mailadres toegevoegd als ontvanger voor berichten van een websiteformulier dat via Rondyr loopt. Je ontvangt deze berichten pas nadat je dit hebt bevestigd.",
     open: (until) =>
-      `Open deze link en druk op de knop om te bevestigen. De link werkt één keer, tot ${until} UTC:`,
+      `Open deze link en klik op de knop om te bevestigen. De link werkt één keer en is geldig tot ${until} UTC:`,
     action: "E-mailadres bevestigen",
     ignore:
-      "Wil je deze berichten niet ontvangen? Negeer deze e-mail: er wordt niets naar je verstuurd.",
+      "Wil je deze berichten niet ontvangen? Negeer deze e-mail: er wordt dan niets naar je verstuurd.",
     reason:
-      "Je ontvangt deze e-mail omdat dit adres is toegevoegd aan een formulierbestemming in Rondyr.",
+      "Je ontvangt deze e-mail omdat dit adres is toegevoegd als bestemming voor een formulier in Rondyr.",
   },
   invitationEmail: {
     subject: "Uitnodiging voor Rondyr",
     title: "Uitnodiging voor Rondyr",
     greeting: "Hallo,",
     intro:
-      "Iemand heeft je uitgenodigd om deel te nemen aan een organisatie op Rondyr, waar berichten uit websiteformulieren worden beoordeeld.",
+      "Iemand heeft je uitgenodigd voor een organisatie in Rondyr, waar berichten uit websiteformulieren worden beoordeeld.",
     open: (until) =>
-      `Open deze link om de organisatie te bekijken en te accepteren. De link werkt één keer, tot ${until} UTC:`,
+      `Open deze link om de organisatie te bekijken en de uitnodiging te accepteren. De link werkt één keer en is geldig tot ${until} UTC:`,
     action: "Uitnodiging bekijken",
-    ignore: "Verwachtte je deze uitnodiging niet? Negeer deze e-mail: er gebeurt niets zonder jou.",
+    ignore:
+      "Verwachtte je deze uitnodiging niet? Negeer deze e-mail: zonder jouw actie gebeurt er niets.",
     reason: "Je ontvangt deze e-mail omdat een beheerder dit adres heeft uitgenodigd voor Rondyr.",
   },
   otpEmail: {
@@ -60,7 +61,7 @@ export const nl: DomainMessages = {
     greeting: "Hallo,",
     enterCode: "Voer deze code in op de inlogpagina van Rondyr:",
     validity:
-      "Deze code blijft 10 minuten geldig en werkt één keer. Heb je deze niet aangevraagd? Negeer deze e-mail.",
+      "Deze code is 10 minuten geldig en kan één keer worden gebruikt. Heb je deze code niet aangevraagd? Negeer deze e-mail dan.",
     reason:
       "Je ontvangt deze e-mail omdat iemand een inlogcode heeft aangevraagd voor je Rondyr-account.",
   },
@@ -78,6 +79,6 @@ export const nl: DomainMessages = {
     subjectPrefix: "Bevestiging:",
     testPrefix: "[Test]",
     testBanner: (formName) =>
-      `Automatisch testantwoord verzonden vanuit het Rondyr-dashboard voor “${formName}”. Geen enkele bezoeker heeft deze e-mail ontvangen.`,
+      `Test van het automatische antwoord, verzonden vanuit het Rondyr-dashboard voor “${formName}”. Geen enkele bezoeker heeft deze e-mail ontvangen.`,
   },
 };
