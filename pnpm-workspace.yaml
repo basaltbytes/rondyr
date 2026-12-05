@@ -12,7 +12,7 @@ catalog:
   "@astrojs/markdown-remark": 7.3.10
   "@astrojs/starlight": 0.42.11
   "@astrojs/starlight-tailwind": 5.0.0
-  "@babel/core": 8.1.2
+  "@babel/core": 8.1.5
   "@base-ui/react": 1.9.0
   "@changesets/changelog-github": 1.0.1
   "@changesets/cli": 3.0.3
@@ -23,23 +23,23 @@ catalog:
   "@effect/tsgo": 0.70.0
   "@effect/vitest": 4.1.4
   "@emdash-cms/plugin-forms": 0.2.13
-  "@lobehub/icons-static-svg": 1.104.0
+  "@lobehub/icons-static-svg": 1.107.0
   "@oslojs/crypto": 1.0.1
   "@oslojs/webauthn": 1.0.0
   "@oxlint/plugins": 1.94.0
-  "@playwright/test": 1.65.1
-  "@rolldown/plugin-babel": 0.3.1
+  "@playwright/test": 1.65.2
+  "@rolldown/plugin-babel": 0.3.2
   "@shadcn/lint": 0.2.5
   "@tailwindcss/vite": 4.3.5
-  "@tanstack/react-query": 5.107.1
+  "@tanstack/react-query": 5.108.4
   "@tanstack/react-router": 1.170.46
-  "@tanstack/router-plugin": 1.168.48
+  "@tanstack/router-plugin": 1.170.0
   "@types/hast": 3.0.5
   "@types/mdast": 4.0.4
   "@types/node": 24.19.2
   "@types/react": 19.3.0
   "@types/react-dom": 19.3.0
-  "@vitejs/plugin-react": 6.3.0
+  "@vitejs/plugin-react": 6.3.1
   alchemy: 2.0.0-beta.87
   astro: 7.4.13
   babel-plugin-react-compiler: 1.0.0
@@ -52,11 +52,11 @@ catalog:
   github-slugger: 2.0.0
   hast-util-from-html: 2.1.0
   hast-util-to-string: 3.0.1
-  i18next: 27.2.2
-  i18next-cli: 1.91.3
+  i18next: 27.2.10
+  i18next-cli: 1.96.1
   knip: 6.46.1
-  lucide-react: 1.76.0
-  lucide-static: 1.76.0
+  lucide-react: 1.86.0
+  lucide-static: 1.86.0
   lucode-starlight: 1.0.0
   mdast-util-from-markdown: 2.1.0
   mdast-util-to-string: 4.0.0
@@ -71,8 +71,8 @@ catalog:
   typescript: 7.0.2
   unist-util-visit: 5.2.0
   vfile: 6.0.3
-  vite: 8.3.8
-  vitest: 5.1.1
+  vite: 8.4.1
+  vitest: 5.1.2
   wrangler: 4.165.0
 
 allowBuilds:
