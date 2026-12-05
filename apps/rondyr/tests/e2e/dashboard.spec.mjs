@@ -2,7 +2,7 @@ import { expect } from "@playwright/test";
 
 import { discord } from "../../src/domain/deliveries/connectors/discord.ts";
 import { slack } from "../../src/domain/deliveries/connectors/slack.ts";
-import { confirmationPages } from "../../src/domain/submissions/confirmation-page.ts";
+import { confirmationPageFor } from "../../src/domain/submissions/confirmation-page.ts";
 import {
   attachVirtualAuthenticator,
   externalSite,
@@ -499,7 +499,7 @@ test("confirm and redirect HTML submissions, then refuse JSON from a removed ori
   await openContact(site, externalOrigin, endpoint);
   const confirmation = await submitContact(site, endpoint, "Request with confirmation");
   expect(confirmation.status()).toBe(202);
-  await expect(site.getByRole("heading", { name: confirmationPages.en.title })).toBeVisible();
+  await expect(site.getByRole("heading", { name: confirmationPageFor("en").title })).toBeVisible();
   await expect(site).toHaveURL(endpoint.href);
 
   const origins = page.getByRole("region", { name: t("inbox.origins.label", { name: formName }) });
@@ -561,7 +561,7 @@ test("quarantine a message with a filled honeypot field and review it", async ({
   await openContact(site, externalOrigin, endpoint, true);
   const message = "Request typed with a hidden field filled";
   expect((await submitContact(site, endpoint, message)).status()).toBe(202);
-  await expect(site.getByRole("heading", { name: confirmationPages.en.title })).toBeVisible();
+  await expect(site.getByRole("heading", { name: confirmationPageFor("en").title })).toBeVisible();
   const reader = await openSubmission(page, t("inbox.folders.quarantined"), message);
   await expect(reader.getByText(t("status.reasons.honeypot"), { exact: true })).toBeVisible();
   await openPanel(reader, t("verification.title"));

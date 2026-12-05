@@ -97,6 +97,7 @@ export default defineConfig(({ command }) => ({
       "@rondyr/contracts": fileURLToPath(new URL("./src/domain/submissions", import.meta.url)),
       "@rondyr/deliveries": fileURLToPath(new URL("./src/domain/deliveries", import.meta.url)),
       "@rondyr/forms": fileURLToPath(new URL("./src/domain/forms", import.meta.url)),
+      "@rondyr/languages": fileURLToPath(new URL("./src/domain/languages.ts", import.meta.url)),
       "@rondyr/organizations": fileURLToPath(
         new URL("./src/domain/organizations", import.meta.url),
       ),

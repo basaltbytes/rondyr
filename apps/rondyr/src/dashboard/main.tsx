@@ -2,7 +2,7 @@ import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@ta
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { createRoot } from "react-dom/client";
 
-import "~/lib/i18n";
+import { initI18n } from "~/lib/i18n";
 import { ErrorBoundary } from "~/components/error-boundary";
 import { RouteError } from "~/components/error-page";
 import { NotFoundPage } from "~/components/not-found-page";
@@ -88,11 +88,13 @@ declare module "@tanstack/react-router" {
 
 const root = document.getElementById("root");
 if (root !== null) {
-  createRoot(root).render(
-    <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
-      </QueryClientProvider>
-    </ErrorBoundary>,
-  );
+  void initI18n().then(() => {
+    createRoot(root).render(
+      <ErrorBoundary>
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>
+      </ErrorBoundary>,
+    );
+  });
 }

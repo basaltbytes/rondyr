@@ -1,11 +1,13 @@
-export const languages = ["en", "fr"] as const;
+import {
+  defaultLanguage,
+  matchSupportedLanguage,
+  supportedLanguages,
+  type Language,
+} from "@rondyr/languages";
 
-export type Language = (typeof languages)[number];
+export const languages = supportedLanguages;
 
-function languageOf(tag: string) {
-  const primary = tag.toLowerCase().split("-")[0];
-  return languages.find((language) => language === primary);
-}
+export type { Language };
 
 /**
  * The language of the interface: the stored choice, else the first language of
@@ -15,11 +17,13 @@ export function chooseLanguage(
   stored: string | null,
   browserLanguages: readonly string[],
 ): Language {
-  const choice = languages.find((language) => language === stored);
-  if (choice !== undefined) return choice;
+  if (stored !== null) {
+    const exact = languages.find((language) => language === stored);
+    if (exact !== undefined) return exact;
+  }
   for (const tag of browserLanguages) {
-    const language = languageOf(tag);
+    const language = matchSupportedLanguage(tag);
     if (language !== undefined) return language;
   }
-  return "en";
+  return defaultLanguage;
 }

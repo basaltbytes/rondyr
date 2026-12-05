@@ -1,5 +1,6 @@
 import { Result, Schema } from "effect";
 
+import { defaultLanguage, Language } from "../languages.ts";
 import { TargetId } from "./delivery.ts";
 
 // A dot-atom local part and a hostname of two or more DNS labels, in ASCII.
@@ -73,11 +74,12 @@ export function parseEmailRecipients(
 }
 
 /** The languages in which Rondyr writes the email of a destination. */
-export const EmailLanguage = Schema.Literals(["en", "fr"]);
-export type EmailLanguage = typeof EmailLanguage.Type;
+export const EmailLanguage = Language;
+
+export type EmailLanguage = Language;
 
 /** The language of a destination created without one. */
-export const defaultEmailLanguage: EmailLanguage = "en";
+export const defaultEmailLanguage: EmailLanguage = defaultLanguage;
 
 /** A destination stored before the language setting got its emails in French, and keeps them. */
 export const legacyEmailLanguage: EmailLanguage = "fr";

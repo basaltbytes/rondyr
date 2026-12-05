@@ -11,9 +11,7 @@ import {
 } from "@rondyr/contracts/verification";
 
 import type { InboxRow, SubmissionDetail } from "~/lib/api/messages";
-import type { formats } from "~/lib/format";
-
-type Formats = (typeof formats)[keyof typeof formats];
+import type { Formats } from "~/lib/format";
 
 export type CheckKind =
   | "origin"

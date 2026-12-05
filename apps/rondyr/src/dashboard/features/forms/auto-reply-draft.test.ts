@@ -1,7 +1,7 @@
 import { Result } from "effect";
 import { describe, expect, it } from "vitest";
 
-import { autoReplyStarterTemplates } from "@rondyr/deliveries/auto-reply";
+import { autoReplyStarterTemplateFor } from "@rondyr/deliveries/auto-reply";
 import { EmailAddress } from "@rondyr/deliveries/email";
 
 import {
@@ -19,21 +19,21 @@ describe("auto-reply draft helpers", () => {
       emailField: "email",
       replyTo: "",
       language: "en",
-      subjectTemplate: autoReplyStarterTemplates.en.subject,
-      bodyTemplate: autoReplyStarterTemplates.en.body,
+      subjectTemplate: autoReplyStarterTemplateFor("en").subject,
+      bodyTemplate: autoReplyStarterTemplateFor("en").body,
     });
 
     const fr = initialAutoReplyDraft(null, "fr");
     expect(fr.language).toBe("fr");
-    expect(fr.subjectTemplate).toBe(autoReplyStarterTemplates.fr.subject);
-    expect(fr.bodyTemplate).toBe(autoReplyStarterTemplates.fr.body);
+    expect(fr.subjectTemplate).toBe(autoReplyStarterTemplateFor("fr").subject);
+    expect(fr.bodyTemplate).toBe(autoReplyStarterTemplateFor("fr").body);
   });
 
   it("replaces starter copy when switching language, but keeps admin edits", () => {
     const starter = initialAutoReplyDraft(null, "en");
     const switched = withAutoReplyLanguage(starter, "fr");
-    expect(switched.subjectTemplate).toBe(autoReplyStarterTemplates.fr.subject);
-    expect(switched.bodyTemplate).toBe(autoReplyStarterTemplates.fr.body);
+    expect(switched.subjectTemplate).toBe(autoReplyStarterTemplateFor("fr").subject);
+    expect(switched.bodyTemplate).toBe(autoReplyStarterTemplateFor("fr").body);
 
     const customized = {
       ...starter,
@@ -41,7 +41,7 @@ describe("auto-reply draft helpers", () => {
     };
     const switchedCustomized = withAutoReplyLanguage(customized, "fr");
     expect(switchedCustomized.subjectTemplate).toBe("Custom subject ({{form.name}})");
-    expect(switchedCustomized.bodyTemplate).toBe(autoReplyStarterTemplates.fr.body);
+    expect(switchedCustomized.bodyTemplate).toBe(autoReplyStarterTemplateFor("fr").body);
   });
 
   it("normalizes blank replyTo to null and blank emailField to default when saving", () => {

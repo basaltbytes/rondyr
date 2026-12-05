@@ -16,6 +16,7 @@
       "@rondyr/contracts/*": ["./src/domain/submissions/*"],
       "@rondyr/deliveries/*": ["./src/domain/deliveries/*"],
       "@rondyr/forms/*": ["./src/domain/forms/*"],
+      "@rondyr/languages": ["./src/domain/languages.ts"],
       "@rondyr/organizations/*": ["./src/domain/organizations/*"]
     }
   }

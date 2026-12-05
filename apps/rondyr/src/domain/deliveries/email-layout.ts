@@ -1,3 +1,4 @@
+import { domainMessages } from "../locales/index.ts";
 import type { EmailLanguage } from "./email.ts";
 
 // Inline styles keep emails readable and consistent across Gmail, Apple Mail,
@@ -11,19 +12,6 @@ const card = "#ffffff";
 const accent = "#a34a28";
 const font = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
 const mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-
-const layoutCopy = {
-  en: {
-    brand: "Rondyr",
-    linkFallback: "If the button does not work, copy this link into your browser:",
-    footer: "Rondyr, self-hosted form backend.",
-  },
-  fr: {
-    brand: "Rondyr",
-    linkFallback: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
-    footer: "Rondyr, gestionnaire de formulaires auto-hébergé.",
-  },
-} as const;
 
 export interface RenderedEmail {
   readonly subject: string;
@@ -112,7 +100,7 @@ export function emailMeta(rows: ReadonlyArray<EmailMetaRow>): string {
  * Uses no external images, remote fonts, or hidden zero-width preheader padding.
  */
 export function renderEmailLayout(options: EmailLayoutOptions): string {
-  const words = layoutCopy[options.language];
+  const words = domainMessages[options.language].emailLayout;
   const width = options.maxWidth ?? 520;
   const escapedUrl = options.action === undefined ? "" : escapeHtml(options.action.url);
   const actionHtml =

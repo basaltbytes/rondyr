@@ -1,6 +1,6 @@
-import type { Language } from "./language.ts";
+import { intlLocales, type Language } from "@rondyr/languages";
 
-function formatsFor(locale: string) {
+function createFormats(locale: string) {
   const timestamp = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "medium" });
   const shortDateTime = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" });
   const longDateTime = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short" });
@@ -39,8 +39,16 @@ function formatsFor(locale: string) {
   };
 }
 
-/** Dates and numbers follow the language of the interface. English has the British formats. */
-export const formats = {
-  en: formatsFor("en-GB"),
-  fr: formatsFor("fr"),
-} satisfies Record<Language, ReturnType<typeof formatsFor>>;
+export type Formats = ReturnType<typeof createFormats>;
+
+const cache = new Map<Language, Formats>();
+
+/** Lazily created date and number formatters for the given interface language. */
+export function formatsFor(language: Language): Formats {
+  let cached = cache.get(language);
+  if (cached === undefined) {
+    cached = createFormats(intlLocales[language]);
+    cache.set(language, cached);
+  }
+  return cached;
+}

@@ -4,6 +4,7 @@ import { applyD1Migrations, env } from "cloudflare:test";
 import { z } from "astro/zod";
 import { beforeAll, expect, it, vi } from "vitest";
 
+import { supportedLanguages as rondyrLanguages } from "../../../apps/rondyr/src/domain/languages.ts";
 import { testOrigin, testSetupToken } from "../../../apps/rondyr/tests/integration/auth-fixture.ts";
 import { registerVirtualPasskey } from "../../../apps/rondyr/tests/integration/webauthn-helper.mjs";
 import { DeclaredForm } from "../src/core/declared-forms.ts";
@@ -15,6 +16,7 @@ import { prepareDeclaredSubmission } from "../src/declared-submission.ts";
 import { enqueue } from "../src/enqueue.ts";
 import { attempt, sendDue } from "../src/delivery.ts";
 import { Store } from "../src/store.ts";
+import { supportedLanguages as pluginLanguages } from "../src/strings.ts";
 import { memoryHost } from "../src/testing/memory-storage.ts";
 import { receiveWebhook } from "../src/webhook.ts";
 
@@ -483,4 +485,8 @@ it("signals autoReplyScheduled on the webhook so EmDash skips its own auto-reply
     message: "Skipped EmDash auto-reply because Rondyr scheduled one",
     data: { deliveryId: parsedPayload.deliveryId },
   });
+});
+
+it("keeps the EmDash plugin locales in sync with Rondyr's supported languages", () => {
+  expect([...pluginLanguages]).toEqual([...rondyrLanguages]);
 });

@@ -13,7 +13,7 @@ import type { ApiTokenPrincipal } from "../ports/api-tokens.ts";
 import { IdempotencyKey } from "../../domain/submissions/idempotency-key.ts";
 import {
   confirmationLanguage,
-  confirmationPages,
+  confirmationPageFor,
 } from "../../domain/submissions/confirmation-page.ts";
 import { joinRepeatedFields, SubmittedFields } from "../../domain/submissions/submission-fields.ts";
 import { SubmissionId } from "../../domain/submissions/submission.id.ts";
@@ -361,7 +361,7 @@ const receive = Effect.gen(function* () {
   }
   if (!json && browser) {
     const language = confirmationLanguage(request.headers["accept-language"]);
-    const page = confirmationPages[language];
+    const page = confirmationPageFor(language);
     return HttpServerResponse.text(
       `<!doctype html><html lang="${language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${page.title}</title><main><h1>${page.title}</h1><p>${page.body}</p></main></html>`,
       {

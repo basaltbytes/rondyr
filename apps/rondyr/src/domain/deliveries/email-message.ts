@@ -1,5 +1,6 @@
 import { Option, Result, Schema } from "effect";
 
+import { domainMessages } from "../locales/index.ts";
 import type { SubmissionFields } from "../submissions/submission-fields.ts";
 import type { DeliveredSubmission, DeliveryId } from "./delivery.ts";
 import { emailFields, emailMeta, emailParagraph, renderEmailLayout } from "./email-layout.ts";
@@ -14,7 +15,7 @@ import {
 import { EmailAddress, type EmailLanguage } from "./email.ts";
 
 // The HTML and plain text email sent for an accepted submission, in the language of
-// its destination. A new language only adds an entry to `copy`.
+// its destination.
 
 export interface EmailContent {
   /** Built from the form name only, never from the submission fields. */
@@ -45,46 +46,6 @@ export interface DeliveredEmail {
   readonly fields: typeof SubmissionFields.Type;
 }
 
-// French puts a space before a colon, English does not.
-const copy = {
-  en: {
-    colon: ":",
-    empty: "(empty)",
-    subject: "New message",
-    intro: (form: string) => `New message received through the form “${form}”.`,
-    form: "Form",
-    received: "Received",
-    deliveryId: "Delivery ID",
-    duplicates:
-      "Rondyr may send the same delivery twice. Two messages with the same delivery ID are duplicates.",
-    testSubject: "Test message",
-    testIntro: (form: string) =>
-      `Test message sent from the Rondyr dashboard for the form “${form}”.`,
-    testNote:
-      "No visitor sent this message. It checks that the emails of this form reach these recipients.",
-    sent: "Sent",
-    testId: "Test ID",
-  },
-  fr: {
-    colon: " :",
-    empty: "(vide)",
-    subject: "Nouveau message",
-    intro: (form: string) => `Nouveau message reçu par le formulaire « ${form} ».`,
-    form: "Formulaire",
-    received: "Reçu le",
-    deliveryId: "Identifiant de livraison",
-    duplicates:
-      "Rondyr peut envoyer deux fois la même livraison. Deux messages qui portent le même identifiant de livraison sont des doublons.",
-    testSubject: "Message d’essai",
-    testIntro: (form: string) =>
-      `Message d’essai envoyé depuis le dashboard Rondyr pour le formulaire « ${form} ».`,
-    testNote:
-      "Aucun visiteur n’a envoyé ce message. Il vérifie que les e-mails de ce formulaire arrivent à ces destinataires.",
-    sent: "Envoyé le",
-    testId: "Identifiant d’essai",
-  },
-} as const;
-
 const isAddress = Schema.is(EmailAddress);
 
 function subjectFor(prefix: string, colon: string, formName: string) {
@@ -110,7 +71,7 @@ export function emailContent(
   templates?: AdminEmailTemplates,
 ): EmailContent | CustomEmailContent {
   const { submission } = delivery;
-  const words = copy[language];
+  const words = domainMessages[language].submissionEmail;
   const formName = oneLine(submission.formName);
   const email = delivery.fields["email"];
   const received = formatUtcTimestamp(submission.receivedAt, language);
@@ -205,7 +166,7 @@ export interface TestEmail {
 
 /** The email that tests a target from the dashboard. Its subject and body say it is a test. */
 export function testEmailContent(test: TestEmail, language: EmailLanguage): EmailContent {
-  const words = copy[language];
+  const words = domainMessages[language].submissionEmail;
   const formName = oneLine(test.formName);
   const sent = formatUtcTimestamp(test.sentAt, language);
   const subject = subjectFor(words.testSubject, words.colon, test.formName);

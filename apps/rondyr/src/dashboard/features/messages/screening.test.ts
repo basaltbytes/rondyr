@@ -5,7 +5,7 @@ import { createInstance } from "i18next";
 import { SubmissionDetail } from "@rondyr/contracts/inbox";
 import { ScreeningPreview } from "@rondyr/contracts/verification";
 
-import { formats } from "~/lib/format";
+import { formatsFor } from "~/lib/format";
 import en from "~/locales/en/translation.json";
 
 import { screeningOf, testOutcomeOf } from "./screening.ts";
@@ -18,7 +18,7 @@ void i18n.init({
   interpolation: { escapeValue: false },
 });
 const { t } = i18n;
-const format = formats.en;
+const format = formatsFor("en");
 
 type MessageEncoded = typeof SubmissionDetail.Encoded;
 type VerificationEncoded = MessageEncoded["verification"];
