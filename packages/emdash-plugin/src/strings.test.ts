@@ -42,7 +42,11 @@ it("resolves html lang tags to a supported language or English", () => {
   expect(languageOf("fr")).toBe("fr");
   expect(languageOf("fr-CA")).toBe("fr");
   expect(languageOf("en-GB")).toBe("en");
-  expect(languageOf("de-DE")).toBe("en");
+  expect(languageOf("de-DE")).toBe("de");
+  expect(languageOf("pt-BR")).toBe("pt-BR");
+  expect(languageOf("pt")).toBe("pt-BR");
+  expect(languageOf("ja-JP")).toBe("ja");
+  expect(languageOf("ko-KR")).toBe("en");
   expect(languageOf("")).toBe("en");
 });
 

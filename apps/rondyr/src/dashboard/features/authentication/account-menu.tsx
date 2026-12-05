@@ -1,4 +1,4 @@
-import { ChevronsUpDown, LogOut, ShieldCheck } from "lucide-react";
+import { ChevronsUpDown, Globe, LogOut, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -11,6 +11,9 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
 import {
@@ -88,19 +91,27 @@ export function AccountMenu({ email, onSignedOut }: AccountMenuProps) {
                 {t("authentication.account.security")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>{t("authentication.account.language")}</DropdownMenuLabel>
-                <DropdownMenuRadioGroup
-                  value={language}
-                  onValueChange={(value: string) => void setLanguage(chooseLanguage(value, []))}
-                >
-                  {languages.map((code) => (
-                    <DropdownMenuRadioItem key={code} value={code}>
-                      <span className="min-w-0 flex-1">{t(`languages.${code}`)}</span>
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuGroup>
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger>
+                  <Globe aria-hidden="true" className="size-4" />
+                  <span className="min-w-0 flex-1">{t("authentication.account.language")}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {t(`languages.${language}`)}
+                  </span>
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuRadioGroup
+                    value={language}
+                    onValueChange={(value: string) => void setLanguage(chooseLanguage(value, []))}
+                  >
+                    {languages.map((code) => (
+                      <DropdownMenuRadioItem key={code} value={code} closeOnClick>
+                        <span className="min-w-0 flex-1">{t(`languages.${code}`)}</span>
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuLabel>{t("authentication.account.theme")}</DropdownMenuLabel>

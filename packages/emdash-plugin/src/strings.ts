@@ -1,9 +1,26 @@
+import { de } from "./locales/de.ts";
 import { en, type Strings } from "./locales/en.ts";
+import { es } from "./locales/es.ts";
 import { fr } from "./locales/fr.ts";
+import { it } from "./locales/it.ts";
+import { ja } from "./locales/ja.ts";
+import { nl } from "./locales/nl.ts";
+import { pl } from "./locales/pl.ts";
+import { ptBr } from "./locales/pt-br.ts";
 
 export type { Strings };
 
-export const supportedLanguages = ["en", "fr"] as const;
+export const supportedLanguages = [
+  "en",
+  "fr",
+  "de",
+  "es",
+  "it",
+  "nl",
+  "pt-BR",
+  "pl",
+  "ja",
+] as const;
 
 export type Language = (typeof supportedLanguages)[number];
 
@@ -14,6 +31,13 @@ export type Language = (typeof supportedLanguages)[number];
 export const strings = {
   en,
   fr,
+  de,
+  es,
+  it,
+  nl,
+  "pt-BR": ptBr,
+  pl,
+  ja,
 } as const satisfies Record<Language, Strings>;
 
 /**

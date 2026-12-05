@@ -24,6 +24,13 @@ const storageKey = "rondyr-language";
 const localeLoaders = {
   en: () => import("~/locales/en/translation.json"),
   fr: () => import("~/locales/fr/translation.json"),
+  de: () => import("~/locales/de/translation.json"),
+  es: () => import("~/locales/es/translation.json"),
+  it: () => import("~/locales/it/translation.json"),
+  nl: () => import("~/locales/nl/translation.json"),
+  "pt-BR": () => import("~/locales/pt-BR/translation.json"),
+  pl: () => import("~/locales/pl/translation.json"),
+  ja: () => import("~/locales/ja/translation.json"),
 } satisfies Record<Language, () => Promise<{ readonly default: ResourceLanguage }>>;
 
 const i18n = createInstance();

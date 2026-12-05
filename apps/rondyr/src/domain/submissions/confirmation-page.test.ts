@@ -15,15 +15,15 @@ it("answers in English to a browser that prefers English over French", () => {
 });
 
 it("answers in the best supported language when the first choice is not supported", () => {
-  assert.strictEqual(confirmationLanguage("de-DE,fr;q=0.7,en;q=0.3"), "fr");
+  assert.strictEqual(confirmationLanguage("ko-KR,fr;q=0.7,en;q=0.3"), "fr");
 });
 
 it("answers in English when no language of the header is supported", () => {
-  assert.strictEqual(confirmationLanguage("de-DE,es;q=0.8"), "en");
+  assert.strictEqual(confirmationLanguage("ko-KR,sv;q=0.8"), "en");
 });
 
 it("does not answer in a language that the browser refuses with q=0", () => {
-  assert.strictEqual(confirmationLanguage("fr;q=0,de"), "en");
+  assert.strictEqual(confirmationLanguage("fr;q=0,ko"), "en");
 });
 
 it("keeps the order of the header for two languages of equal preference", () => {
