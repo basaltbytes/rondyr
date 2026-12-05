@@ -135,11 +135,9 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
     setFailure(null);
     setSaveState("idle");
 
-    // Brand-new configuration: flipping the switch reveals or collapses the draft without saving yet.
+    // Brand-new configuration: flipping the switch reveals or collapses the draft without losing edits.
     if (saved === null) {
-      setDraft((current) =>
-        active ? { ...current, active: true } : initialAutoReplyDraft(null, dashboardLanguage),
-      );
+      setDraft((current) => ({ ...current, active }));
       return;
     }
 
@@ -150,7 +148,7 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
       return;
     }
 
-    // For a saved auto-reply, flipping the switch persists on/off immediately.
+    // For a saved auto-reply, flipping the switch persists on/off while preserving unsaved edits.
     try {
       const updated = await saveSettings({
         active,
@@ -160,7 +158,7 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
         subjectTemplate: saved.subjectTemplate,
         bodyTemplate: saved.bodyTemplate,
       });
-      setDraft(initialAutoReplyDraft(updated, updated.language));
+      setDraft((current) => ({ ...current, active: updated.active }));
       setEditingPaused(false);
       setSaveState("saved");
     } catch (cause) {

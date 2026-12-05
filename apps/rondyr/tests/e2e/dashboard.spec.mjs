@@ -2092,6 +2092,19 @@ test("customize an email destination template, enable and test form auto-reply, 
   await autoReply
     .getByRole("textbox", { name: t("inbox.forms.autoReply.subject") })
     .fill("Thanks for contacting {{form.name}}");
+  // Switching off and back on preserves unsaved edits in the draft.
+  await autoReply
+    .getByRole("switch", { name: t("inbox.forms.autoReply.active"), exact: true })
+    .click();
+  await expect(
+    autoReply.getByRole("textbox", { name: t("inbox.forms.autoReply.subject") }),
+  ).toHaveCount(0);
+  await autoReply
+    .getByRole("switch", { name: t("inbox.forms.autoReply.active"), exact: true })
+    .click();
+  await expect(
+    autoReply.getByRole("textbox", { name: t("inbox.forms.autoReply.subject") }),
+  ).toHaveValue("Thanks for contacting {{form.name}}");
   await autoReply
     .getByRole("textbox", { name: t("inbox.forms.autoReply.body") })
     .fill("We got your message on {{form.name}}.\nReference: {{submission.id}}");
