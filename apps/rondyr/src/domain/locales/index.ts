@@ -1,6 +1,13 @@
 import { intlLocales, type Language } from "../languages.ts";
+import { de } from "./de.ts";
 import { en, type DomainMessages } from "./en.ts";
+import { es } from "./es.ts";
 import { fr } from "./fr.ts";
+import { it } from "./it.ts";
+import { ja } from "./ja.ts";
+import { nl } from "./nl.ts";
+import { pl } from "./pl.ts";
+import { ptBr } from "./pt-br.ts";
 
 export type { DomainMessages };
 
@@ -8,6 +15,13 @@ export type { DomainMessages };
 export const domainMessages = {
   en,
   fr,
+  de,
+  es,
+  it,
+  nl,
+  "pt-BR": ptBr,
+  pl,
+  ja,
 } as const satisfies Record<Language, DomainMessages>;
 
 type UtcTimeStyle = "short" | "long";

@@ -1,0 +1,1237 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "loading": "Carregando…",
+    "refresh": "Atualizar",
+    "save": "Salvar",
+    "saved": "Salvo",
+    "retry": "Tentar novamente",
+    "readFailure": {
+      "unreachable": "O servidor não respondeu. Verifique sua conexão e tente novamente.",
+      "unreadable": "O painel não conseguiu ler a resposta do servidor, o que acontece quando as versões não coincidem. Recarregue a página.",
+      "status": "O servidor respondeu com um erro (HTTP {{status}})."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch",
+    "es": "Español",
+    "it": "Italiano",
+    "nl": "Nederlands",
+    "pt-BR": "Português (Brasil)",
+    "pl": "Polski",
+    "ja": "日本語"
+  },
+  "themes": {
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Escuro"
+  },
+  "session": {
+    "checking": "Verificando a sessão…"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "Não há nada neste endereço, ou ele pertence a uma organização da qual sua conta não é membro.",
+    "messages": "Ir para as mensagens"
+  },
+  "errorBoundary": {
+    "title": "Algo deu errado",
+    "description": "Não foi possível exibir esta visualização. Tente novamente ou recarregue a página.",
+    "retry": "Tentar novamente",
+    "reload": "Recarregar página",
+    "home": "Ir para as mensagens",
+    "sectionTitle": "Não foi possível exibir esta seção.",
+    "sectionDescription": "Ocorreu um erro inesperado de exibição aqui. O restante da página continua utilizável."
+  },
+  "sidebar": {
+    "menu": "Menu",
+    "toggle": "Mostrar ou ocultar o menu"
+  },
+  "authentication": {
+    "account": {
+      "label": "Conta {{email}}",
+      "security": "Segurança",
+      "language": "Idioma",
+      "theme": "Tema"
+    },
+    "signIn": {
+      "title": "Entrar",
+      "description": "A conta desta instalação do Rondyr.",
+      "email": "Endereço de e-mail",
+      "submit": "Entrar com uma chave de acesso",
+      "pending": "Entrando…",
+      "problems": {
+        "rateLimited": "Muitas tentativas. Tente novamente em instantes.",
+        "unavailable": "O serviço de login está indisponível.",
+        "refused": "Esta chave de acesso não foi reconhecida.",
+        "cancelled": "A solicitação de chave de acesso foi cancelada.",
+        "unsupported": "Este navegador não oferece suporte a chaves de acesso.",
+        "failed": "Falha ao entrar. Tente novamente."
+      },
+      "sessionEnded": "Sua sessão terminou. Entre novamente para voltar à página em que você estava.",
+      "noPasskeyHint": "Sem chave de acesso para este site? Quem administra este Rondyr pode definir o segredo RONDYR_RECOVERY_TOKEN no Worker. Depois, recarregue esta página para registrar uma chave de acesso."
+    },
+    "otp": {
+      "toggle": "Ou entrar com um código por e-mail",
+      "send": "Enviar código de acesso",
+      "sending": "Enviando…",
+      "sent": "Se uma conta usar {{email}}, um código de 6 dígitos está a caminho. Ele expira em 10 minutos.",
+      "code": "Código de 6 dígitos",
+      "verify": "Entrar com o código",
+      "verifying": "Verificando…",
+      "changeEmail": "Usar outro endereço de e-mail",
+      "back": "Voltar para o login com chave de acesso",
+      "problems": {
+        "rateLimited": "Muitas tentativas. Tente novamente em instantes.",
+        "noProvider": "Este servidor não envia e-mails, então os códigos por e-mail estão indisponíveis.",
+        "invalid": "Esse código é inválido ou expirou. Solicite um novo.",
+        "failed": "Não foi possível entrar com esse código. Tente novamente."
+      }
+    },
+    "recovery": {
+      "toggle": "Recuperar acesso",
+      "title": "Recuperar acesso",
+      "description": "Use o token de recuperação do deploy para registrar uma nova chave de acesso neste domínio para uma conta existente.",
+      "token": "Token de recuperação",
+      "tokenHint": "O segredo RONDYR_RECOVERY_TOKEN do Worker, com pelo menos {{minimum}} caracteres.",
+      "deleteReminder": "Remova RONDYR_RECOVERY_TOKEN das configurações da Cloudflare assim que entrar.",
+      "submit": "Registrar chave de acesso e entrar",
+      "pending": "Registrando chave de acesso…",
+      "back": "Voltar para o login",
+      "problems": {
+        "rateLimited": "Muitas tentativas. Aguarde um minuto e tente novamente.",
+        "refused": "Verifique o token de recuperação e o endereço de e-mail.",
+        "rejected": "Não foi possível registrar esta chave de acesso. Tente outra.",
+        "cancelled": "A solicitação de chave de acesso foi cancelada.",
+        "unsupported": "Este navegador não oferece suporte a chaves de acesso.",
+        "failed": "A recuperação falhou. Tente novamente."
+      }
+    },
+    "security": {
+      "title": "Segurança",
+      "description": "Gerencie as chaves de acesso que podem entrar na sua conta.",
+      "close": "Fechar",
+      "passkeys": "Chaves de acesso",
+      "loadFailed": "Não foi possível carregar suas chaves de acesso.",
+      "empty": "Nenhuma chave de acesso registrada nesta conta ainda.",
+      "otherDomain": "Outro domínio ({{domain}})",
+      "addedNeverUsed": "Adicionada em {{date}} · Nunca usada",
+      "addedLastUsed": "Adicionada em {{added}} · Último uso em {{lastUsed}}",
+      "passkeyName": "Nome da chave de acesso",
+      "renameLabel": "Renomear chave de acesso {{name}}",
+      "deleteLabel": "Excluir chave de acesso {{name}}",
+      "lastPasskeyHint": "Adicione outra chave de acesso para este domínio antes de excluir a última: os códigos de login por e-mail não estão ativados neste servidor.",
+      "newPasskeyName": "Nome da nova chave de acesso (opcional)",
+      "newPasskeyPlaceholder": "Touch ID do notebook",
+      "add": "Adicionar chave de acesso",
+      "adding": "Adicionando chave de acesso…",
+      "problems": {
+        "lastPasskey": "Você não pode excluir sua última chave de acesso para este domínio quando os códigos por e-mail estão desativados.",
+        "exists": "Essa chave de acesso já está registrada.",
+        "cancelled": "A solicitação de chave de acesso foi cancelada.",
+        "unsupported": "Este navegador não oferece suporte a chaves de acesso.",
+        "failed": "Não foi possível atualizar as chaves de acesso. Tente novamente."
+      },
+      "unnamed": "Chave de acesso",
+      "deleteSignsOut": "Excluir uma chave de acesso desconecta sua conta em todos os outros dispositivos.",
+      "deleteConfirmTitle": "Excluir esta chave de acesso?",
+      "deleteConfirmDescription": "“{{name}}” não poderá mais entrar na sua conta, e sua conta será desconectada em todos os outros dispositivos.",
+      "deleteConfirm": "Excluir chave de acesso",
+      "deleting": "Excluindo…"
+    },
+    "signOut": {
+      "submit": "Sair",
+      "pending": "Saindo…",
+      "failed": "Falha ao sair. Tente novamente."
+    }
+  },
+  "setup": {
+    "title": "Criar a conta proprietária",
+    "description": "Este Rondyr ainda não tem nenhuma conta. Informe o token de configuração escolhido durante o deploy e registre uma chave de acesso para a conta proprietária.",
+    "token": "Token de configuração",
+    "tokenHint": "O segredo RONDYR_SETUP_TOKEN do Worker, com pelo menos {{minimum}} caracteres.",
+    "name": "Seu nome",
+    "email": "Endereço de e-mail",
+    "submit": "Criar conta com uma chave de acesso",
+    "creating": "Criando…",
+    "tokenMissing": "Este Rondyr ainda não tem um token de configuração, portanto ninguém pode criar a conta proprietária.",
+    "tokenTooShort": "O token de configuração deste Rondyr tem menos de {{minimum}} caracteres, por isso o Rondyr o recusa.",
+    "addToken": "No painel da Cloudflare, abra Workers & Pages, selecione este Worker e vá em Settings › Variables and Secrets. Adicione um segredo chamado RONDYR_SETUP_TOKEN com uma frase secreta de pelo menos {{minimum}} caracteres e recarregue esta página.",
+    "problems": {
+      "rejected": "Verifique o nome e o endereço de e-mail.",
+      "refused": "Este token de configuração não confere, ou a conta proprietária já existe.",
+      "rateLimited": "Muitas tentativas. Aguarde um minuto e tente novamente.",
+      "cancelled": "A solicitação de chave de acesso foi cancelada. Nenhuma conta foi criada.",
+      "unsupported": "Este navegador não oferece suporte a chaves de acesso.",
+      "failed": "Não foi possível criar a conta. Tente novamente."
+    }
+  },
+  "status": {
+    "reasons": {
+      "probable-spam": "Spam provável",
+      "ambiguous": "Possível spam",
+      "low-relevance": "Fora do assunto",
+      "solicitation": "Prospecção comercial",
+      "classification-error": "Falha na análise de IA",
+      "honeypot": "Campo honeypot preenchido",
+      "repetition": "Mensagens repetidas",
+      "turnstile-failed": "Turnstile recusado",
+      "blocked-term": "Palavra bloqueada",
+      "quota": "Limite diário atingido"
+    },
+    "deliveries": {
+      "pending": "Pendente",
+      "processing": "Enviando",
+      "delivered": "Entregue",
+      "retrying": "Nova tentativa agendada",
+      "failed": "Falhou"
+    }
+  },
+  "operations": {
+    "title": "Status",
+    "loading": "Carregando o status…",
+    "unavailable": "O status de processamento está indisponível. Tente novamente.",
+    "cron": {
+      "last": "Última execução bem-sucedida do Cron: <value>{{date}}</value>",
+      "never": "Última execução bem-sucedida do Cron: <value>nenhuma registrada</value>"
+    },
+    "noOrganizations": "Nenhuma organização.",
+    "organization": "Status de {{name}}",
+    "queue": {
+      "title": "Fila de análise de IA",
+      "pending": "Eventos pendentes",
+      "oldestAge": "Idade do mais antigo",
+      "empty": "Nenhum",
+      "stuck": "Travados"
+    },
+    "stuck": {
+      "title": "Mensagens travadas",
+      "description": "O Cron parou de publicar estas mensagens após 12 tentativas. Elas continuam armazenadas. Assim que a causa for corrigida, tente enviá-las novamente uma a uma.",
+      "loading": "Carregando as mensagens travadas…",
+      "loadFailed": "As mensagens travadas estão indisponíveis. Atualize a página.",
+      "received": "Recebida em {{date}}",
+      "retry": "Tentar novamente",
+      "retryFailed": "Não foi possível salvar a nova tentativa. Tente novamente.",
+      "more_one": "{{count}} outra não está listada.",
+      "more_many": "{{count}} outras não estão listadas.",
+      "more_other": "{{count}} outras não estão listadas."
+    },
+    "deliveries": {
+      "title": "Entregas"
+    },
+    "lastDay": {
+      "title": "Últimas 24 horas",
+      "received": "Mensagens recebidas",
+      "quarantined": "Ainda para revisar, por motivo"
+    }
+  },
+  "verification": {
+    "title": "Classificação",
+    "verdicts": {
+      "acceptedAutomatic": "Aceita automaticamente por {{classifier}}",
+      "nothingFired": "Nenhuma verificação a enviou para revisão.",
+      "offTopic": "Marcada como Fora do assunto: relevância de {{score}} para o seu negócio.",
+      "acceptedManual": "Aceita por {{actor}}",
+      "byHand": "Decisão manual.",
+      "byHandAfter": "Decisão manual. Tinha ido para revisão ({{reason}}).",
+      "archived": "Arquivada por {{actor}}",
+      "archivedGeneric": "Arquivada",
+      "notDelivered": "A mensagem não foi entregue.",
+      "archivedAfter": "Tinha ido para revisão ({{reason}}) e não foi entregue.",
+      "queued": "Aguardando a análise de IA",
+      "queuedDetail": "Nenhuma verificação na recepção a enviou para revisão. Ela aguarda na fila pela análise de IA.",
+      "stuck": "Travada na fila",
+      "stuckDetail_one": "O envio para a análise de IA parou após {{count}} tentativa. Tente novamente em Operações → Status assim que a causa for corrigida.",
+      "stuckDetail_many": "O envio para a análise de IA parou após {{count}} tentativas. Tente novamente em Operações → Status assim que a causa for corrigida.",
+      "stuckDetail_other": "O envio para a análise de IA parou após {{count}} tentativas. Tente novamente em Operações → Status assim que a causa for corrigida.",
+      "analyzing": "Análise de IA em andamento",
+      "analyzingDetail": "Nenhuma verificação na recepção a enviou para revisão. A análise de IA está em execução agora.",
+      "atIntake": "Enviada para revisão na recepção, antes de qualquer análise de IA.",
+      "sameContent_one": "Mesmo texto já recebido {{count}} vez em {{days}} dias",
+      "sameContent_many": "Mesmo texto já recebido {{count}} vezes em {{days}} dias",
+      "sameContent_other": "Mesmo texto já recebido {{count}} vezes em {{days}} dias",
+      "sameSender_one": "{{count}} mensagem anterior do mesmo endereço em {{days}} dias",
+      "sameSender_many": "{{count}} mensagens anteriores do mesmo endereço em {{days}} dias",
+      "sameSender_other": "{{count}} mensagens anteriores do mesmo endereço em {{days}} dias",
+      "sameSenderToo_one": "E {{count}} mensagem anterior do mesmo endereço.",
+      "sameSenderToo_many": "E {{count}} mensagens anteriores do mesmo endereço.",
+      "sameSenderToo_other": "E {{count}} mensagens anteriores do mesmo endereço.",
+      "honeypot": "O campo honeypot foi preenchido",
+      "honeypotDetail": "O campo oculto “{{field}}” continha texto. Visitantes não o veem; robôs o preenchem.",
+      "turnstile": "Turnstile recusou a mensagem",
+      "blockedTerm": "Contém “{{term}}”",
+      "blockedTermDetail": "Palavra bloqueada da {{scope}}. Enviada para revisão na recepção, antes de qualquer análise de IA.",
+      "quota": "Limite diário de análises de IA atingido",
+      "quotaDetail": "{{used}} de {{limit}} análises de IA foram usadas naquele dia. A mensagem aguarda sua decisão.",
+      "waitsForYou": "A mensagem aguarda sua decisão.",
+      "classificationError": "A análise de IA falhou",
+      "classificationErrorDetail": "{{reason}} Use “Analisar novamente” no topo da mensagem.",
+      "classificationErrorAttempts_one": "{{reason}} {{count}} tentativa. Use “Analisar novamente” no topo da mensagem.",
+      "classificationErrorAttempts_many": "{{reason}} {{count}} tentativas. Use “Analisar novamente” no topo da mensagem.",
+      "classificationErrorAttempts_other": "{{reason}} {{count}} tentativas. Use “Analisar novamente” no topo da mensagem.",
+      "classificationErrorCode_one": "{{reason}} {{count}} tentativa, código de erro {{code}}. Use “Analisar novamente” no topo da mensagem.",
+      "classificationErrorCode_many": "{{reason}} {{count}} tentativas, código de erro {{code}}. Use “Analisar novamente” no topo da mensagem.",
+      "classificationErrorCode_other": "{{reason}} {{count}} tentativas, código de erro {{code}}. Use “Analisar novamente” no topo da mensagem.",
+      "byAi": "Enviada para revisão pela análise de IA ({{reason}})",
+      "unrecordedScores": "As pontuações não ficam registradas para mensagens analisadas antes desta atualização.",
+      "probableSpam": "{{classifier}} avalia como {{score}} de spam",
+      "ambiguous": "{{classifier}} avalia como {{score}} de spam, sem certeza",
+      "solicitation": "Prospecção comercial provável ({{score}})",
+      "lowRelevance": "Relevância de {{score}} para o seu negócio",
+      "fromThreshold": "Vai para revisão a partir de {{threshold}}.",
+      "aboveThreshold": "Vai para revisão acima de {{threshold}}.",
+      "belowMinimum": "Vai para revisão abaixo de {{threshold}}.",
+      "secondOpinionKept": "A segunda opinião manteve a dúvida, então a mensagem aguarda sua decisão.",
+      "otherRules_one": "{{count}} outra regra também a teria enviado para revisão.",
+      "otherRules_many": "{{count}} outras regras também a teriam enviado para revisão.",
+      "otherRules_other": "{{count}} outras regras também a teriam enviado para revisão."
+    },
+    "table": {
+      "caption": "Verificações da classificação desta mensagem",
+      "check": "Verificação",
+      "onArrival": "Na chegada",
+      "intake": "Recepção",
+      "ai": "Análise de IA",
+      "result": "Resultado"
+    },
+    "results": {
+      "accepted": "Aceita",
+      "quarantined": "Para revisar",
+      "error": "Falha na análise de IA",
+      "pending": "Em andamento",
+      "archived": "Arquivada"
+    },
+    "checks": {
+      "origin": {
+        "name": "Origem",
+        "allowed": "permitida",
+        "noHeader": "sem cabeçalho Origin",
+        "unrestricted": "qualquer origem",
+        "server": "envio do servidor"
+      },
+      "honeypot": {
+        "name": "Campo honeypot",
+        "notConfigured": "não configurado",
+        "empty": "deixado vazio",
+        "filled": "preenchido"
+      },
+      "turnstile": {
+        "name": "Turnstile",
+        "notConfigured": "desativado",
+        "server": "envio do servidor",
+        "passed": "verificado",
+        "unavailable": "não verificado, liberado",
+        "refused": "recusado"
+      },
+      "sender": {
+        "name": "Mensagens repetidas · mesmo endereço"
+      },
+      "content": {
+        "name": "Mensagens repetidas · mesmo texto"
+      },
+      "repetitionValue": "{{value}} de {{threshold}}",
+      "blocked": {
+        "name": "Palavras bloqueadas",
+        "notConfigured": "nenhuma definida",
+        "passed": "nenhuma encontrada",
+        "found": "“{{term}}”"
+      },
+      "quota": {
+        "name": "Limite diário",
+        "used": "{{used}} de {{limit}}",
+        "reached": "atingido",
+        "notChecked": "não verificado"
+      },
+      "unrecorded": "não registrado",
+      "notRun": "não executada",
+      "spam": {
+        "name": "Spam"
+      },
+      "escalation": {
+        "name": "Segunda opinião · {{classifier}}",
+        "cleared": "dúvida esclarecida",
+        "confirmed": "dúvida mantida",
+        "skipped": "não solicitada",
+        "failed": "falhou"
+      },
+      "solicitation": {
+        "name": "Prospecção comercial",
+        "notEvaluated": "não avaliada"
+      },
+      "relevance": {
+        "name": "Relevância",
+        "notConfigured": "sem descrição",
+        "offTopic": "{{score}} · fora do assunto"
+      },
+      "classifier": {
+        "timeout": "tempo esgotado",
+        "failed": "erro"
+      }
+    },
+    "ai": {
+      "skipped": "Não executada: a mensagem já tinha ido para revisão. Nenhuma análise de IA foi consumida.",
+      "queued": "Aguardando na fila.",
+      "analyzing": "Análise em andamento.",
+      "unrecorded": "As pontuações não foram registradas para esta mensagem.",
+      "byAfterAttempts_one": "{{classifier}} · concluída após {{count}} tentativa",
+      "byAfterAttempts_many": "{{classifier}} · concluída após {{count}} tentativas",
+      "byAfterAttempts_other": "{{classifier}} · concluída após {{count}} tentativas",
+      "signals": "Sinais enviados à IA: {{signals}}.",
+      "signalLinks": "links ou HTML fora do campo principal",
+      "signalDomain": "um endereço no domínio da sua organização"
+    },
+    "test": {
+      "action": "Testar com as regras atuais",
+      "retest": "Testar novamente",
+      "running": "Testando…",
+      "dismiss": "Fechar o teste",
+      "column": "Teste",
+      "columnAt": "Teste · {{time}}",
+      "notRetested": "não reexecutado",
+      "legendRecorded": "na chegada",
+      "legendTest": "teste",
+      "accepted": "Seria aceita",
+      "acceptedOffTopic": "Seria aceita, marcada como fora do assunto",
+      "stillAccepted": "Continua aceita",
+      "stillAcceptedOffTopic": "Continua aceita, marcada como fora do assunto",
+      "quarantined": "Iria para revisão ({{reason}})",
+      "stillQuarantined": "Continua para revisão ({{reason}})",
+      "containsTerm": "contém “{{term}}”",
+      "error": "A análise de IA falharia. {{reason}}",
+      "notRechecked": "Repetições, o campo honeypot e o Turnstile não são verificados novamente.",
+      "dryRun": "Simulação: nada mudou para esta mensagem.",
+      "quotaReached": "O limite diário de análises de IA foi atingido, então o teste não pôde ser executado. Tente novamente amanhã ou aumente o limite em Cotas diárias.",
+      "failed": "Não foi possível executar o teste. Tente novamente."
+    },
+    "technical": {
+      "title": "Histórico e detalhes técnicos",
+      "submissionId": "ID da mensagem",
+      "intakeTrace": "Trace ID de recepção",
+      "model": "Modelo",
+      "rulesVersion": "Versão das regras",
+      "rulesVersionValue": "v{{version}}",
+      "handedOffAt": "Envio para a fila",
+      "testTrace": "Trace ID do teste"
+    },
+    "timeline": {
+      "received": "Mensagem recebida",
+      "quarantinedAtIntake": "Enviada para revisão na recepção ({{reason}})",
+      "classificationStarted": "Enviada para análise de IA",
+      "reclassificationRequested": "Nova análise de IA solicitada por {{actor}}",
+      "quarantined": "Enviada para revisão ({{reason}})",
+      "acceptedAutomatic": "Aceita automaticamente por {{classifier}}",
+      "acceptedAutomaticOffTopic": "Aceita automaticamente por {{classifier}} (Fora do assunto)",
+      "acceptedManual": "Aceita manualmente por {{actor}}",
+      "archived": "Arquivada por {{actor}}"
+    },
+    "actors": {
+      "unknown": "um operador",
+      "member": "um membro da equipe",
+      "apiToken": "um token de API",
+      "apiTokenOnlyName": "token de API {{name}}",
+      "apiTokenNamed": "token de API {{name}} (…{{suffix}})"
+    },
+    "turnstileCauses": {
+      "missing-token": "A mensagem não continha nenhum token Turnstile.",
+      "rejected": "A Cloudflare recusou o token Turnstile.",
+      "key-changed": "A chave secreta do Turnstile do formulário mudou durante a verificação."
+    },
+    "blockedScopes": {
+      "form": "lista do formulário",
+      "organization": "lista da organização"
+    },
+    "failures": {
+      "missing-ai-binding": "Workers AI não está vinculado neste deploy.",
+      "policy-unavailable": "Não foi possível ler as configurações da análise de IA no banco de dados.",
+      "policy-unreadable": "As configurações da análise de IA ou o nome do modelo armazenados são inválidos.",
+      "message-unreadable": "Não foi possível ler a mensagem armazenada para a análise de IA.",
+      "timeout": "O modelo de IA não respondeu em 12 segundos.",
+      "upstream-error": "O serviço de IA retornou um erro.",
+      "invalid-response": "O modelo de IA retornou uma resposta incompleta ou ilegível.",
+      "reservation-unavailable": "Não foi possível verificar o limite diário de análises de IA."
+    }
+  },
+  "inbox": {
+    "navigation": {
+      "label": "Navegação",
+      "messages": "Mensagens",
+      "settings": "Configurações",
+      "back": "Voltar para a caixa de entrada",
+      "organization": "Organização",
+      "filtering": "Classificação",
+      "operations": "Operações"
+    },
+    "folders": {
+      "quarantined": "Para revisar",
+      "accepted": "Aceitas",
+      "archived": "Arquivadas",
+      "all": "Todas as mensagens"
+    },
+    "folderTotal": "{{folder}} · {{total}}",
+    "sections": {
+      "forms": "Formulários",
+      "destinations": "Destinos",
+      "origins": "Origens permitidas",
+      "blockedTerms": "Palavras bloqueadas",
+      "domains": "Domínios da organização",
+      "classification": "Análise de IA",
+      "apiTokens": "Tokens de API",
+      "quotas": "Cotas diárias",
+      "organization": "Nova organização",
+      "members": "Membros",
+      "retention": "Retenção"
+    },
+    "statuses": {
+      "received": "Recebida",
+      "classifying": "Em análise",
+      "accepted": "Aceita",
+      "quarantined": "Para revisar",
+      "archived": "Arquivada"
+    },
+    "offTopicLabel": "Fora do assunto",
+    "unknownSender": "Remetente desconhecido",
+    "organizations": {
+      "switcher": "Organização: {{name}}. Trocar de organização",
+      "title": "Organizações",
+      "forms_zero": "Nenhum formulário",
+      "forms_one": "{{count}} formulário",
+      "forms_many": "{{count}} formulários",
+      "forms_other": "{{count}} formulários",
+      "loading": "Carregando as organizações…",
+      "unavailable": {
+        "title": "O Rondyr não consegue exibir suas organizações",
+        "unreachable": "O servidor não respondeu. Verifique sua conexão e tente novamente.",
+        "status": "O servidor respondeu com um erro (HTTP {{status}}). Se você administra esta instância, verifique os logs do Worker e confirme se as migrações do banco de dados foram aplicadas.",
+        "signedOut": "Sua sessão terminou. Saia e entre novamente.",
+        "unreadable": "O painel não conseguiu ler a resposta do servidor, o que acontece quando as versões não coincidem. Recarregue a página.",
+        "retry": "Tentar novamente"
+      }
+    },
+    "setup": {
+      "description": "Cada organização tem sua própria caixa de entrada, formulários e destinos.",
+      "organization": "Organização",
+      "firstForm": "Nome do primeiro formulário",
+      "firstFormPlaceholder": "Contato",
+      "submit": "Criar organização",
+      "pending": "Criando…",
+      "forbidden": "Apenas um administrador de uma organização existente pode criar uma nova.",
+      "failed": "Não foi possível criar a organização. Verifique os campos e tente novamente."
+    },
+    "noOrganization": {
+      "title": "Você não pertence a nenhuma organização",
+      "description": "Sua conta não é membro de nenhuma organização neste Rondyr. Peça um convite a um administrador de uma organização e abra o link."
+    },
+    "business": {
+      "label": "Atividade da organização",
+      "hint": "Opcional. A análise de IA usa esta descrição para avaliar se uma mensagem tem relação com o seu negócio."
+    },
+    "list": {
+      "label": "Lista de mensagens",
+      "loading": "Carregando as mensagens…",
+      "loadFailed": "Não foi possível carregar as mensagens.",
+      "more": "Mostrar mais mensagens",
+      "loadingMore": "Carregando…",
+      "yesterday": "ontem",
+      "empty": {
+        "quarantined": {
+          "title": "Nada para revisar",
+          "note": "As mensagens para revisar aparecem aqui até você decidir o que fazer com elas."
+        },
+        "accepted": {
+          "title": "Nenhuma mensagem",
+          "note": "As mensagens aceitas pela classificação ou por você aparecem aqui."
+        },
+        "archived": {
+          "title": "Nenhuma mensagem",
+          "note": "As mensagens que você arquiva aparecem aqui."
+        },
+        "all": {
+          "title": "Nenhuma mensagem recebida",
+          "note": "As mensagens enviadas pelos seus formulários chegam aqui. O endereço de cada formulário está em Formulários."
+        }
+      },
+      "form": {
+        "empty": {
+          "title": "Nenhuma mensagem de {{name}}",
+          "others_zero": "Os outros formulários também não têm mensagens aqui.",
+          "others_one": "Os outros formulários têm {{count}} mensagem aqui.",
+          "others_many": "Os outros formulários têm {{count}} mensagens aqui.",
+          "others_other": "Os outros formulários têm {{count}} mensagens aqui.",
+          "showAll": "Mostrar todos os formulários"
+        }
+      },
+      "forms": {
+        "label": "Filtrar por formulário",
+        "all": "Todos os formulários"
+      },
+      "search": {
+        "label": "Buscar mensagens",
+        "placeholder": "Buscar nas mensagens",
+        "clear": "Limpar busca",
+        "searching": "Buscando…",
+        "results_one": "{{count}} resultado",
+        "results_many": "{{count}} resultados",
+        "results_other": "{{count}} resultados",
+        "resultsMore_one": "{{count}}+ resultado",
+        "resultsMore_many": "{{count}}+ resultados",
+        "resultsMore_other": "{{count}}+ resultados",
+        "cached": "em cache",
+        "tooShort_one": "Digite pelo menos {{count}} caractere.",
+        "tooShort_many": "Digite pelo menos {{count}} caracteres.",
+        "tooShort_other": "Digite pelo menos {{count}} caracteres.",
+        "empty": "Nenhuma mensagem contém “{{search}}”",
+        "showAll": "Mostrar todas as mensagens"
+      },
+      "export": {
+        "label": "Exportar esta lista",
+        "csv": "CSV",
+        "csvAbout": "Para planilha, com uma coluna para cada campo comum.",
+        "jsonl": "JSON Lines",
+        "jsonlAbout": "Um objeto JSON para cada mensagem, com todos os seus campos.",
+        "limit": "A lista conforme filtrada aqui, até as 10.000 mensagens mais recentes."
+      },
+      "unread": "Não lida",
+      "selection": {
+        "label": "Seleção",
+        "select": "Selecionar a mensagem de {{sender}}",
+        "count_one": "{{count}} selecionada",
+        "count_many": "{{count}} selecionadas",
+        "count_other": "{{count}} selecionadas",
+        "all": "Todas",
+        "allLabel": "Selecionar todas as mensagens da lista",
+        "clear": "Limpar seleção",
+        "markRead": "Marcar como lida",
+        "markUnread": "Marcar como não lida",
+        "working": "Aplicando…",
+        "dismiss": "Fechar",
+        "accepted_one": "{{count}} mensagem aceita e enviada",
+        "accepted_many": "{{count}} mensagens aceitas e enviadas",
+        "accepted_other": "{{count}} mensagens aceitas e enviadas",
+        "archived_one": "{{count}} mensagem arquivada",
+        "archived_many": "{{count}} mensagens arquivadas",
+        "archived_other": "{{count}} mensagens arquivadas",
+        "deleted_one": "{{count}} mensagem excluída",
+        "deleted_many": "{{count}} mensagens excluídas",
+        "deleted_other": "{{count}} mensagens excluídas",
+        "failed_one": "Não foi possível alterar {{count}} mensagem. A lista foi recarregada.",
+        "failed_many": "Não foi possível alterar {{count}} mensagens. A lista foi recarregada.",
+        "failed_other": "Não foi possível alterar {{count}} mensagens. A lista foi recarregada.",
+        "delete": {
+          "action": "Excluir as mensagens selecionadas",
+          "title_one": "Excluir {{count}} mensagem?",
+          "title_many": "Excluir {{count}} mensagens?",
+          "title_other": "Excluir {{count}} mensagens?",
+          "description": "As mensagens, suas entregas e suas tentativas são excluídas permanentemente. O Rondyr mantém apenas um registro indicando quem excluiu qual mensagem e quando.",
+          "failed": "Não foi possível excluir as mensagens. Tente novamente."
+        }
+      }
+    },
+    "reader": {
+      "label": "Mensagem aberta",
+      "back": "Voltar para a lista",
+      "archive": "Arquivar",
+      "accept": "Aceitar",
+      "acceptAndSend": "Aceitar e enviar",
+      "reclassify": "Analisar novamente",
+      "matchedTerm": "Corresponde a “{{term}}”",
+      "analyzing": "A análise de IA desta mensagem está em andamento. Atualize a lista para ver o resultado.",
+      "nothingToReview": "Nada para revisar",
+      "noOpenMessage": "Nenhuma mensagem aberta",
+      "position": "{{position}} de {{total}}",
+      "previous": "Mensagem anterior",
+      "next": "Próxima mensagem",
+      "detail": {
+        "loadFailed": "Não foi possível carregar a mensagem completa. Campos longos foram truncados.",
+        "retry": "Tentar novamente"
+      },
+      "waiting_zero": "Nenhuma mensagem para revisar.",
+      "waiting_one": "{{count}} mensagem aguarda sua decisão. Abra na lista.",
+      "waiting_many": "{{count}} mensagens aguardam sua decisão. Abra uma na lista.",
+      "waiting_other": "{{count}} mensagens aguardam sua decisão. Abra uma na lista.",
+      "problems": {
+        "notSaved": "Não foi possível salvar a decisão. Tente novamente.",
+        "alreadyHandled": "Esta mensagem já foi tratada.",
+        "alreadyHandledRefresh": "Esta mensagem já foi tratada. Atualize a lista para ver o status.",
+        "classificationQuotaReached": "O limite diário de análises de IA desta organização foi atingido, então a mensagem continua aqui. Tente novamente após a meia-noite UTC ou aumente o limite em Configurações → Cotas diárias."
+      },
+      "delete": {
+        "action": "Excluir esta mensagem",
+        "title": "Excluir esta mensagem?",
+        "description": "A mensagem, suas entregas e suas tentativas são excluídas permanentemente. O Rondyr mantém apenas um registro indicando quem excluiu qual mensagem e quando.",
+        "confirm": "Excluir permanentemente",
+        "deleting": "Excluindo…",
+        "failed": "Não foi possível excluir a mensagem. Tente novamente."
+      },
+      "loadFailed": "Não foi possível carregar esta mensagem.",
+      "markUnread": "Marcar como não lida"
+    },
+    "deliveries": {
+      "title": "Entregas",
+      "refresh": "Atualizar entregas",
+      "loading": "Carregando as entregas…",
+      "loadFailed": "Não foi possível carregar as entregas.",
+      "empty": "Nenhuma entrega para esta mensagem.",
+      "webhook": "Webhook <code>{{url}}</code>",
+      "email": "E-mail para {{recipients}}",
+      "autoReply": "Resposta automática ao visitante (campo <code>{{field}}</code>)",
+      "connector": "{{service}}: {{name}}",
+      "nextAttempt": "Próxima tentativa após {{date}}",
+      "attempts_one": "{{count}} tentativa",
+      "attempts_many": "{{count}} tentativas",
+      "attempts_other": "{{count}} tentativas",
+      "attempt": "Tentativa {{number}}",
+      "attemptRunning": "{{attempt}}: {{startedAt}} · em andamento",
+      "attemptFinished": "{{attempt}}: {{startedAt}} → {{finishedAt}}",
+      "outcomes": {
+        "delivered": "entregue",
+        "retryable-failure": "falha temporária",
+        "permanent-failure": "falha permanente",
+        "interrupted": "interrompida antes do resultado"
+      },
+      "retry": "Tentar entregar novamente",
+      "problems": {
+        "noLongerFailed": "Esta entrega não está mais com falha. A lista foi atualizada.",
+        "retryNotSaved": "Não foi possível salvar a nova tentativa. Tente novamente."
+      }
+    },
+    "forms": {
+      "newTitle": "Novo formulário",
+      "settings": "Configurações do formulário {{name}}",
+      "statuses": {
+        "active": "Ativo",
+        "suspended": "Suspenso"
+      },
+      "name": "Nome do formulário",
+      "emoji": {
+        "label": "Emoji do formulário",
+        "change": "Alterar emoji"
+      },
+      "status": "Status",
+      "businessPlaceholder": "Descreva a atividade para que a análise de IA identifique mensagens fora do assunto.",
+      "messages": "Mensagens do formulário {{name}}",
+      "add": "Adicionar formulário",
+      "address": {
+        "title": "Endereço de envio",
+        "active": "O endereço para colocar no atributo action do seu formulário ou chamar via POST.",
+        "suspended": "Este formulário recusa novas mensagens. As mensagens já recebidas permanecem na caixa de entrada.",
+        "copy": "Copiar endereço",
+        "copied": "Endereço copiado"
+      },
+      "details": {
+        "new": "O formulário recebe um endereço de envio ao ser criado. Esse endereço nunca muda."
+      },
+      "redirect": {
+        "confirmationPage": "Após o envio de um formulário HTML, o visitante vê a página de confirmação do Rondyr. $t(inbox.forms.redirect.origin)",
+        "redirects": "Após o envio de um formulário HTML, o visitante é redirecionado para esta URL. $t(inbox.forms.redirect.origin)",
+        "origin": "A origem da URL de redirecionamento deve estar nas origens permitidas do formulário.",
+        "url": "URL de redirecionamento",
+        "placeholder": "https://www.example.com/obrigado",
+        "refusals": {
+          "invalid-url": "Informe uma URL completa, por exemplo https://www.example.com/obrigado.",
+          "not-https": "A URL deve começar com https://.",
+          "credentials": "Remova o nome de usuário e a senha da URL.",
+          "origin-not-listed": "Adicione primeiro a origem desta URL às origens permitidas do formulário."
+        }
+      },
+      "honeypot": {
+        "instructions": "Adicione ao seu formulário um campo de texto com este nome, oculto por CSS, com <code>tabindex=\"-1\"</code> e <code>autocomplete=\"off\"</code>. Visitantes o deixam vazio. Uma mensagem que o preencha vai para revisão sem análise de IA.",
+        "name": "Nome do campo honeypot",
+        "placeholder": "_hp"
+      },
+      "turnstile": {
+        "title": "Turnstile",
+        "description": "Use a chave do site e a chave secreta do seu widget Cloudflare Turnstile.",
+        "configure": "Configurar",
+        "on": "Ativado",
+        "off": "Desativado",
+        "key": {
+          "checking": "Verificando a chave secreta armazenada com a Cloudflare…",
+          "working": "A Cloudflare aceita a chave secreta armazenada.",
+          "off": "O Turnstile não está protegendo este formulário",
+          "refused": "A Cloudflare não reconhece mais a chave secreta armazenada. O Rondyr não consegue verificar tokens Turnstile e envia mensagens com token para a análise de IA sem essa verificação. Copie a chave secreta nas configurações do widget no painel da Cloudflare e salve ambas as chaves novamente.",
+          "unreadable": "O Rondyr não consegue descriptografar a chave secreta armazenada, o que acontece quando RONDYR_SECRETS_KEY muda. Ele não consegue verificar tokens Turnstile e envia mensagens com token para a análise de IA sem essa verificação. Salve ambas as chaves novamente.",
+          "unchecked": "Não foi possível verificar a chave secreta armazenada porque a Cloudflare não respondeu. Recarregue a página para tentar novamente.",
+          "requestFailed": "Não foi possível verificar a chave secreta armazenada. Recarregue a página para tentar novamente."
+        },
+        "siteKey": "Chave do site",
+        "secretKey": "Chave secreta",
+        "save": "Salvar chaves do Turnstile",
+        "saving": "Salvando configurações do Turnstile…",
+        "disable": "Desativar Turnstile",
+        "embed": "Cole este HTML dentro do seu formulário. Carregue o script apenas uma vez por página.",
+        "copy": "Copiar HTML",
+        "copied": "HTML copiado.",
+        "copyFailed": "Não foi possível copiar. Selecione e copie o HTML acima.",
+        "secretsKeyMissing": "Defina RONDYR_SECRETS_KEY no Worker para ativar o Turnstile.",
+        "secretKeyRefused": "A Cloudflare não reconhece esta chave secreta. Copie-a novamente nas configurações do widget no painel da Cloudflare.",
+        "siteverifyUnavailable": "A Cloudflare não conseguiu verificar a chave secreta, então nada foi salvo. Tente novamente em instantes.",
+        "saveFailed": "Não foi possível salvar as configurações do Turnstile."
+      },
+      "suspension": {
+        "description": "Um formulário suspenso recusa novas mensagens com status 403. As mensagens recebidas, os destinos e o endereço de envio são mantidos.",
+        "suspend": "Suspender formulário",
+        "confirm": "Confirmar suspensão",
+        "reactivate": "Reativar formulário"
+      },
+      "autoReply": {
+        "title": "Resposta automática ao visitante",
+        "label": "Resposta automática do formulário {{name}}",
+        "description": "Envia um e-mail de confirmação em texto simples ao visitante depois que o Rondyr aceita a mensagem. Mensagens em revisão ou arquivadas nunca disparam resposta automática.",
+        "loading": "Carregando configurações de resposta automática…",
+        "loadFailed": "Não foi possível carregar as configurações de resposta automática.",
+        "active": "Enviar resposta automática para mensagens aceitas",
+        "edit": "Editar",
+        "emailField": "Nome do campo de e-mail do visitante",
+        "emailFieldHint": "O campo do formulário que contém o endereço do visitante. O padrão é email. Se estiver ausente ou inválido, o Rondyr ignora a resposta automática.",
+        "replyTo": "Endereço Reply-To (opcional)",
+        "replyToHint": "Um endereço de e-mail simples para onde irão as respostas dos visitantes. Deixe em branco para omitir Reply-To.",
+        "replyToPlaceholder": "suporte@example.com",
+        "language": "Idioma do e-mail",
+        "subject": "Assunto",
+        "body": "Corpo",
+        "placeholders": "Variáveis permitidas: {{list}}. Os campos preenchidos pelo visitante não podem ser inseridos em respostas automáticas.",
+        "preview": "Pré-visualização em tempo real",
+        "previewLabel": "Pré-visualização renderizada da resposta automática",
+        "previewReplyTo": "Reply-To: {{address}}",
+        "save": "Salvar resposta automática",
+        "saving": "Salvando resposta automática…",
+        "saved": "Resposta automática salva.",
+        "notSaved": "Não foi possível salvar as configurações de resposta automática. Tente novamente.",
+        "test": "Enviar teste",
+        "testing": "Enviando teste…",
+        "testHint": "Envia um e-mail de teste em texto simples com valores de exemplo para o endereço da sua conta. Salve suas alterações primeiro.",
+        "refusals": {
+          "emailField": "Informe um nome de campo válido de 1 a 100 caracteres, sem caracteres de controle.",
+          "invalidReplyTo": "Informe apenas o endereço de e-mail, como suporte@example.com, sem nome nem sinais de menor/maior.",
+          "replyToMatchesSender": "Reply-To não pode ser igual ao endereço remetente da instância (RONDYR_EMAIL_FROM)."
+        }
+      },
+      "problems": {
+        "notAdded": "Não foi possível adicionar o formulário. Verifique os campos e tente novamente.",
+        "notChanged": "Não foi possível alterar o formulário. Verifique os campos e tente novamente.",
+        "statusNotChanged": "Não foi possível alterar o status. Tente novamente.",
+        "redirectNotSaved": "Não foi possível salvar o redirecionamento. Tente novamente.",
+        "honeypotNotSaved": "Não foi possível salvar o campo honeypot. Verifique o nome e tente novamente."
+      }
+    },
+    "domains": {
+      "description": "Declare até {{limit}} domínios para esta organização. A análise de IA verifica se o endereço de e-mail enviado usa um desses domínios ou um subdomínio.",
+      "empty": "Nenhum domínio declarado.",
+      "hostname": "Nome de domínio",
+      "placeholder": "example.com",
+      "add": "Adicionar domínio",
+      "remove": "Remover",
+      "removeLabel": "Remover {{domain}}",
+      "invalid": "Informe um nome de domínio em minúsculas, como example.com, sem protocolo nem caminho.",
+      "limit": "Esta organização já tem {{limit}} domínios. Remova um antes de adicionar outro.",
+      "loadFailed": "Não foi possível carregar os domínios da organização.",
+      "retry": "Tentar novamente",
+      "addFailed": "Não foi possível adicionar o domínio. Tente novamente.",
+      "removeFailed": "Não foi possível remover o domínio. Tente novamente."
+    },
+    "apiTokens": {
+      "description": "Use tokens de API para ler esta caixa de entrada e decidir sobre mensagens para revisar a partir de outra aplicação.",
+      "name": "Nome do token",
+      "create": "Criar token",
+      "creating": "Criando token…",
+      "invalidName": "Informe um nome com até 100 caracteres.",
+      "limit": "Esta organização pode ter até {{limit}} tokens ativos. Revogue um para criar outro.",
+      "createFailed": "Não foi possível criar o token.",
+      "issued": "Copie este token agora. O Rondyr só o exibe uma vez.",
+      "copy": "Copiar token",
+      "copied": "Token copiado",
+      "copyFailed": "Não foi possível copiar o token. Selecione o texto do token para copiá-lo.",
+      "hide": "Ocultar token",
+      "empty": "Nenhum token de API ativo.",
+      "revokeLabel": "Revogar {{name}}",
+      "revoke": "Revogar",
+      "confirmTitle": "Revogar token de API?",
+      "confirmDescription": "As requisições que usam {{name}} (terminado em {{suffix}}) deixarão de funcionar imediatamente.",
+      "confirm": "Revogar token",
+      "revoking": "Revogando token…",
+      "revokeFailed": "Não foi possível revogar o token.",
+      "loadFailed": "Não foi possível carregar os tokens de API.",
+      "retry": "Recarregar tokens"
+    },
+    "quotas": {
+      "description": "Os limites se aplicam a todos os formulários desta organização e são zerados à meia-noite UTC.",
+      "day": "Uso em {{day}} (UTC)",
+      "submissions": "Limite diário de mensagens",
+      "classifications": "Limite diário de análises de IA",
+      "autoReplies": "Limite diário de respostas automáticas",
+      "junk": "Enviadas para revisão na recepção",
+      "junkHint": "Mensagens que preenchem o campo honeypot, falham no Turnstile, repetem envios anteriores ou contêm uma palavra bloqueada vão para revisão e contam aqui, não no limite de mensagens. O limite diário delas é o mesmo número. Ao atingi-lo, o Rondyr as recusa até a meia-noite UTC e continua aceitando outras mensagens.",
+      "used": "{{used}} de {{limit}} usados",
+      "saving": "Salvando cotas…",
+      "saved": "Cotas salvas.",
+      "saveFailed": "Não foi possível salvar as cotas.",
+      "loadFailed": "Não foi possível carregar as cotas diárias.",
+      "retry": "Tentar novamente"
+    },
+    "policy": {
+      "description": "{{classifier}} analisa as mensagens desta organização. Configurações personalizadas se aplicam às novas análises.",
+      "models": {
+        "jev": "Jev",
+        "openai": "OpenAI Decisions"
+      },
+      "thresholdMode": "Limiares",
+      "defaults": "Usar os padrões do modelo",
+      "custom": "Definir limiares personalizados",
+      "thresholds": {
+        "probableSpam": "Spam provável",
+        "ambiguous": "Possível spam",
+        "solicitation": "Prospecção comercial",
+        "lowRelevance": "Fora do assunto"
+      },
+      "hints": {
+        "probableSpam": "Uma mensagem com pontuação de spam igual ou superior a este valor vai para revisão como spam provável.",
+        "ambiguous": "Uma mensagem com pontuação de spam igual ou superior a este valor, mas abaixo do limiar de spam provável, vai para revisão como possível spam; este valor não pode exceder aquele limiar.",
+        "solicitation": "Uma mensagem com pontuação de prospecção comercial acima deste valor vai para revisão.",
+        "lowRelevance": "Uma mensagem com pontuação de relevância abaixo deste valor fica fora do assunto: ela vai para revisão ou é aceita com a etiqueta Fora do assunto se você aceitar mensagens fora do assunto."
+      },
+      "offTopic": "Mensagens fora do assunto",
+      "escalation": "Usar um segundo modelo para possível spam",
+      "escalationHint": "{{model}} atribui uma segunda pontuação de spam a possíveis spams. As regras de prospecção comercial e fora do assunto continuam valendo.",
+      "escalationUnavailable": "Este deploy não tem um segundo modelo, então possíveis spams vão para revisão.",
+      "review": "Enviar para revisão",
+      "accept": "Aceitar com a etiqueta Fora do assunto",
+      "save": "Salvar configurações da análise de IA",
+      "saving": "Salvando…",
+      "saved": "Configurações salvas.",
+      "invalid": "Verifique se os limiares estão entre 0 e 1 e se o limiar de possível spam é menor ou igual ao de spam provável.",
+      "saveFailed": "Não foi possível salvar as configurações da análise de IA. Tente novamente.",
+      "loadFailed": "Não foi possível carregar as configurações da análise de IA.",
+      "retry": "Tentar novamente"
+    },
+    "origins": {
+      "label": "Origens permitidas do formulário {{name}}",
+      "description": "Os sites cujas páginas podem enviar este formulário a partir de um navegador. Uma lista vazia permite todos os sites.",
+      "loading": "Carregando as origens…",
+      "loadFailed": "Não foi possível carregar as origens permitidas.",
+      "empty": "Nenhuma origem definida: todos os sites são permitidos.",
+      "origin": "Origem",
+      "placeholder": "https://www.example.com",
+      "add": "Adicionar origem",
+      "removeLabel": "Remover {{origin}}",
+      "inUse": "O redirecionamento deste formulário aponta para esta origem. Remova o redirecionamento primeiro.",
+      "refusals": {
+        "invalid-origin": "Informe uma origem completa, por exemplo https://www.example.com.",
+        "wildcard": "Curingas não são aceitos. Adicione cada origem individualmente.",
+        "not-https": "A origem deve começar com https://. Apenas localhost e endereços de loopback aceitam http://.",
+        "credentials": "Remova o nome de usuário e a senha da origem.",
+        "not-an-origin": "Remova o caminho, a query e o fragmento. Mantenha apenas o protocolo, o host e a porta."
+      },
+      "problems": {
+        "notAdded": "Não foi possível adicionar a origem. Tente novamente.",
+        "notRemoved": "Não foi possível remover a origem. Tente novamente."
+      }
+    },
+    "blockedTerms": {
+      "label": "Palavras bloqueadas do formulário {{name}}",
+      "description": "Mensagens que contenham qualquer uma destas palavras inteiras, expressões, domínios ou endereços de e-mail vão para revisão sem análise de IA. A correspondência ignora maiúsculas/minúsculas, acentos e pontuação. Até {{limit}} entradas.",
+      "empty": "Nenhuma palavra bloqueada. Adicione até {{limit}} palavras, expressões, domínios ou endereços de e-mail para enviar mensagens correspondentes para revisão sem análise de IA.",
+      "organizationDescription": "Aplica-se a todos os formulários desta organização. Mensagens que contenham qualquer uma destas palavras inteiras, expressões, domínios ou endereços de e-mail vão para revisão sem análise de IA. A correspondência ignora maiúsculas/minúsculas, acentos e pontuação. Até {{limit}} entradas.",
+      "organizationEmpty": "Nenhuma palavra bloqueada declarada para esta organização.",
+      "loading": "Carregando as palavras bloqueadas…",
+      "loadFailed": "Não foi possível carregar as palavras bloqueadas.",
+      "term": "Palavra, expressão, domínio ou endereço bloqueado",
+      "placeholder": "guest post, spam.example",
+      "add": "Adicionar palavra",
+      "removeLabel": "Remover {{term}}",
+      "limit": "Este formulário já tem {{limit}} palavras bloqueadas. Remova uma antes de adicionar outra.",
+      "organizationLimit": "Esta organização já tem {{limit}} palavras bloqueadas. Remova uma antes de adicionar outra.",
+      "refusals": {
+        "empty": "Informe pelo menos uma letra ou dígito.",
+        "tooLong": "Use no máximo {{max}} caracteres."
+      },
+      "problems": {
+        "notAdded": "Não foi possível adicionar a palavra bloqueada. Tente novamente.",
+        "notRemoved": "Não foi possível remover a palavra bloqueada. Tente novamente."
+      }
+    },
+    "destinations": {
+      "notSaved": "Não foi possível salvar a alteração. Tente novamente.",
+      "test": {
+        "send": "Enviar teste",
+        "sending": "Enviando teste…",
+        "delivered": "Mensagem de teste entregue",
+        "deliveredWithId": "$t(inbox.destinations.test.delivered), ID {{id}}.",
+        "retryableFailure": "A mensagem de teste falhou temporariamente: {{summary}}",
+        "permanentFailure": "A mensagem de teste falhou: {{summary}}",
+        "alreadyRunning": "Já existe um teste em andamento para este destino.",
+        "notSent": "Não foi possível enviar a mensagem de teste. Tente novamente.",
+        "limited": "Este destino já recebeu 3 testes neste minuto. Aguarde um minuto e tente novamente.",
+        "limitUnavailable": "O Rondyr não conseguiu verificar o limite de testes deste destino e não enviou nada. Tente novamente em um minuto."
+      },
+      "label": "Destinos do formulário {{name}}",
+      "loading": "Carregando os destinos…",
+      "loadFailed": "Não foi possível carregar os destinos.",
+      "empty": "Nenhum destino para este formulário.",
+      "new": "Novo destino",
+      "kinds": {
+        "webhook": "Webhook",
+        "email": "E-mail"
+      },
+      "settingsOf": "Configurações de {{name}}",
+      "active": "Enviar mensagens para {{name}}"
+    },
+    "webhooks": {
+      "description": "Cada mensagem aceita é enviada em uma requisição POST para estas URLs, assinada com o segredo do webhook.",
+      "previousSecret": "O segredo anterior também assina as requisições até {{date}}.",
+      "rotate": "Rotacionar segredo",
+      "secret": {
+        "title": "Segredo de assinatura",
+        "description": "Segredo de <code>{{url}}</code>. Ele não será exibido novamente. Copie-o agora para a configuração do receptor.",
+        "copy": "Copiar segredo",
+        "copied": "Segredo copiado",
+        "hide": "Ocultar"
+      },
+      "url": "URL do webhook",
+      "placeholder": "https://",
+      "add": "Adicionar webhook",
+      "notAdded": "Não foi possível adicionar o webhook. Tente novamente.",
+      "missingSecretsKey": "O Worker não tem RONDYR_SECRETS_KEY, então não consegue armazenar o segredo de um webhook ou conector.",
+      "refusals": {
+        "invalid-url": "Esta não é uma URL válida.",
+        "not-https": "A URL deve começar com https://.",
+        "credentials": "Remova o nome de usuário e a senha da URL.",
+        "custom-port": "Use a porta HTTPS padrão, sem número de porta.",
+        "local-hostname": "Este nome de host aponta para uma rede local.",
+        "reserved-address": "Este endereço IP é privado ou reservado.",
+        "worker-origin": "Um webhook não pode apontar para o próprio Rondyr."
+      }
+    },
+    "emails": {
+      "description": "Cada mensagem aceita é enviada em texto simples aos destinatários de cada destino, no idioma configurado para o destino.",
+      "recipients": "Destinatários, um por linha",
+      "language": "Idioma do e-mail",
+      "languageValue": "Idioma do e-mail: {{language}}",
+      "placeholder": "equipe@example.com",
+      "editRecipients": "Editar destinatários",
+      "add": "Adicionar destino",
+      "notAdded": "Não foi possível adicionar o destino de e-mail. Tente novamente.",
+      "missingProvider": "O envio de e-mails não está configurado neste Worker. Ele precisa de RESEND_API_KEY e RONDYR_EMAIL_FROM.",
+      "refusals": {
+        "no-recipients": "Informe pelo menos um endereço de e-mail.",
+        "too-many-recipients": "Um destino aceita no máximo {{max}} endereços.",
+        "invalid-address": "Um endereço não é válido. Informe apenas os endereços, como equipe@example.com, sem nome nem sinais de menor/maior.",
+        "duplicate-address": "Um endereço aparece duas vezes."
+      },
+      "customTemplates": {
+        "summary": "Assunto e corpo personalizados (opcional)",
+        "hint": "Deixe em branco para usar o formato padrão do Rondyr. Definir um corpo personalizado envia apenas texto simples. Variáveis permitidas: {{list}}.",
+        "subject": "Assunto personalizado",
+        "subjectPlaceholder": "Nova mensagem de {{formPlaceholder}}",
+        "body": "Corpo personalizado",
+        "bodyPlaceholder": "{{fieldsPlaceholder}}\n\nID de entrega: {{deliveryPlaceholder}}",
+        "reset": "Restaurar padrão",
+        "active": "Modelo personalizado configurado",
+        "fields": {
+          "subject": "O assunto",
+          "body": "O corpo"
+        },
+        "refusals": {
+          "empty": "{{field}} não pode ficar em branco.",
+          "too-long": "{{field}} deve ter no máximo {{max}} caracteres.",
+          "control-characters": "{{field}} contém caracteres de controle não suportados.",
+          "unclosed-placeholder": "{{field}} tem uma variável não fechada.",
+          "unknown-placeholder": "{{field}} usa uma variável desconhecida ou não permitida.",
+          "invalid-field-name": "{{field}} faz referência a um nome de campo inválido.",
+          "too-many-placeholders": "{{field}} usa mais de {{max}} variáveis."
+        }
+      },
+      "confirmationNote": "O Rondyr envia a cada novo endereço um link de confirmação, uma vez por organização. Mensagens e testes são enviados apenas a endereços confirmados.",
+      "statuses": {
+        "pending": "Aguardando confirmação",
+        "confirmed": "Confirmado"
+      },
+      "resendLabel": "Reenviar o e-mail de confirmação para {{address}}",
+      "resend": {
+        "action": "Enviar novamente",
+        "sent": "E-mail de confirmação enviado para {{address}}.",
+        "confirmed": "{{address}} já está confirmado. Atualize a página para ver.",
+        "limit": "{{address}} já recebeu 3 e-mails de confirmação hoje. Tente novamente amanhã.",
+        "noProvider": "Este servidor não envia e-mails, então a confirmação não pode ser enviada.",
+        "failed": "Não foi possível enviar o e-mail de confirmação para {{address}}. Tente novamente."
+      }
+    },
+    "connectors": {
+      "description": "Cada mensagem aceita também é enviada a estes serviços. Um envio que falhe é tentado novamente, e as entregas de uma mensagem mostram cada tentativa.",
+      "name": "Nome",
+      "nameHint": "Exibido nesta lista e nas entregas de uma mensagem. O nome do canal ou da tabela funciona bem.",
+      "optional": "{{label}} (opcional)",
+      "setting": "{{label}}: {{value}}",
+      "secretSaved": "{{label}}: salvo e nunca exibido novamente",
+      "secretAgain": "Digite cada segredo novamente. O Rondyr nunca exibe um segredo salvo.",
+      "edit": "Editar configurações",
+      "add": "Adicionar conector",
+      "notAdded": "Não foi possível adicionar o conector. Tente novamente.",
+      "refusals": {
+        "name": "Dê ao destino um nome de 1 a {{max}} caracteres.",
+        "missing": "Preencha o campo “{{field}}”.",
+        "invalid": "O campo “{{field}}” não é válido. Confira a instrução abaixo dele.",
+        "unknown": "Este conector não tem nenhuma configuração chamada “{{field}}”."
+      },
+      "types": {
+        "discord": {
+          "about": "Publica cada mensagem em um canal do Discord usando um webhook do canal. Um teste publica uma mensagem de teste lá.",
+          "fields": {
+            "webhookUrl": {
+              "label": "URL do webhook",
+              "hint": "No Discord, abra as configurações do canal, depois Integrações e Webhooks. Crie um webhook e copie sua URL."
+            }
+          }
+        },
+        "slack": {
+          "about": "Publica cada mensagem em um canal do Slack usando um webhook de entrada de um aplicativo Slack. Um teste publica uma mensagem de teste lá.",
+          "fields": {
+            "webhookUrl": {
+              "label": "URL do webhook",
+              "hint": "Nas configurações do seu aplicativo Slack, ative Incoming Webhooks, adicione um webhook ao canal e copie sua URL. Ela começa com https://hooks.slack.com/services/."
+            }
+          }
+        },
+        "airtable": {
+          "about": "Adiciona cada mensagem como uma linha em uma tabela do Airtable. A tabela precisa de uma coluna para cada campo do formulário, com o mesmo nome. Um teste adiciona uma linha vazia.",
+          "fields": {
+            "token": {
+              "label": "Token de acesso pessoal",
+              "hint": "Crie-o no Airtable Builder Hub, com o escopo data.records:write e acesso à base."
+            },
+            "baseId": {
+              "label": "ID da base",
+              "hint": "Começa com app e aparece na URL da base: airtable.com/appXXXXXXXXXXXXXX/…"
+            },
+            "table": {
+              "label": "Tabela",
+              "hint": "O nome da tabela ou o ID dela, que começa com tbl."
+            },
+            "idColumn": {
+              "label": "Coluna de ID",
+              "hint": "O nome de uma coluna de texto que recebe o ID de cada mensagem. Com ela, uma nova tentativa atualiza a linha já adicionada e nunca cria uma segunda. Escolha um nome que nenhum campo do formulário tenha: o ID substitui o valor de um campo com esse nome."
+            }
+          }
+        }
+      }
+    },
+    "members": {
+      "title": "Membros",
+      "description": "Um revisor lê a caixa de entrada e as entregas, e aceita ou arquiva mensagens. Um administrador também gerencia formulários, destinos, membros e configurações.",
+      "you": "(você)",
+      "roleOf": "Função de {{name}}",
+      "roles": {
+        "reviewer": "Revisor",
+        "admin": "Administrador"
+      },
+      "remove": "Remover",
+      "removeLabel": "Remover {{name}}",
+      "removing": "Removendo…",
+      "confirmTitle": "Remover este membro?",
+      "confirmDescription": "{{name}} ({{email}}) perde imediatamente o acesso a esta organização. A conta continua existindo, e um administrador pode convidá-la novamente.",
+      "confirmTokens_one": "Isso também revoga o token de API criado por este membro. Qualquer integração que o utilize, como um site, deixará de ler a caixa de entrada.",
+      "confirmTokens_many": "Isso também revoga os {{count}} tokens de API criados por este membro. Qualquer integração que utilize um deles, como um site, deixará de ler a caixa de entrada.",
+      "confirmTokens_other": "Isso também revoga os {{count}} tokens de API criados por este membro. Qualquer integração que utilize um deles, como um site, deixará de ler a caixa de entrada.",
+      "confirm": "Remover membro",
+      "stepDownTitle": "Deixar de ser administrador?",
+      "stepDownDescription": "Você continuará lendo e revisando mensagens, mas não gerenciará mais formulários, destinos, membros nem configurações. Apenas outro administrador poderá torná-lo administrador novamente.",
+      "stepDown": "Tornar-se revisor",
+      "steppingDown": "Alterando sua função…",
+      "inviteTitle": "Convidar alguém",
+      "inviteDescription": "O link de convite funciona uma vez, por 7 dias. O Rondyr o envia por e-mail quando este servidor envia e-mails, e você pode copiá-lo em qualquer caso.",
+      "email": "Endereço de e-mail",
+      "role": "Função",
+      "rolesHint": "Revisores leem mensagens e decidem sobre elas. Administradores podem fazer tudo, incluindo convidar e remover membros.",
+      "invite": "Convidar",
+      "inviting": "Convidando…",
+      "copyLink": "Copiar link",
+      "hideLink": "Ocultar link",
+      "copied": "Copiado",
+      "copyFailed": "Não foi possível copiar o link. Selecione-o e copie manualmente.",
+      "emails": {
+        "sent": "Convite enviado por e-mail para {{email}}. O link abaixo é exibido somente agora.",
+        "no-provider": "Este servidor não envia e-mails. Copie este link e envie para {{email}}: ele é exibido somente agora.",
+        "limit-reached": "{{email}} já recebeu 3 e-mails de convite nas últimas 24 horas. Copie este link e envie você mesmo: ele é exibido somente agora.",
+        "failed": "Não foi possível enviar o e-mail para {{email}}. Copie este link e envie você mesmo: ele é exibido somente agora."
+      },
+      "pending": "Convites pendentes",
+      "noInvitations": "Nenhum convite pendente.",
+      "expires": "válido até {{date}}",
+      "expired": "Expirado",
+      "cancelInvitation": "Cancelar",
+      "cancelLabel": "Cancelar o convite de {{email}}",
+      "loadFailed": "Não foi possível carregar os membros.",
+      "retry": "Tentar novamente",
+      "problems": {
+        "lastAdmin": "Uma organização precisa manter pelo menos um administrador. Torne outro membro administrador primeiro.",
+        "changeFailed": "Não foi possível alterar a função. Tente novamente.",
+        "removeFailed": "Não foi possível remover o membro. Tente novamente.",
+        "cancelFailed": "Não foi possível cancelar o convite. Tente novamente.",
+        "alreadyMember": "Este endereço já pertence a um membro.",
+        "limit": "Esta organização tem 20 convites pendentes. Cancele um antes de convidar outra pessoa.",
+        "inviteFailed": "Não foi possível criar o convite. Verifique o endereço e tente novamente."
+      }
+    },
+    "retention": {
+      "title": "Tempo de retenção das mensagens",
+      "description": "Uma vez por hora, o Rondyr exclui as mensagens mais antigas do que estes prazos, contados a partir da recepção. Deixe um campo vazio para manter as mensagens sem limite. Mensagens excluídas não podem ser recuperadas pelo painel.",
+      "accepted": "Mensagens aceitas, em dias",
+      "quarantine": "Mensagens para revisar e arquivadas, em dias",
+      "hint": "De 1 a {{maximum}} dias, ou vazio para mantê-las.",
+      "unlimited": "Sem limite",
+      "saving": "Salvando…",
+      "loadFailed": "Não foi possível carregar os prazos de retenção.",
+      "retry": "Tentar novamente",
+      "outcomes": {
+        "saved": "Prazos de retenção salvos.",
+        "invalid": "Informe um número inteiro de dias de 1 a 3.650, ou deixe o campo vazio.",
+        "failed": "Não foi possível salvar os prazos de retenção. Tente novamente."
+      }
+    }
+  },
+  "invitation": {
+    "loading": "Carregando o convite…",
+    "invalidTitle": "Convite indisponível",
+    "invalid": "Este link de convite expirou, foi cancelado ou já foi usado. Peça um novo a um administrador da organização.",
+    "openDashboard": "Abrir o painel",
+    "loadFailed": "Não foi possível carregar o convite.",
+    "retry": "Tentar novamente",
+    "title": "Entrar em {{organization}}",
+    "as": {
+      "reviewer": "Você recebeu um convite como revisor, com o endereço {{email}}.",
+      "admin": "Você recebeu um convite como administrador, com o endereço {{email}}."
+    },
+    "email": "Endereço de e-mail",
+    "name": "Seu nome",
+    "createAndJoin": "Criar conta com uma chave de acesso",
+    "join": "Entrar na organização",
+    "joining": "Entrando…",
+    "signInFirst": "Uma conta já usa {{email}}. Entre com ela para aceitar.",
+    "otherAccount": "Você entrou como {{signedIn}}. Saia e abra o link novamente para aceitar como {{invited}}.",
+    "problems": {
+      "invalid": "Este link de convite expirou, foi cancelado ou já foi usado.",
+      "otherAccount": "Este convite é para outro endereço diferente daquele com o qual você entrou.",
+      "signInRequired": "Uma conta já usa este endereço. Entre com ela para aceitar.",
+      "rejected": "Verifique seu nome e tente registrar sua chave de acesso novamente.",
+      "cancelled": "A solicitação de chave de acesso foi cancelada. Nenhuma conta foi criada.",
+      "unsupported": "Este navegador não oferece suporte a chaves de acesso.",
+      "failed": "Não foi possível aceitar o convite. Tente novamente."
+    }
+  },
+  "recipientConfirmation": {
+    "title": "Confirme seu endereço de e-mail",
+    "description": "Confirme que este endereço pode receber as mensagens de um formulário de site gerenciado pelo Rondyr. Se você não quiser recebê-las, feche esta página: nada será enviado para você.",
+    "confirm": "Confirmar meu endereço",
+    "confirming": "Confirmando…",
+    "failed": "Não foi possível confirmar o endereço. Tente novamente.",
+    "confirmed": {
+      "title": "Endereço confirmado",
+      "body": "Este endereço agora recebe as mensagens enviadas pelo Rondyr. Você pode fechar esta página."
+    },
+    "invalid": {
+      "title": "Link indisponível",
+      "body": "Este link de confirmação expirou ou já foi usado. Peça para quem adicionou seu endereço enviar um novo."
+    }
+  }
+}

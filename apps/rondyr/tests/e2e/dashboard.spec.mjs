@@ -147,6 +147,13 @@ function accountMenu(page) {
   });
 }
 
+/** Open the account menu, open its language submenu, and pick a language. */
+async function switchLanguage(page, label) {
+  await accountMenu(page).click();
+  await page.getByRole("menuitem", { name: t("authentication.account.language") }).click();
+  await page.getByRole("menuitemradio", { name: label, exact: true }).click();
+}
+
 /** The link of a folder in the navigation, which is the sidebar or the drawer. */
 function folderLink(navigation, folder) {
   return (
@@ -204,8 +211,7 @@ test("add a domain and remove it after reopening the settings in French", async 
   await hostname.press("Enter");
   await expect(page.getByText(domain, { exact: true })).toBeVisible();
 
-  await accountMenu(page).click();
-  await page.getByRole("menuitemradio", { name: t("languages.fr") }).click();
+  await switchLanguage(page, t("languages.fr"));
   await page.reload();
   await reopenSettings(page, frenchT("inbox.sections.domains"), frenchT);
   await page
@@ -221,9 +227,7 @@ test.describe("on a deployment with OpenAI Decisions as the second model", () =>
     dashboard: page,
   }) => {
     await createOrganization(page);
-    await accountMenu(page).click();
-    await page.getByRole("menuitemradio", { name: t("languages.fr") }).click();
-    await page.keyboard.press("Escape");
+    await switchLanguage(page, t("languages.fr"));
     const policy = frenchT("inbox.sections.classification");
     await openSettings(page, policy, frenchT);
     const mode = page.getByRole("combobox", { name: frenchT("inbox.policy.thresholdMode") });
@@ -1056,10 +1060,7 @@ test("keep the language chosen in the account menu after a reload", async ({ das
     name: frenchT("inbox.navigation.settings"),
     exact: true,
   });
-  await accountMenu(page).click();
-  await page.getByRole("menuitemradio", { name: t("languages.fr") }).click();
-  // The menu stays open after a choice and hides the page from the accessibility tree.
-  await page.keyboard.press("Escape");
+  await switchLanguage(page, t("languages.fr"));
   await expect(frenchSettings).toBeVisible();
 
   await page.reload();
@@ -2199,9 +2200,7 @@ test("customize an email destination template, enable and test form auto-reply, 
 
   // 5. Switch to French and verify French translations on quotas, form auto-reply, and delivery history.
   await leaveSettings(page);
-  await accountMenu(page).click();
-  await page.getByRole("menuitemradio", { name: t("languages.fr"), exact: true }).click();
-  await page.keyboard.press("Escape");
+  await switchLanguage(page, t("languages.fr"));
   await openSettings(page, frenchT("inbox.sections.quotas"), frenchT);
   await expect(
     page.getByRole("spinbutton", { name: frenchT("inbox.quotas.autoReplies") }),

@@ -5,7 +5,17 @@ import { Schema } from "effect";
  * Adding a language here makes TypeScript require its domain copy, formatter locale,
  * and dashboard lazy loader, and makes the EmDash plugin contract test require parity.
  */
-export const supportedLanguages = ["en", "fr"] as const;
+export const supportedLanguages = [
+  "en",
+  "fr",
+  "de",
+  "es",
+  "it",
+  "nl",
+  "pt-BR",
+  "pl",
+  "ja",
+] as const;
 
 export const Language = Schema.Literals(supportedLanguages);
 
@@ -18,6 +28,13 @@ export const defaultLanguage: Language = "en";
 export const intlLocales = {
   en: "en-GB",
   fr: "fr-FR",
+  de: "de-DE",
+  es: "es-ES",
+  it: "it-IT",
+  nl: "nl-NL",
+  "pt-BR": "pt-BR",
+  pl: "pl-PL",
+  ja: "ja-JP",
 } as const satisfies Record<Language, string>;
 
 /**
