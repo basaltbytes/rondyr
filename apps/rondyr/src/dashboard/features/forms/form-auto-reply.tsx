@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { cn } from "cn";
 import { Option, Result } from "effect";
 import { useActionState, useId, useState } from "react";
 import type { FormEvent } from "react";
@@ -16,7 +17,6 @@ import {
 import { CardFormSkeleton } from "~/components/page-pending";
 import { ReadFailure } from "~/components/read-failure";
 import { FormProblem, SelectField, TextAreaField, TextField } from "~/components/text-field";
-import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { Switch } from "~/components/ui/switch";
 import {
@@ -55,6 +55,7 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
   const { t } = useTranslation();
   const dashboardLanguage = useLanguage();
   const switchId = useId();
+  const panelId = useId();
 
   function templateErrorText(field: TemplateField, reason: TemplateRefusalReason) {
     const fieldLabel = t(`inbox.emails.customTemplates.fields.${field}`);
@@ -66,9 +67,11 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
           : maxBodyTemplateLength;
     return t(`inbox.emails.customTemplates.refusals.${reason}`, { field: fieldLabel, max });
   }
+
   const [draft, setDraft] = useState<AutoReplyDraft>(() =>
     initialAutoReplyDraft(saved, dashboardLanguage),
   );
+  const [editingPaused, setEditingPaused] = useState(false);
   const [saveState, setSaveState] = useState<"idle" | "saved">("idle");
   const [failure, setFailure] = useState<SaveFailure | null>(null);
   const { mutateAsync: saveSettings, isPending: saving } = useMutation(
@@ -91,7 +94,9 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
     }
   }, null);
 
+  const expanded = draft.active || editingPaused;
   const preview = previewAutoReplyDraft(draft, form.name);
+  const trimmedReplyTo = draft.replyTo.trim();
 
   function explainFailure(problem: SaveFailure): string {
     if (problem === "unexplained") return t("inbox.forms.autoReply.notSaved");
@@ -126,6 +131,50 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
     }
   }
 
+  async function handleToggle(active: boolean) {
+    setFailure(null);
+    setSaveState("idle");
+
+    // Brand-new configuration: flipping the switch reveals or collapses the draft without saving yet.
+    if (saved === null) {
+      setDraft((current) =>
+        active ? { ...current, active: true } : initialAutoReplyDraft(null, dashboardLanguage),
+      );
+      return;
+    }
+
+    // While already editing a paused draft, keep the toggle as part of the pending form submission.
+    if (editingPaused) {
+      setDraft((current) => ({ ...current, active }));
+      if (active) setEditingPaused(false);
+      return;
+    }
+
+    // For a saved auto-reply, flipping the switch persists on/off immediately.
+    try {
+      const updated = await saveSettings({
+        active,
+        emailField: saved.emailField,
+        replyTo: saved.replyTo,
+        language: saved.language,
+        subjectTemplate: saved.subjectTemplate,
+        bodyTemplate: saved.bodyTemplate,
+      });
+      setDraft(initialAutoReplyDraft(updated, updated.language));
+      setEditingPaused(false);
+      setSaveState("saved");
+    } catch (cause) {
+      setFailure(Option.getOrElse(autoReplyRefusalOf(cause), (): SaveFailure => "unexplained"));
+    }
+  }
+
+  function handleCancel() {
+    setFailure(null);
+    setSaveState("idle");
+    setEditingPaused(false);
+    setDraft(initialAutoReplyDraft(saved, dashboardLanguage));
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFailure(null);
@@ -133,6 +182,7 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
     try {
       const updated = await saveSettings(toSaveAutoReply(draft));
       setDraft(initialAutoReplyDraft(updated, updated.language));
+      setEditingPaused(false);
       setSaveState("saved");
     } catch (cause) {
       setFailure(Option.getOrElse(autoReplyRefusalOf(cause), (): SaveFailure => "unexplained"));
@@ -140,175 +190,231 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
   }
 
   return (
-    <div className="grid gap-4 rounded-md bg-muted p-4">
-      <form onSubmit={(event) => void handleSubmit(event)} className="grid gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <label htmlFor={switchId} className="flex items-center gap-2.5 text-sm font-medium">
-            <Switch
-              id={switchId}
-              checked={draft.active}
-              disabled={saving}
-              aria-label={t("inbox.forms.autoReply.active")}
-              onCheckedChange={(active) => {
-                setDraft((current) => ({ ...current, active }));
-                setSaveState("idle");
-              }}
-            />
-            <span>{t("inbox.forms.autoReply.active")}</span>
-          </label>
-          <Badge variant={draft.active ? "success" : "neutral"}>
-            {draft.active ? t("inbox.forms.autoReply.on") : t("inbox.forms.autoReply.off")}
-          </Badge>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2">
-          <TextField
-            label={t("inbox.forms.autoReply.emailField")}
-            hint={t("inbox.forms.autoReply.emailFieldHint")}
-            name="emailField"
-            maxLength={100}
-            value={draft.emailField}
-            onChange={(event) => {
-              const emailField = event.currentTarget.value;
-              setDraft((current) => ({ ...current, emailField }));
-              setSaveState("idle");
-            }}
-            autoComplete="off"
-            spellCheck={false}
-            required
-          />
-          <TextField
-            label={t("inbox.forms.autoReply.replyTo")}
-            hint={t("inbox.forms.autoReply.replyToHint")}
-            name="replyTo"
-            type="email"
-            maxLength={254}
-            placeholder={t("inbox.forms.autoReply.replyToPlaceholder")}
-            value={draft.replyTo}
-            onChange={(event) => {
-              const replyTo = event.currentTarget.value;
-              setDraft((current) => ({ ...current, replyTo }));
-              setSaveState("idle");
-            }}
-            autoComplete="off"
-            spellCheck={false}
-          />
-        </div>
-
-        <SelectField
-          label={t("inbox.forms.autoReply.language")}
-          className="max-w-xs"
-          name="autoReplyLanguage"
-          value={draft.language}
-          onChange={(event) => {
-            const next = event.currentTarget.value;
-            if (isAutoReplyLanguage(next)) {
-              setDraft((current) => withAutoReplyLanguage(current, next));
-              setSaveState("idle");
-            }
-          }}
+    <div className="rounded-md bg-muted">
+      <div className="flex min-h-12 flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+        <label
+          htmlFor={switchId}
+          className="flex cursor-pointer items-center gap-2.5 text-sm font-medium select-none"
         >
-          {autoReplyLanguages.map((language) => (
-            <option key={language} value={language}>
-              {t(`languages.${language}`)}
-            </option>
-          ))}
-        </SelectField>
+          <Switch
+            id={switchId}
+            checked={draft.active}
+            disabled={saving}
+            aria-label={t("inbox.forms.autoReply.active")}
+            aria-controls={panelId}
+            aria-expanded={expanded}
+            onCheckedChange={(active) => void handleToggle(active)}
+          />
+          <span className={cn(!draft.active && "text-muted-foreground")}>
+            {t("inbox.forms.autoReply.active")}
+          </span>
+        </label>
 
-        <TextField
-          label={t("inbox.forms.autoReply.subject")}
-          name="autoReplySubject"
-          maxLength={maxSubjectTemplateLength}
-          value={draft.subjectTemplate}
-          onChange={(event) => {
-            const subjectTemplate = event.currentTarget.value;
-            setDraft((current) => ({ ...current, subjectTemplate }));
-            setSaveState("idle");
-          }}
-          autoComplete="off"
-          required
-        />
-
-        <TextAreaField
-          label={t("inbox.forms.autoReply.body")}
-          hint={t("inbox.forms.autoReply.placeholders", {
-            list: autoReplyPlaceholders.join(", "),
-          })}
-          name="autoReplyBody"
-          rows={6}
-          maxLength={maxBodyTemplateLength}
-          value={draft.bodyTemplate}
-          onChange={(event) => {
-            const bodyTemplate = event.currentTarget.value;
-            setDraft((current) => ({ ...current, bodyTemplate }));
-            setSaveState("idle");
-          }}
-          autoComplete="off"
-          required
-        />
-
-        <section
-          aria-label={t("inbox.forms.autoReply.previewLabel")}
-          className="grid gap-2 rounded-md border border-border bg-background px-3.5 py-3 text-xs"
-        >
-          <h3 className="font-medium text-muted-foreground">
-            {t("inbox.forms.autoReply.preview")}
-          </h3>
-          <div className="grid gap-1">
-            <span className="font-medium text-muted-foreground">
-              {t("inbox.forms.autoReply.previewSubject")}
-            </span>
-            {Result.isSuccess(preview.subject) ? (
-              <p className="font-medium wrap-anywhere text-foreground">{preview.subject.success}</p>
-            ) : (
-              <p className="text-destructive">
-                {templateErrorText("subject", preview.subject.failure)}
-              </p>
-            )}
-          </div>
-          <div className="grid gap-1">
-            <span className="font-medium text-muted-foreground">
-              {t("inbox.forms.autoReply.previewBody")}
-            </span>
-            {Result.isSuccess(preview.body) ? (
-              <pre className="font-sans text-xs wrap-anywhere whitespace-pre-wrap text-foreground">
-                {preview.body.success}
-              </pre>
-            ) : (
-              <p className="text-destructive">{templateErrorText("body", preview.body.failure)}</p>
-            )}
-          </div>
-        </section>
-
-        <FormProblem>{failure === null ? null : explainFailure(failure)}</FormProblem>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit" variant="default" disabled={saving}>
-            {saving ? t("inbox.forms.autoReply.saving") : t("inbox.forms.autoReply.save")}
-          </Button>
-          <output className="text-sm text-muted-foreground">
-            {saveState === "saved" && !saving ? t("inbox.forms.autoReply.saved") : null}
-          </output>
-        </div>
-      </form>
-
-      {saved !== null && (
-        <div className="grid gap-2 border-t border-border pt-3">
-          <p className="text-xs text-pretty text-muted-foreground">
-            {t("inbox.forms.autoReply.testHint")}
-          </p>
-          <form action={sendTest} className="flex flex-wrap items-center gap-3">
-            <Button type="submit" size="sm" disabled={testing || saving}>
-              {testing ? t("inbox.forms.autoReply.testing") : t("inbox.forms.autoReply.test")}
-            </Button>
-            {testOutcome !== null && (
-              <output className="text-sm wrap-anywhere text-muted-foreground">
-                {describeTest(testOutcome)}
+        {!expanded && (
+          <div className="flex items-center gap-3">
+            {saveState === "saved" && !saving && (
+              <output className="text-xs text-muted-foreground">
+                {t("inbox.forms.autoReply.saved")}
               </output>
             )}
-          </form>
+            {saved !== null && (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                disabled={saving}
+                onClick={() => {
+                  setFailure(null);
+                  setSaveState("idle");
+                  setEditingPaused(true);
+                }}
+              >
+                {t("inbox.forms.autoReply.edit")}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {!expanded && failure !== null && (
+        <div className="px-4 pb-3">
+          <FormProblem>{explainFailure(failure)}</FormProblem>
         </div>
       )}
+
+      <div
+        id={panelId}
+        aria-hidden={!expanded}
+        inert={!expanded}
+        className={cn(
+          "disclosure-panel",
+          expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="overflow-hidden">
+          <div className="grid gap-4 border-t border-border/60 px-4 pt-4 pb-4">
+            <form onSubmit={(event) => void handleSubmit(event)} className="grid gap-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <TextField
+                  label={t("inbox.forms.autoReply.emailField")}
+                  hint={t("inbox.forms.autoReply.emailFieldHint")}
+                  name="emailField"
+                  maxLength={100}
+                  value={draft.emailField}
+                  onChange={(event) => {
+                    const emailField = event.currentTarget.value;
+                    setDraft((current) => ({ ...current, emailField }));
+                    setSaveState("idle");
+                  }}
+                  autoComplete="off"
+                  spellCheck={false}
+                  required
+                />
+                <TextField
+                  label={t("inbox.forms.autoReply.replyTo")}
+                  hint={t("inbox.forms.autoReply.replyToHint")}
+                  name="replyTo"
+                  type="email"
+                  maxLength={254}
+                  placeholder={t("inbox.forms.autoReply.replyToPlaceholder")}
+                  value={draft.replyTo}
+                  onChange={(event) => {
+                    const replyTo = event.currentTarget.value;
+                    setDraft((current) => ({ ...current, replyTo }));
+                    setSaveState("idle");
+                  }}
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_11rem]">
+                <TextField
+                  label={t("inbox.forms.autoReply.subject")}
+                  name="autoReplySubject"
+                  maxLength={maxSubjectTemplateLength}
+                  value={draft.subjectTemplate}
+                  onChange={(event) => {
+                    const subjectTemplate = event.currentTarget.value;
+                    setDraft((current) => ({ ...current, subjectTemplate }));
+                    setSaveState("idle");
+                  }}
+                  autoComplete="off"
+                  required
+                />
+                <SelectField
+                  label={t("inbox.forms.autoReply.language")}
+                  name="autoReplyLanguage"
+                  value={draft.language}
+                  onChange={(event) => {
+                    const next = event.currentTarget.value;
+                    if (isAutoReplyLanguage(next)) {
+                      setDraft((current) => withAutoReplyLanguage(current, next));
+                      setSaveState("idle");
+                    }
+                  }}
+                >
+                  {autoReplyLanguages.map((language) => (
+                    <option key={language} value={language}>
+                      {t(`languages.${language}`)}
+                    </option>
+                  ))}
+                </SelectField>
+              </div>
+
+              <TextAreaField
+                label={t("inbox.forms.autoReply.body")}
+                hint={t("inbox.forms.autoReply.placeholders", {
+                  list: autoReplyPlaceholders.join(", "),
+                })}
+                name="autoReplyBody"
+                rows={5}
+                maxLength={maxBodyTemplateLength}
+                value={draft.bodyTemplate}
+                onChange={(event) => {
+                  const bodyTemplate = event.currentTarget.value;
+                  setDraft((current) => ({ ...current, bodyTemplate }));
+                  setSaveState("idle");
+                }}
+                autoComplete="off"
+                required
+              />
+
+              <section
+                aria-label={t("inbox.forms.autoReply.previewLabel")}
+                className="grid gap-1.5"
+              >
+                <h3 className="text-xs font-medium text-muted-foreground">
+                  {t("inbox.forms.autoReply.preview")}
+                </h3>
+                <div className="overflow-hidden rounded-md border border-border/70 bg-background">
+                  <div className="grid gap-0.5 border-b border-border/60 px-3.5 py-2.5">
+                    {Result.isSuccess(preview.subject) ? (
+                      <p className="text-sm font-medium wrap-anywhere text-foreground">
+                        {preview.subject.success}
+                      </p>
+                    ) : (
+                      <p className="text-xs text-destructive">
+                        {templateErrorText("subject", preview.subject.failure)}
+                      </p>
+                    )}
+                    {trimmedReplyTo !== "" && (
+                      <p className="text-xs wrap-anywhere text-muted-foreground">
+                        {t("inbox.forms.autoReply.previewReplyTo", { address: trimmedReplyTo })}
+                      </p>
+                    )}
+                  </div>
+                  <div className="px-3.5 py-3">
+                    {Result.isSuccess(preview.body) ? (
+                      <pre className="font-sans text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap text-foreground/90">
+                        {preview.body.success}
+                      </pre>
+                    ) : (
+                      <p className="text-xs text-destructive">
+                        {templateErrorText("body", preview.body.failure)}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </section>
+
+              <FormProblem>{failure === null ? null : explainFailure(failure)}</FormProblem>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="submit" variant="default" disabled={saving}>
+                  {saving ? t("inbox.forms.autoReply.saving") : t("inbox.forms.autoReply.save")}
+                </Button>
+                {(saved === null || editingPaused) && (
+                  <Button type="button" variant="ghost" disabled={saving} onClick={handleCancel}>
+                    {t("common.cancel")}
+                  </Button>
+                )}
+                <output className="text-sm text-muted-foreground">
+                  {saveState === "saved" && !saving ? t("inbox.forms.autoReply.saved") : null}
+                </output>
+              </div>
+            </form>
+
+            {saved !== null && (
+              <div className="grid gap-2 border-t border-border/60 pt-3">
+                <form action={sendTest} className="flex flex-wrap items-center gap-3">
+                  <Button type="submit" size="sm" disabled={testing || saving}>
+                    {testing ? t("inbox.forms.autoReply.testing") : t("inbox.forms.autoReply.test")}
+                  </Button>
+                  {testOutcome !== null && (
+                    <output className="text-sm wrap-anywhere text-muted-foreground">
+                      {describeTest(testOutcome)}
+                    </output>
+                  )}
+                </form>
+                <p className="text-xs text-pretty text-muted-foreground">
+                  {t("inbox.forms.autoReply.testHint")}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

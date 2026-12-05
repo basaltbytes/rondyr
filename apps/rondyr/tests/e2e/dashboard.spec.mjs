@@ -2079,6 +2079,10 @@ test("customize an email destination template, enable and test form auto-reply, 
     name: t("inbox.forms.autoReply.label", { name: formName }),
     exact: true,
   });
+  // While auto-reply is off, the configuration form stays hidden behind the toggle row.
+  await expect(
+    autoReply.getByRole("textbox", { name: t("inbox.forms.autoReply.subject") }),
+  ).toHaveCount(0);
   await autoReply
     .getByRole("switch", { name: t("inbox.forms.autoReply.active"), exact: true })
     .click();
