@@ -1,5 +1,27 @@
 # rondyr
 
+## 0.3.0
+
+### Minor Changes
+
+- [#150](https://github.com/basaltbytes/rondyr/pull/150) [`c1a0738`](https://github.com/basaltbytes/rondyr/commit/c1a073817c06e80274b13e8bf1eb55ae7ee5d534) Thanks [@PhilDL](https://github.com/PhilDL)! - Add German (`de`), Spanish (`es`), Italian (`it`), Dutch (`nl`), Brazilian Portuguese (`pt-BR`), Polish (`pl`), and Japanese (`ja`) translations across the dashboard, emails, visitor confirmation page, and EmDash plugin, and move the dashboard account language selector into a submenu.
+
+- [#143](https://github.com/basaltbytes/rondyr/pull/143) [`d1c8cd9`](https://github.com/basaltbytes/rondyr/commit/d1c8cd98f9bf2af8555306d5b058171d4cef0fa5) Thanks [@PhilDL](https://github.com/PhilDL)! - Add per-form respondent auto-replies with loop guards, RFC 3834 headers, and daily quotas, add custom plain-text subject and body templates for admin email destinations, and prevent duplicate auto-replies on EmDash sites via the webhook `autoReplyScheduled` signal.
+
+- [#140](https://github.com/basaltbytes/rondyr/pull/140) [`82f327f`](https://github.com/basaltbytes/rondyr/commit/82f327f80e568a9d15bfb22988f53784dd98ae4a) Thanks [@PhilDL](https://github.com/PhilDL)! - Show which messages are unread, and act on several messages at once. A message is unread until a member opens it; the list marks it with a dot and dims the messages already read, for the whole organization. A message can be marked unread again from the reader, from its row or from a selection. The checkbox of a row, or Shift and a click for a range, selects messages: the selection can be accepted, archived, marked read or unread, and deleted after a confirmation. The inbox API returns `read` on every message. The deployment applies one D1 migration, which adds a column to the messages and rebuilds no table; every existing message starts unread.
+
+- [#129](https://github.com/basaltbytes/rondyr/pull/129) [`a9c9e2d`](https://github.com/basaltbytes/rondyr/commit/a9c9e2dc630ca3be2206e75ead563b800a3396c8) Thanks [@PhilDL](https://github.com/PhilDL)! - Replace password authentication and `better-auth` with passwordless Passkeys (`@oslojs/webauthn` + Web Crypto), conditional Email OTP sign-in, `RONDYR_RECOVERY_TOKEN` recovery and custom-domain migration, and an Account Security passkey manager, enabling one-click test-drives on Cloudflare Workers Free within the 10 ms CPU limit.
+  
+  **Upgrading an existing instance:** this release deletes the stored passwords, and everyone signs in again. With an email provider configured, sign in with an email code and add a passkey in **Account → Security**. Without one, set the `RONDYR_RECOVERY_TOKEN` secret (at least 32 characters), use **Recover access** on `/sign-in` for each account, then delete the secret. See "Update from a version that signed in with passwords" in `docs/deployment.md`.
+
+### Patch Changes
+
+- [#137](https://github.com/basaltbytes/rondyr/pull/137) [`2a50edf`](https://github.com/basaltbytes/rondyr/commit/2a50edf8b245e16dd9e0e88fb3788e1f0e34c230) Thanks [@PhilDL](https://github.com/PhilDL)! - Tidy the page of a form: the name and the description have more room when they are edited in place, the blocked words are a setting next to the honeypot field and Turnstile, the allowed origins come before the destinations, and every multi-line field has less round corners.
+
+- [#132](https://github.com/basaltbytes/rondyr/pull/132) [`fde9769`](https://github.com/basaltbytes/rondyr/commit/fde976977977a96f777b5d92da80d8ff27bf0340) Thanks [@PhilDL](https://github.com/PhilDL)! - Send multipart HTML and plain-text transactional emails (Email OTP sign-in codes, team invitations, recipient confirmations, form deliveries, and test messages) in English and French using a shared Rondyr email layout.
+
+- [#142](https://github.com/basaltbytes/rondyr/pull/142) [`cca7392`](https://github.com/basaltbytes/rondyr/commit/cca7392ac83fe262ade7d34d4a4af20eb6f4c005) Thanks [@PhilDL](https://github.com/PhilDL)! - Batch bulk review and deletion requests on the Worker (`POST /submission-reviews` and `POST /submission-deletions`), automatically load the next page when a decision or deletion empties all loaded pages while more messages remain, drop stale cached destination folders (such as Archived or Accepted) after moving messages so they appear without refreshing, and stop the unread indicator dot from blocking clicks on a row's selection checkbox.
+
 ## 0.2.0
 
 ### Minor Changes
