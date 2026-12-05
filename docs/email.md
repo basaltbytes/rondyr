@@ -105,13 +105,13 @@ Custom templates use single-pass `{{token}}` substitution with no conditionals, 
 
 ## Respondent auto-replies
 
-Configure a per-form respondent auto-reply on the form's page under **Respondent auto-reply**. Rondyr sends the auto-reply only after a submission is accepted (either automatically or when approved from **To review**). Quarantined and archived messages never trigger an auto-reply.
+Configure a per-form respondent auto-reply on the form's page under **Respondent auto-reply**. Toggle **Send an auto-reply to accepted messages** on to open the template editor and live preview. Rondyr sends the auto-reply only after a submission is accepted (either automatically or when approved from **To review**). Quarantined and archived messages never trigger an auto-reply.
 
 - **Visitor email field:** defaults to `email` and can be changed to another field name (for example `courriel`). If the field is missing, blank, or not a valid bare email address, Rondyr skips scheduling the auto-reply instead of recording a failed delivery.
 - **Plain text and placeholders:** auto-replies always go out as plain text (`text/plain`) with no HTML part. Both subject (max 200 characters) and body (max 4,000 characters) are required and accept only `{{form.name}}`, `{{submission.received_at}}`, and `{{submission.id}}`. Visitor form fields (`{{field.*}}`, `{{submission.fields}}`) and `{{delivery.id}}` are disallowed to prevent backscatter spam and phishing reflection.
 - **Optional `Reply-To`:** set a bare email address if you want visitor replies routed to your support inbox. `Reply-To` cannot match `RONDYR_EMAIL_FROM`. Leave it blank to omit the `Reply-To` header.
 - **Test sends:** select **Send a test** to render the saved auto-reply with sample values and send one clearly labeled test email to your own signed-in account email address (up to 3 tests per minute).
-- **Turning off auto-replies:** disabling the toggle stops future auto-replies while keeping past auto-reply delivery records visible in **Deliveries**.
+- **Turning off auto-replies:** toggling the switch off pauses future auto-replies and collapses the editor while preserving your saved settings (available via **Edit**) and past auto-reply delivery records in **Deliveries**.
 
 ### Headers, loop protection, and daily quotas
 

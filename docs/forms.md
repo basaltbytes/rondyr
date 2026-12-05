@@ -6,7 +6,7 @@ Create a form in the dashboard, copy its submission address, and point your site
 
 In the sidebar of the dashboard, **Forms** lists the forms of your organization. If you already created a form during initial setup, select it; otherwise select **+** next to **Forms**, pick an emoji, give the form a name, and describe your business so the spam filter knows what messages belong there. The emoji shows next to the form's name in the sidebar and, once you have several forms, on each message, so you can tell which form a message came from.
 
-A form has one page, with its name and its settings at the top, then its **Destinations** and its **Allowed origins**. The name, the business description, the redirect URL and the honeypot field name save when you leave the field or press Enter.
+A form has one page, with its name and its settings at the top, then its **Allowed origins**, its **Destinations**, and its **Respondent auto-reply**. The name, the business description, the redirect URL and the honeypot field name save when you leave the field or press Enter.
 
 ![Page of the Contact form showing its emoji and name, the submission address with its copy button, the status, the redirect URL, the honeypot field name and the blocked words](./screenshots/forms.webp)
 
@@ -34,7 +34,7 @@ Paste the copied URL into the `action` attribute of any standard HTML form:
 </form>
 ```
 
-You can choose any field names you like. Naming the visitor's address field `email` has two handy effects: Rondyr uses it as the `Reply-To` address on notification emails, and uses it to detect repeated spam from the same sender.
+You can choose any field names you like. Naming the visitor's address field `email` has three handy effects: Rondyr uses it as the `Reply-To` address on notification emails, reads it by default for [respondent auto-replies](./email.md#respondent-auto-replies), and uses it to detect repeated spam from the same sender.
 
 Send a test message from your page. Within a few seconds, it shows up in **Accepted** or **To review** in the dashboard. Next, set up [email](./email.md), [webhooks](./webhooks.md) or a [connector](./connectors.md) to Discord, Slack or Airtable, so accepted messages reach your team automatically, and add basic [spam protection](./spam-protection.md).
 

@@ -24,7 +24,7 @@ Open **To review** to check messages the spam filter or intake checks set aside.
 
 Open a message and choose an action:
 
-- **Accept and send** (or **Accept** if the form has no active destination): moves the message to **Accepted** and sends it to all active destinations of that form: emails, webhooks and connectors.
+- **Accept and send** (or **Accept** if the form has no active destination): moves the message to **Accepted** and sends it to all active destinations of that form: emails, webhooks, connectors, and any enabled respondent auto-reply.
 - **Archive**: moves the message to **Archived** without sending any notification.
 - **Reclassify** (shown only on **Analysis unavailable** messages): sends the message back to the AI classifier once service is back. Each reclassification uses one slot of your organization's daily classification quota; if the quota is full for the day, try again after midnight UTC or raise the limit in **Settings → Daily quotas**.
 
@@ -46,7 +46,7 @@ The search is part of the address, so it is sent to your Rondyr instance with th
 
 ## Check deliveries and retry failures
 
-Open any message in **Accepted** to see its **Deliveries** section below the message text. Each destination shows its current status (**Pending**, **Sending**, **Delivered**, **Retry scheduled**, or **Failed**), the next scheduled retry time if it's waiting, and an expandable list of attempts with timestamps and error summaries.
+Open any message in **Accepted** to see its **Deliveries** section below the message text. Each destination (and any scheduled respondent auto-reply) shows its current status (**Pending**, **Sending**, **Delivered**, **Retry scheduled**, or **Failed**), the next scheduled retry time if it's waiting, and an expandable list of attempts with timestamps and error summaries.
 
 If a delivery stops as **Failed** after automatic retries (for example, your webhook server was down for a full day), fix the issue on the destination side, then select **Retry delivery** (admins only). Rondyr keeps the same delivery ID so receiving apps can ignore duplicates, and tries sending again.
 

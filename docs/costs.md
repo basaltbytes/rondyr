@@ -34,14 +34,14 @@ Even with zero form traffic, Rondyr runs a once-per-minute health and retry chec
 
 ## Email provider costs
 
-You only need an email provider if you want Rondyr to send notification emails, team invitations, or Email OTP sign-in codes.
+You only need an email provider if you want Rondyr to send notification emails, respondent auto-replies, team invitations, or Email OTP sign-in codes.
 
-- **Resend (default).** Free tier includes 3,000 emails per month (up to 100 per day) from up to 3 domains. Paid plans start at $20/month for 50,000 emails with no daily cap. Each recipient on an email destination counts as one email. See [Resend pricing](https://resend.com/pricing).
+- **Resend (default).** Free tier includes 3,000 emails per month (up to 100 per day) from up to 3 domains. Paid plans start at $20/month for 50,000 emails with no daily cap. Each recipient on an email destination and each respondent auto-reply counts as one email. See [Resend pricing](https://resend.com/pricing).
 - **Cloudflare Email Sending.** Workers Paid includes 3,000 outbound emails per month per account, then $0.35 per 1,000 emails. Sends to addresses already verified in your Cloudflare account don't count toward the quota. See [Cloudflare Email Sending pricing](https://developers.cloudflare.com/email-service/platform/pricing/).
 
 ## Control spending with daily quotas
 
-Your main lever over AI classification costs is **Settings → Daily quotas**, which caps how many submissions and AI classifications an organization can use per UTC day.
+Your main lever over AI classification costs and outbound auto-reply volume is **Settings → Daily quotas**, which caps how many submissions, AI classifications, and respondent auto-replies an organization can use per UTC day.
 
 ![Settings Daily quotas screen showing daily submission limit, daily classification limit, and junk caught at intake](./screenshots/quotas.webp)
 
@@ -49,6 +49,7 @@ By default, each organization gets:
 
 - **2,000 stored submissions per day** (configurable from 1 to 100,000)
 - **1,000 AI classifications per day** (configurable from 0 to 100,000)
+- **100 respondent auto-replies per day** (configurable from 0 to 100,000; Rondyr also caps auto-replies to 3 per recipient address per UTC day across the instance)
 - **2,000 junk submissions caught at intake per day** (matches the submission limit)
 
 Junk caught before AI analysis (messages that fill your honeypot field, fail Turnstile, or repeat earlier submissions) uses its own separate daily allowance so a bot attack doesn't lock out real visitors or burn your AI budget. Once an organization hits its daily classification limit, real submissions are still saved and placed in **To review** instead of calling the AI model.
