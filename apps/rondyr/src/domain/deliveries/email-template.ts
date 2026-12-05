@@ -1,5 +1,6 @@
 import { Result, Schema } from "effect";
 
+import { formatUtcDate } from "../locales/index.ts";
 import { isSubmittedFieldName, type SubmissionFields } from "../submissions/submission-fields.ts";
 import type { SubmissionId } from "../submissions/submission.id.ts";
 import type { DeliveryId } from "./delivery.ts";
@@ -56,16 +57,9 @@ export const autoReplyPlaceholders = [
   "{{submission.id}}",
 ] as const;
 
-const utc = { dateStyle: "long", timeStyle: "long", timeZone: "UTC" } as const;
-
-const dateFormatters = {
-  en: new Intl.DateTimeFormat("en-GB", utc),
-  fr: new Intl.DateTimeFormat("fr-FR", utc),
-} as const;
-
 /** Format a Unix millisecond timestamp in UTC using the language's long date and time format. */
 export function formatUtcTimestamp(timestamp: number, language: EmailLanguage): string {
-  return dateFormatters[language].format(timestamp);
+  return formatUtcDate(timestamp, language, "long");
 }
 
 // Control characters (C0 and C1) and Unicode line and paragraph separators.

@@ -1,7 +1,9 @@
 import { defineConfig } from "i18next-cli";
 
+import { supportedLanguages } from "./src/domain/languages.ts";
+
 export default defineConfig({
-  locales: ["en", "fr"],
+  locales: [...supportedLanguages],
   extract: {
     input: ["src/dashboard/**/*.{ts,tsx}"],
     ignore: ["src/dashboard/**/*.test.ts", "src/dashboard/vitest.config.ts"],
@@ -9,12 +11,14 @@ export default defineConfig({
     defaultNS: "translation",
     // The files keep the order of the screens, not the alphabet.
     sort: false,
-    // French has a plural form that English lacks. Both files keep the same keys,
-    // because the type check in src/dashboard/lib/i18n.ts compares them.
-    allPluralForms: true,
+    // Each locale keeps only the CLDR plural forms its grammar needs (for example
+    // en: one/other, fr: one/many/other, pl: one/few/many/other, ja: base key).
+    // src/dashboard/lib/locales.test.ts verifies parity across every locale.
+    allPluralForms: false,
     // The last part of these keys is a value that the API returns or that the
     // state of a component holds, so the extractor cannot list them from the code.
     preservePatterns: [
+      "languages.*",
       "status.reasons.*",
       "status.deliveries.*",
       "authentication.signIn.problems.*",
@@ -52,20 +56,14 @@ export default defineConfig({
     ],
   },
   status: {
-    // These words are the same in English and in French.
+    // Autonyms and technical terms that stay identical across languages.
     ignoreKeys: [
-      "languages.en",
-      "languages.fr",
-      "sidebar.menu",
-      "inbox.navigation.label",
-      "inbox.navigation.messages",
-      "inbox.setup.firstFormPlaceholder",
+      ...supportedLanguages.map((language) => `languages.${language}`),
       "inbox.deliveries.webhook",
       "inbox.forms.honeypot.placeholder",
       "inbox.forms.autoReply.replyToPlaceholder",
       "inbox.forms.turnstile.title",
       "inbox.destinations.kinds.webhook",
-      "inbox.connectors.types.airtable.fields.table.label",
       "inbox.list.export.csv",
       "inbox.list.export.jsonl",
     ],

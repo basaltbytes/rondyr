@@ -2,9 +2,7 @@ import { assert, it } from "@effect/vitest";
 import { Schema } from "effect";
 
 import { connectors } from "@rondyr/deliveries/connectors/catalog";
-
-import en from "~/locales/en/translation.json" with { type: "json" };
-import fr from "~/locales/fr/translation.json" with { type: "json" };
+import { supportedLanguages } from "@rondyr/languages";
 
 // The dashboard reads the texts of a setting by the name that the connector
 // gives it, so the type check of the locale files cannot tell that one is missing.
@@ -21,7 +19,19 @@ const Texts = Schema.Record(
     ),
   }),
 );
-const read = Schema.decodeUnknownSync(Texts);
+const LocaleWithConnectors = Schema.Struct({
+  inbox: Schema.Struct({
+    connectors: Schema.Struct({
+      types: Texts,
+    }),
+  }),
+});
+const readLocale = Schema.decodeUnknownSync(LocaleWithConnectors);
+
+const localeModules = import.meta.glob("~/locales/*/translation.json", {
+  eager: true,
+  import: "default",
+});
 
 /** The settings of the catalog, as `type.name`, that have no label and help in `types`. */
 function settingsWithoutTexts(types: typeof Texts.Type) {
@@ -32,10 +42,17 @@ function settingsWithoutTexts(types: typeof Texts.Type) {
   );
 }
 
-it("has an English label and help for every setting of every connector", () => {
-  assert.deepEqual(settingsWithoutTexts(read(en.inbox.connectors.types)), []);
-});
-
-it("has a French label and help for every setting of every connector", () => {
-  assert.deepEqual(settingsWithoutTexts(read(fr.inbox.connectors.types)), []);
+it("has a label and help for every setting of every connector in every supported locale", () => {
+  for (const language of supportedLanguages) {
+    const entry = Object.entries(localeModules).find(([path]) =>
+      path.endsWith(`/locales/${language}/translation.json`),
+    );
+    assert.isDefined(entry, `Missing locale catalog for "${language}"`);
+    const decoded = readLocale(entry[1]);
+    assert.deepEqual(
+      settingsWithoutTexts(decoded.inbox.connectors.types),
+      [],
+      `Locale "${language}" is missing connector setting texts`,
+    );
+  }
 });

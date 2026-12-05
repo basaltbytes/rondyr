@@ -1,5 +1,6 @@
 import { Option, Result, Schema } from "effect";
 
+import { domainMessages } from "../locales/index.ts";
 import { isSubmittedFieldName, type SubmissionFields } from "../submissions/submission-fields.ts";
 import { SubmissionId } from "../submissions/submission.id.ts";
 import { EmailAddress, EmailLanguage } from "./email.ts";
@@ -40,43 +41,9 @@ const asciiWhitespace = /^[ \t\r\n]+|[ \t\r\n]+$/gu;
 const isAddress = Schema.is(EmailAddress);
 
 /** Starter subject and body templates used when an admin enables auto-replies for the first time. */
-export const autoReplyStarterTemplates = {
-  en: {
-    subject: "We received your message ({{form.name}})",
-    body: [
-      "Hello,",
-      "",
-      "We received your message sent through {{form.name}} on {{submission.received_at}}.",
-      "",
-      "Reference: {{submission.id}}",
-    ].join("\n"),
-  },
-  fr: {
-    subject: "Nous avons bien reçu votre message ({{form.name}})",
-    body: [
-      "Bonjour,",
-      "",
-      "Nous avons bien reçu votre message envoyé via {{form.name}} le {{submission.received_at}}.",
-      "",
-      "Référence : {{submission.id}}",
-    ].join("\n"),
-  },
-} as const satisfies Record<EmailLanguage, { readonly subject: string; readonly body: string }>;
-
-const fallbackCopy = {
-  en: {
-    subjectPrefix: "Confirmation:",
-    testPrefix: "[Test]",
-    testBanner: (formName: string) =>
-      `Test auto-reply sent from the Rondyr dashboard for “${formName}”. No visitor received this email.`,
-  },
-  fr: {
-    subjectPrefix: "Confirmation :",
-    testPrefix: "[Essai]",
-    testBanner: (formName: string) =>
-      `Réponse automatique d’essai envoyée depuis le dashboard Rondyr pour « ${formName} ». Aucun visiteur n’a reçu cet e-mail.`,
-  },
-} as const;
+export function autoReplyStarterTemplateFor(language: EmailLanguage) {
+  return domainMessages[language].autoReply.starter;
+}
 
 export const AutoReplySettings = Schema.Struct({
   active: Schema.Boolean,
@@ -239,7 +206,7 @@ export interface AutoReplyRenderInput {
 
 function defaultAutoReplySubject(formName: string, language: EmailLanguage): string {
   const name = oneLine(formName);
-  const { subjectPrefix } = fallbackCopy[language];
+  const { subjectPrefix } = domainMessages[language].autoReply;
   return finalizeSubject(
     name === "" ? subjectPrefix.replace(/:$/u, "") : `${subjectPrefix} ${name}`,
   );
@@ -286,7 +253,7 @@ export function renderTestAutoReplyEmail(
 ): Result.Result<RenderedAutoReply, TemplateRefusalReason> {
   const rendered = renderAutoReplyEmail(input);
   if (Result.isFailure(rendered)) return rendered;
-  const words = fallbackCopy[input.language];
+  const words = domainMessages[input.language].autoReply;
   const formName = oneLine(input.formName);
   return Result.succeed({
     subject: finalizeSubject(`${words.testPrefix} ${rendered.success.subject}`),

@@ -15,6 +15,7 @@ import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "~/components/ui/card";
 import { SidebarTrigger } from "~/components/ui/sidebar";
 import { quotasQuery, saveQuotasMutation, type DailyUsage } from "~/lib/api/quotas";
+import { useFormats } from "~/lib/i18n";
 
 interface QuotaFormProps {
   readonly organizationId: string;
@@ -22,7 +23,8 @@ interface QuotaFormProps {
 }
 
 function QuotaForm({ organizationId, usage }: QuotaFormProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const formats = useFormats();
   const { mutateAsync: saveQuotas } = useMutation(saveQuotasMutation(organizationId));
   const [result, save, saving] = useActionState(
     async (_: "saved" | "saveFailed" | null, data: FormData) => {
@@ -39,7 +41,6 @@ function QuotaForm({ organizationId, usage }: QuotaFormProps) {
     },
     null,
   );
-  const number = new Intl.NumberFormat(i18n.language);
   const junkId = useId();
 
   return (
@@ -50,8 +51,8 @@ function QuotaForm({ organizationId, usage }: QuotaFormProps) {
           key={`submissions:${usage.limits.submissions}`}
           label={t("inbox.quotas.submissions")}
           hint={t("inbox.quotas.used", {
-            used: number.format(usage.used.submissions),
-            limit: number.format(usage.limits.submissions),
+            used: formats.count(usage.used.submissions),
+            limit: formats.count(usage.limits.submissions),
           })}
           name="submissions"
           type="number"
@@ -66,8 +67,8 @@ function QuotaForm({ organizationId, usage }: QuotaFormProps) {
           key={`classifications:${usage.limits.classifications}`}
           label={t("inbox.quotas.classifications")}
           hint={t("inbox.quotas.used", {
-            used: number.format(usage.used.classifications),
-            limit: number.format(usage.limits.classifications),
+            used: formats.count(usage.used.classifications),
+            limit: formats.count(usage.limits.classifications),
           })}
           name="classifications"
           type="number"
@@ -82,8 +83,8 @@ function QuotaForm({ organizationId, usage }: QuotaFormProps) {
           key={`autoReplies:${usage.limits.autoReplies}`}
           label={t("inbox.quotas.autoReplies")}
           hint={t("inbox.quotas.used", {
-            used: number.format(usage.used.autoReplies),
-            limit: number.format(usage.limits.autoReplies),
+            used: formats.count(usage.used.autoReplies),
+            limit: formats.count(usage.limits.autoReplies),
           })}
           name="autoReplies"
           type="number"
@@ -101,8 +102,8 @@ function QuotaForm({ organizationId, usage }: QuotaFormProps) {
         </h2>
         <p className="text-xs text-pretty text-muted-foreground">
           {t("inbox.quotas.used", {
-            used: number.format(usage.used.junk),
-            limit: number.format(usage.limits.submissions),
+            used: formats.count(usage.used.junk),
+            limit: formats.count(usage.limits.submissions),
           })}
         </p>
         <p className="text-xs text-pretty text-muted-foreground">{t("inbox.quotas.junkHint")}</p>

@@ -1,5 +1,5 @@
 import {
-  autoReplyStarterTemplates,
+  autoReplyStarterTemplateFor,
   defaultAutoReplyEmailField,
   previewAutoReply,
   type AutoReplyPreview,
@@ -32,7 +32,7 @@ export function initialAutoReplyDraft(
       bodyTemplate: saved.bodyTemplate,
     };
   }
-  const starter = autoReplyStarterTemplates[fallbackLanguage];
+  const starter = autoReplyStarterTemplateFor(fallbackLanguage);
   return {
     active: false,
     emailField: defaultAutoReplyEmailField,
@@ -51,8 +51,8 @@ export function withAutoReplyLanguage(
   draft: AutoReplyDraft,
   nextLanguage: EmailLanguage,
 ): AutoReplyDraft {
-  const previousStarter = autoReplyStarterTemplates[draft.language];
-  const nextStarter = autoReplyStarterTemplates[nextLanguage];
+  const previousStarter = autoReplyStarterTemplateFor(draft.language);
+  const nextStarter = autoReplyStarterTemplateFor(nextLanguage);
   return {
     ...draft,
     language: nextLanguage,

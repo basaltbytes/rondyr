@@ -10,6 +10,7 @@ export default defineConfig({
       "~": folder("."),
       "@rondyr/contracts": folder("../domain/submissions"),
       "@rondyr/deliveries": folder("../domain/deliveries"),
+      "@rondyr/languages": folder("../domain/languages.ts"),
     },
   },
   test: {

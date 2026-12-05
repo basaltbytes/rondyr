@@ -7,6 +7,7 @@ import {
   type RenderedEmail,
 } from "../deliveries/email-layout.ts";
 import { EmailLanguage } from "../deliveries/email.ts";
+import { domainMessages } from "../locales/index.ts";
 import { UserId } from "../submissions/submission.id.ts";
 import { AccountEmail, AccountName, OtpCode, PasskeyId, PasskeyName } from "./account.ts";
 
@@ -193,32 +194,9 @@ export const PasskeyError = Schema.Union([
   Schema.Struct({ error: Schema.Literal("challenge-invalid") }),
 ]);
 
-const otpCopy = {
-  en: {
-    subject: "Your Rondyr sign-in code",
-    title: "Your sign-in code",
-    greeting: "Hello,",
-    enterCode: "Enter this code on the Rondyr sign-in page:",
-    validity:
-      "This code stays valid for 10 minutes and works once. If you did not ask for it, ignore this email.",
-    reason:
-      "You are receiving this email because someone asked for a sign-in code for your Rondyr account.",
-  },
-  fr: {
-    subject: "Votre code de connexion Rondyr",
-    title: "Votre code de connexion",
-    greeting: "Bonjour,",
-    enterCode: "Saisissez ce code sur la page de connexion Rondyr :",
-    validity:
-      "Ce code reste valable 10 minutes et ne sert qu’une fois. Si vous n’avez rien demandé, ignorez cet e-mail.",
-    reason:
-      "Vous recevez cet e-mail parce qu’un code de connexion a été demandé pour votre compte Rondyr.",
-  },
-} as const;
-
 /** The HTML and plain text email containing a one-time sign-in code. */
 export function emailOtpEmail(code: string, language: EmailLanguage): RenderedEmail {
-  const words = otpCopy[language];
+  const words = domainMessages[language].otpEmail;
   const text = [words.greeting, words.enterCode, code, words.validity, words.reason];
   const html = renderEmailLayout({
     language,

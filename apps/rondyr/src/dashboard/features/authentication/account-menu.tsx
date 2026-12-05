@@ -92,7 +92,7 @@ export function AccountMenu({ email, onSignedOut }: AccountMenuProps) {
                 <DropdownMenuLabel>{t("authentication.account.language")}</DropdownMenuLabel>
                 <DropdownMenuRadioGroup
                   value={language}
-                  onValueChange={(value: string) => setLanguage(chooseLanguage(value, []))}
+                  onValueChange={(value: string) => void setLanguage(chooseLanguage(value, []))}
                 >
                   {languages.map((code) => (
                     <DropdownMenuRadioItem key={code} value={code}>
