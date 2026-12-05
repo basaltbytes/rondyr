@@ -12,7 +12,10 @@ import {
 } from "../../../tests/integration/organization-fixture.ts";
 import { ManagedForm } from "../../domain/forms/form.ts";
 import { turnstileField } from "../../domain/forms/turnstile.ts";
-import { DailyUsage, type DailyQuotas } from "../../domain/organizations/organization-quotas.ts";
+import {
+  DailyUsage,
+  type SaveDailyQuotas,
+} from "../../domain/organizations/organization-quotas.ts";
 import { SubmissionDetail } from "../../domain/submissions/inbox.ts";
 import { SubmissionId } from "../../domain/submissions/submission.id.ts";
 
@@ -29,7 +32,7 @@ const quotaPath = (org: string) => `/api/organizations/${org}/quotas`;
 const formPath = (org: string, form: { readonly publicId: string }) =>
   `/api/organizations/${org}/forms/${form.publicId}`;
 
-const configure = Effect.fnUntraced(function* (name: string, limits: DailyQuotas) {
+const configure = Effect.fnUntraced(function* (name: string, limits: SaveDailyQuotas) {
   const headers = yield* signIn;
   const organization = yield* createInbox(name, headers);
   const form = organization.forms[0];
@@ -181,27 +184,66 @@ it.live("returns default quotas and refuses out-of-range or cross-organization c
     );
 
     const initial = yield* usage(path, headers);
-    assert.deepEqual(initial.limits, { submissions: 2000, classifications: 1000 });
-    assert.deepEqual(initial.used, { submissions: 0, classifications: 0, junk: 0 });
-    const [zeroStorage, fractional, tooHigh, anonymous, foreignRead, foreignWrite] =
-      yield* Effect.all(
-        [
-          call("PUT", path, { submissions: 0, classifications: 0 }, headers),
-          call("PUT", path, { submissions: 2, classifications: 0.5 }, headers),
-          call("PUT", path, { submissions: 2, classifications: 100001 }, headers),
-          call("GET", path),
-          call("GET", quotaPath("foreign-quotas"), undefined, headers),
-          call("PUT", quotaPath("foreign-quotas"), { submissions: 2, classifications: 0 }, headers),
-        ],
-        { concurrency: "unbounded" },
-      );
+    assert.deepEqual(initial.limits, {
+      submissions: 2000,
+      classifications: 1000,
+      autoReplies: 100,
+    });
+    assert.deepEqual(initial.used, {
+      submissions: 0,
+      classifications: 0,
+      junk: 0,
+      autoReplies: 0,
+    });
+    const [
+      zeroStorage,
+      fractional,
+      tooHigh,
+      autoRepliesTooHigh,
+      anonymous,
+      foreignRead,
+      foreignWrite,
+    ] = yield* Effect.all(
+      [
+        call("PUT", path, { submissions: 0, classifications: 0 }, headers),
+        call("PUT", path, { submissions: 2, classifications: 0.5 }, headers),
+        call("PUT", path, { submissions: 2, classifications: 100001 }, headers),
+        call("PUT", path, { submissions: 2, classifications: 10, autoReplies: 100001 }, headers),
+        call("GET", path),
+        call("GET", quotaPath("foreign-quotas"), undefined, headers),
+        call("PUT", quotaPath("foreign-quotas"), { submissions: 2, classifications: 0 }, headers),
+      ],
+      { concurrency: "unbounded" },
+    );
     assert.deepEqual(
-      [zeroStorage, fractional, tooHigh, anonymous, foreignRead, foreignWrite].map(
-        ({ status }) => status,
-      ),
-      [400, 400, 400, 401, 404, 404],
+      [
+        zeroStorage,
+        fractional,
+        tooHigh,
+        autoRepliesTooHigh,
+        anonymous,
+        foreignRead,
+        foreignWrite,
+      ].map(({ status }) => status),
+      [400, 400, 400, 400, 401, 404, 404],
     );
     assert.deepEqual((yield* usage(path, headers)).limits, initial.limits);
+
+    // Updating autoReplies sets the new limit; omitting it keeps the stored value.
+    const setAuto = yield* call(
+      "PUT",
+      path,
+      { submissions: 2000, classifications: 1000, autoReplies: 25 },
+      headers,
+    ).pipe(Effect.flatMap(json), Effect.flatMap(readUsage));
+    assert.strictEqual(setAuto.limits.autoReplies, 25);
+    const keepAuto = yield* call(
+      "PUT",
+      path,
+      { submissions: 1500, classifications: 800 },
+      headers,
+    ).pipe(Effect.flatMap(json), Effect.flatMap(readUsage));
+    assert.deepEqual(keepAuto.limits, { submissions: 1500, classifications: 800, autoReplies: 25 });
   }),
 );
 
@@ -237,6 +279,7 @@ it.live("enforces the exact submission quota across concurrent posts on differen
       submissions: 2,
       classifications: 2,
       junk: 0,
+      autoReplies: 0,
     });
     const row = yield* Effect.promise(() =>
       env.DB.prepare(`
@@ -303,6 +346,7 @@ it.live(
         submissions: 3,
         classifications: 3,
         junk: 3,
+        autoReplies: 0,
       });
       assert.deepEqual(
         (yield* storedReasons(organization.id)).map(({ reason }) => reason),
@@ -336,6 +380,7 @@ it.live(
         submissions: 1,
         classifications: 1,
         junk: 1,
+        autoReplies: 0,
       });
     }),
   25_000,
@@ -374,6 +419,7 @@ it.live("enforces the exact junk budget across concurrent posts on different for
       submissions: 0,
       classifications: 0,
       junk: 2,
+      autoReplies: 0,
     });
     const row = yield* Effect.promise(() =>
       env.DB.prepare(`
@@ -418,6 +464,7 @@ it.live(
         submissions: 3,
         classifications: 2,
         junk: 0,
+        autoReplies: 0,
       });
       const quarantined = details.find(({ reason }) => reason === "quota");
       if (quarantined === undefined) return assert.fail("Expected one quota quarantine");
@@ -457,6 +504,7 @@ it.live(
         submissions: 1,
         classifications: 0,
         junk: 0,
+        autoReplies: 0,
       });
     }),
   35_000,
@@ -484,6 +532,7 @@ it.live(
         submissions: 0,
         classifications: 0,
         junk: 1,
+        autoReplies: 0,
       });
     }),
   35_000,
@@ -510,6 +559,7 @@ it.live(
         submissions: 0,
         classifications: 0,
         junk: 0,
+        autoReplies: 0,
       });
 
       const received = yield* submit(form, "Quota reopened");
@@ -522,6 +572,7 @@ it.live(
         submissions: 1,
         classifications: 1,
         junk: 1,
+        autoReplies: 0,
       });
     }),
   25_000,

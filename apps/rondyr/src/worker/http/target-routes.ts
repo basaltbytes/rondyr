@@ -13,6 +13,11 @@ import {
 } from "../../domain/deliveries/connectors/connector-target.ts";
 import { TargetId } from "../../domain/deliveries/delivery.ts";
 import {
+  parseEmailTemplate,
+  type TemplateField,
+  type TemplateRefusalReason,
+} from "../../domain/deliveries/email-template.ts";
+import {
   defaultEmailLanguage,
   EmailTarget,
   parseEmailRecipients,
@@ -37,6 +42,7 @@ import { requestConfirmations, resendConfirmation } from "../jobs/recipient-conf
 import {
   NotificationTargets,
   TargetStatus,
+  type EmailTemplatePatch,
   type FormScope,
 } from "../ports/notification-targets.ts";
 import { authorize } from "./organization-access.ts";
@@ -158,17 +164,55 @@ function recipientsRefused(reason: RecipientsRefusalReason) {
   return errorJson({ error: "recipients-refused", reason }, { status: 400, ...jsonOptions });
 }
 
+function templateRefused(field: TemplateField, reason: TemplateRefusalReason) {
+  return errorJson({ error: "template-refused", field, reason }, { status: 400, ...jsonOptions });
+}
+
+function parseAdminTemplates(input: {
+  readonly subjectTemplate?: string | null;
+  readonly bodyTemplate?: string | null;
+}): Result.Result<
+  EmailTemplatePatch,
+  { readonly field: TemplateField; readonly reason: TemplateRefusalReason }
+> {
+  let subjectTemplate = input.subjectTemplate;
+  if (subjectTemplate !== undefined && subjectTemplate !== null) {
+    const parsed = parseEmailTemplate(subjectTemplate, "admin-notification", "subject");
+    if (Result.isFailure(parsed)) {
+      return Result.fail({ field: "subject", reason: parsed.failure });
+    }
+    subjectTemplate = parsed.success.source;
+  }
+  let bodyTemplate = input.bodyTemplate;
+  if (bodyTemplate !== undefined && bodyTemplate !== null) {
+    const parsed = parseEmailTemplate(bodyTemplate, "admin-notification", "body");
+    if (Result.isFailure(parsed)) {
+      return Result.fail({ field: "body", reason: parsed.failure });
+    }
+    bodyTemplate = parsed.success.source;
+  }
+  return Result.succeed({
+    ...(subjectTemplate !== undefined && { subjectTemplate }),
+    ...(bodyTemplate !== undefined && { bodyTemplate }),
+  });
+}
+
 const createEmail = Effect.fnUntraced(function* (
   form: FormScope,
   input: typeof CreateEmailTarget.Type,
 ) {
   const recipients = parseEmailRecipients(input.recipients);
   if (Result.isFailure(recipients)) return yield* recipientsRefused(recipients.failure);
+  const templates = parseAdminTemplates(input);
+  if (Result.isFailure(templates)) {
+    return yield* templateRefused(templates.failure.field, templates.failure.reason);
+  }
   const targets = yield* NotificationTargets;
   const created = yield* targets.createEmail(
     form,
     recipients.success,
     input.language ?? defaultEmailLanguage,
+    templates.success,
   );
   yield* askConfirmations(form.organizationId, created);
   return yield* emailTargetJson(created, { status: 201, ...jsonOptions });
@@ -195,7 +239,7 @@ const create = Effect.gen(function* () {
   if (input.type === "webhook") return yield* createWebhook(form, input);
   if (input.type === "email") return yield* createEmail(form, input);
   return yield* createConnector(form, input);
-}).pipe(Effect.provideService(HttpIncomingMessage.MaxBodySize, ByteSize.kibibytes(8)));
+}).pipe(Effect.provideService(HttpIncomingMessage.MaxBodySize, ByteSize.kibibytes(16)));
 
 /** Replace the name and every setting of a destination of a connector, secrets included. */
 const replaceSettings = Effect.gen(function* () {
@@ -220,15 +264,20 @@ const replaceRecipients = Effect.gen(function* () {
   const input = yield* HttpServerRequest.schemaBodyJson(ReplaceEmailRecipients);
   const recipients = parseEmailRecipients(input.recipients);
   if (Result.isFailure(recipients)) return yield* recipientsRefused(recipients.failure);
+  const templates = parseAdminTemplates(input);
+  if (Result.isFailure(templates)) {
+    return yield* templateRefused(templates.failure.field, templates.failure.reason);
+  }
   const targets = yield* NotificationTargets;
   const target = yield* targets.replaceRecipients(
     { userId, organizationId, targetId },
     recipients.success,
     input.language,
+    templates.success,
   );
   yield* askConfirmations(organizationId, target);
   return yield* emailTargetJson(target, jsonOptions);
-}).pipe(Effect.provideService(HttpIncomingMessage.MaxBodySize, ByteSize.kibibytes(8)));
+}).pipe(Effect.provideService(HttpIncomingMessage.MaxBodySize, ByteSize.kibibytes(16)));
 
 const rotate = Effect.gen(function* () {
   const { organizationId, targetId } = yield* HttpRouter.schemaPathParams(TargetPath);

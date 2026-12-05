@@ -8,6 +8,7 @@ import {
   type DeliveryTransition,
   type NotificationTarget,
 } from "../../domain/deliveries/delivery.ts";
+import type { DeliveryRenderSnapshot } from "../../domain/deliveries/render-snapshot.ts";
 import type { SubmissionFields } from "../../domain/submissions/submission-fields.ts";
 import type {
   OrganizationId,
@@ -72,6 +73,10 @@ export interface StartedAttempt {
   readonly target: typeof NotificationTarget.Type;
   readonly submission: typeof DeliveredSubmission.Type;
   readonly fields: typeof SubmissionFields.Type;
+  /** Rendering inputs captured when the delivery was scheduled, or null for legacy/non-email rows. */
+  readonly renderSnapshot: DeliveryRenderSnapshot | null;
+  /** True when a core Rondyr auto-reply delivery was scheduled for this submission. */
+  readonly autoReplyScheduled: boolean;
 }
 
 export class DeliveryStore extends Context.Service<

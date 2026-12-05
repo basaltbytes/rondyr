@@ -10,6 +10,7 @@ import {
 } from "drizzle-orm/sqlite-core";
 
 import {
+  defaultDailyAutoReplies,
   defaultDailyClassifications,
   defaultDailySubmissions,
 } from "../../../domain/organizations/organization-quotas.ts";
@@ -26,6 +27,9 @@ export const organizations = sqliteTable(
     dailyClassificationLimit: integer("daily_classification_limit")
       .notNull()
       .default(defaultDailyClassifications),
+    dailyAutoReplyLimit: integer("daily_auto_reply_limit")
+      .notNull()
+      .default(defaultDailyAutoReplies),
     // Days of retention from the reception of a message, or NULL to keep it.
     acceptedRetentionDays: integer("accepted_retention_days"),
     quarantineRetentionDays: integer("quarantine_retention_days"),
@@ -379,7 +383,12 @@ export const notificationTargets = sqliteTable(
     active: integer({ mode: "boolean" }).notNull().default(true),
     createdAt: integer("created_at").notNull(),
   },
-  (table) => [index("notification_targets_form_idx").on(table.formId, table.active)],
+  (table) => [
+    index("notification_targets_form_idx").on(table.formId, table.active),
+    uniqueIndex("notification_targets_form_auto_reply_unique")
+      .on(table.formId)
+      .where(sql`${table.type} = 'auto-reply'`),
+  ],
 );
 
 export const deliveries = sqliteTable(
@@ -395,6 +404,8 @@ export const deliveries = sqliteTable(
     status: text().notNull().default("pending"),
     attemptCount: integer("attempt_count").notNull().default(0),
     lastError: text("last_error"),
+    // Non-secret, non-PII rendering inputs frozen at acceptance time for email and auto-reply retries.
+    renderSnapshot: text("render_snapshot"),
     // When the next attempt may start: the creation time, the end of a retry
     // delay, or the end of the running attempt's lease.
     nextAttemptAt: integer("next_attempt_at").notNull(),
@@ -412,6 +423,28 @@ export const deliveries = sqliteTable(
       "deliveries_status_check",
       sql`${table.status} IN ('pending', 'processing', 'delivered', 'retrying', 'failed')`,
     ),
+  ],
+);
+
+export const autoReplySends = sqliteTable(
+  "auto_reply_sends",
+  {
+    deliveryId: text("delivery_id")
+      .primaryKey()
+      .notNull()
+      .references(() => deliveries.id, { onDelete: "cascade" }),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    // SHA-256 hex digest of the lowercased respondent email address; no visitor address is stored here.
+    recipientHash: text("recipient_hash").notNull(),
+    // UTC day formatted as YYYY-MM-DD.
+    day: text().notNull(),
+    createdAt: integer("created_at").notNull(),
+  },
+  (table) => [
+    index("auto_reply_sends_recipient_day_idx").on(table.recipientHash, table.day),
+    index("auto_reply_sends_org_day_idx").on(table.organizationId, table.day),
   ],
 );
 

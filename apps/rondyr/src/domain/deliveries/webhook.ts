@@ -15,6 +15,7 @@ export const WebhookPayload = Schema.Struct({
     fields: SubmissionFields,
   }),
   form: Schema.Struct({ id: Schema.String, name: Schema.String }),
+  autoReplyScheduled: Schema.optionalKey(Schema.Literal(true)),
 });
 
 /**

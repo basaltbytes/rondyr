@@ -23,14 +23,15 @@ export class EmailUnavailable extends Schema.TaggedError<
   { readonly brand: unique symbol }
 >()("EmailUnavailable", { summary: Schema.String }) {}
 
-/** One multipart (HTML + plain text) email. Every value placed in a header is already validated. */
+/** One email (multipart HTML + plain text, or plain text only). Every header value is validated. */
 export interface EmailMessage {
   readonly from: EmailAddress;
   readonly to: EmailRecipients;
   readonly replyTo: Option.Option<EmailAddress>;
   readonly subject: string;
-  readonly html: string;
+  readonly html?: string;
   readonly text: string;
+  readonly headers?: Readonly<Record<string, string>>;
   /**
    * The same on every attempt of a delivery, so that the provider sends the
    * message once. Another email has a new key of its own.

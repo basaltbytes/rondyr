@@ -668,6 +668,7 @@
       "empty": "No deliveries for this message.",
       "webhook": "Webhook <code>{{url}}</code>",
       "email": "Email to {{recipients}}",
+      "autoReply": "Respondent auto-reply (<code>{{field}}</code> field)",
       "connector": "{{service}}: {{name}}",
       "nextAttempt": "Next attempt after {{date}}",
       "attempts_one": "{{count}} attempt",
@@ -767,6 +768,39 @@
         "confirm": "Confirm suspension",
         "reactivate": "Reactivate form"
       },
+      "autoReply": {
+        "title": "Respondent auto-reply",
+        "label": "Respondent auto-reply of the form {{name}}",
+        "description": "Send a plain-text confirmation email to the visitor after Rondyr accepts their message. Quarantined and archived messages never trigger an auto-reply.",
+        "loading": "Loading auto-reply settings…",
+        "loadFailed": "Could not load the auto-reply settings.",
+        "active": "Send an auto-reply to accepted messages",
+        "edit": "Edit",
+        "emailField": "Visitor email field name",
+        "emailFieldHint": "The form field that contains the visitor’s address. Defaults to email. If it is missing or invalid, Rondyr skips the auto-reply.",
+        "replyTo": "Reply-To address (optional)",
+        "replyToHint": "A bare email address where visitor replies should go. Leave blank to omit Reply-To.",
+        "replyToPlaceholder": "support@example.com",
+        "language": "Email language",
+        "subject": "Subject",
+        "body": "Body",
+        "placeholders": "Allowed placeholders: {{list}}. Visitor form fields cannot be inserted into auto-replies.",
+        "preview": "Live preview",
+        "previewLabel": "Rendered auto-reply preview",
+        "previewReplyTo": "Reply-To: {{address}}",
+        "save": "Save auto-reply",
+        "saving": "Saving auto-reply…",
+        "saved": "Auto-reply saved.",
+        "notSaved": "The auto-reply settings could not be saved. Try again.",
+        "test": "Send a test",
+        "testing": "Sending the test…",
+        "testHint": "Sends one plain-text test email with sample values to your own account email address. Save your changes first.",
+        "refusals": {
+          "emailField": "Enter a valid field name of 1 to 100 characters without control characters.",
+          "invalidReplyTo": "Enter a bare email address, such as support@example.com, without a name or angle brackets.",
+          "replyToMatchesSender": "Reply-To cannot match the instance sender address (RONDYR_EMAIL_FROM)."
+        }
+      },
       "problems": {
         "notAdded": "The form could not be added. Check the fields and try again.",
         "notChanged": "The form could not be changed. Check the fields and try again.",
@@ -819,6 +853,7 @@
       "day": "Usage for {{day}} (UTC)",
       "submissions": "Daily message limit",
       "classifications": "Daily AI analysis limit",
+      "autoReplies": "Daily auto-reply limit",
       "junk": "Sent to review at reception",
       "junkHint": "Messages that fill the honeypot field, fail Turnstile, repeat earlier ones or contain a blocked word go to review and count here, not against the message limit. Their daily limit is the same number. Once it’s reached, Rondyr refuses them until midnight UTC and still accepts other messages.",
       "used": "{{used}} of {{limit}} used",
@@ -976,6 +1011,29 @@
         "too-many-recipients": "A destination accepts at most {{max}} addresses.",
         "invalid-address": "An address is not valid. Enter bare addresses, such as team@example.com, without a name or angle brackets.",
         "duplicate-address": "An address appears twice."
+      },
+      "customTemplates": {
+        "summary": "Custom subject and body (optional)",
+        "hint": "Leave blank to use Rondyr’s default format. Setting a custom body sends plain text only. Allowed placeholders: {{list}}.",
+        "subject": "Custom subject",
+        "subjectPlaceholder": "New message from {{formPlaceholder}}",
+        "body": "Custom body",
+        "bodyPlaceholder": "{{fieldsPlaceholder}}\n\nDelivery ID: {{deliveryPlaceholder}}",
+        "reset": "Reset to default",
+        "active": "Custom template configured",
+        "fields": {
+          "subject": "Subject",
+          "body": "Body"
+        },
+        "refusals": {
+          "empty": "{{field}} cannot be blank.",
+          "too-long": "{{field}} must be at most {{max}} characters.",
+          "control-characters": "{{field}} contains unsupported control characters.",
+          "unclosed-placeholder": "{{field}} has an unclosed placeholder.",
+          "unknown-placeholder": "{{field}} uses an unknown or disallowed placeholder.",
+          "invalid-field-name": "{{field}} references an invalid field name.",
+          "too-many-placeholders": "{{field}} uses more than {{max}} placeholders."
+        }
       },
       "confirmationNote": "Rondyr emails each new address a link to confirm it, once for the organization. Messages and tests go to confirmed addresses only.",
       "statuses": {

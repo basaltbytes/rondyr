@@ -3,6 +3,11 @@ import { useTranslation } from "react-i18next";
 
 import { maxDestinationNameLength } from "@rondyr/deliveries/connectors/connector-target";
 import { maxRecipients } from "@rondyr/deliveries/email";
+import {
+  maxBodyTemplateLength,
+  maxSubjectTemplateLength,
+  maxTemplatePlaceholders,
+} from "@rondyr/deliveries/email-template";
 
 import { FormProblem } from "~/components/text-field";
 import { destinationRefusalOf, type TargetRequestError } from "~/lib/api/destinations";
@@ -45,6 +50,16 @@ export function DestinationFailureNote({
         return t(`inbox.webhooks.refusals.${problem.reason}`);
       case "recipients-refused":
         return t(`inbox.emails.refusals.${problem.reason}`, { max: maxRecipients });
+      case "template-refused": {
+        const field = t(`inbox.emails.customTemplates.fields.${problem.field}`);
+        const max =
+          problem.reason === "too-many-placeholders"
+            ? maxTemplatePlaceholders
+            : problem.field === "subject"
+              ? maxSubjectTemplateLength
+              : maxBodyTemplateLength;
+        return t(`inbox.emails.customTemplates.refusals.${problem.reason}`, { field, max });
+      }
       case "name-refused":
         return t("inbox.connectors.refusals.name", { max: maxDestinationNameLength });
       case "settings-refused":

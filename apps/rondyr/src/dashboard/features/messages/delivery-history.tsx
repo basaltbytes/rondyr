@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
-import { ChevronRight, Mail, Plug, RefreshCw, RotateCw, Webhook } from "lucide-react";
+import { ChevronRight, Mail, Plug, RefreshCw, Reply, RotateCw, Webhook } from "lucide-react";
 import { useActionState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
@@ -41,7 +41,8 @@ const outcomeTones = {
 const skeletonRows = [0, 1] as const;
 
 function DestinationIcon({ type }: { readonly type: DeliveryRecord["destination"]["type"] }) {
-  const Icon = type === "webhook" ? Webhook : type === "email" ? Mail : Plug;
+  const Icon =
+    type === "webhook" ? Webhook : type === "email" ? Mail : type === "auto-reply" ? Reply : Plug;
   return (
     <span
       aria-hidden="true"
@@ -68,6 +69,17 @@ function Destination({ delivery }: { readonly delivery: DeliveryRecord }) {
   }
   if (destination.type === "email") {
     return <>{t("inbox.deliveries.email", { recipients: destination.recipients.join(", ") })}</>;
+  }
+  if (destination.type === "auto-reply") {
+    return (
+      <Trans
+        i18nKey="inbox.deliveries.autoReply"
+        values={{ field: destination.emailField }}
+        components={{
+          code: <code className="font-mono text-xs font-normal text-muted-foreground" />,
+        }}
+      />
+    );
   }
   return (
     <>

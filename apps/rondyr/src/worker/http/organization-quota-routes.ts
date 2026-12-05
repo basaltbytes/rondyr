@@ -6,7 +6,7 @@ import {
   HttpServerResponse,
 } from "effect/http";
 
-import { DailyQuotas, DailyUsage } from "../../domain/organizations/organization-quotas.ts";
+import { DailyUsage, SaveDailyQuotas } from "../../domain/organizations/organization-quotas.ts";
 import { OrganizationId } from "../../domain/submissions/submission.id.ts";
 import { OrganizationQuotas } from "../ports/organization-quotas.ts";
 import { authorize } from "./organization-access.ts";
@@ -49,7 +49,7 @@ const get = Effect.gen(function* () {
 
 const put = Effect.gen(function* () {
   const organization = yield* scope;
-  const limits = yield* HttpServerRequest.schemaBodyJson(DailyQuotas, {
+  const limits = yield* HttpServerRequest.schemaBodyJson(SaveDailyQuotas, {
     onExcessProperty: "error",
   });
   const quotas = yield* OrganizationQuotas;

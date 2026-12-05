@@ -5,6 +5,7 @@ import { allows } from "@rondyr/organizations/member-role";
 import { NotFoundPage } from "~/components/not-found-page";
 import { FormDestinations } from "~/features/destinations/form-destinations";
 import { FormPage } from "~/features/forms/form-page";
+import { autoReplyQuery } from "~/lib/api/auto-reply";
 import { blockedTermsQuery } from "~/lib/api/blocked-terms";
 import { destinationsQuery } from "~/lib/api/destinations";
 import { originsQuery } from "~/lib/api/origins";
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/_signed-in/o/$organizationId/forms/$publi
     void context.queryClient
       .query(blockedTermsQuery(organizationId, publicId))
       .catch(() => undefined);
+    void context.queryClient.query(autoReplyQuery(organizationId, publicId)).catch(() => undefined);
   },
   component: Form,
 });

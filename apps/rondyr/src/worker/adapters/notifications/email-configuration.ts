@@ -4,9 +4,11 @@ import { EmailLanguage, EmailRecipients } from "../../../domain/deliveries/email
 
 /**
  * `notification_targets.configuration` of a target of type `email`. A target
- * stored before the language setting has no `language`.
+ * stored before the language or template settings omits those keys.
  */
 export const EmailConfiguration = Schema.Struct({
   recipients: EmailRecipients,
   language: Schema.optionalKey(EmailLanguage),
+  subjectTemplate: Schema.optionalKey(Schema.String),
+  bodyTemplate: Schema.optionalKey(Schema.String),
 });

@@ -9,6 +9,7 @@ import { verifyRondyrWebhook } from "../../../../../docs/examples/verify-webhook
 import guide from "../../../../../docs/webhooks.md?raw";
 import { testSecretsKey } from "../../../tests/integration/auth-fixture.ts";
 import { secretCipherLayer } from "../adapters/crypto/secret-cipher.ts";
+import { autoRepliesLive } from "../adapters/database/auto-replies.ts";
 import { deliveryStoreLive } from "../adapters/database/delivery-store.ts";
 import { notificationTargetsLive } from "../adapters/database/notification-targets.ts";
 import { emailSenderLayer } from "../adapters/email/email-sender.ts";
@@ -77,7 +78,7 @@ function services() {
     stored,
     deliverySchedulerLive.pipe(Layer.provide(stored)),
     Layer.mergeAll(notificationProvidersLive, notificationTargetsLive).pipe(
-      Layer.provide(Layer.mergeAll(cipher, noEmail, recipientConfirmationsLive)),
+      Layer.provide(Layer.mergeAll(cipher, noEmail, recipientConfirmationsLive, autoRepliesLive)),
     ),
     Layer.succeed(FetchHttpClient.Fetch, receiverFetch),
   );

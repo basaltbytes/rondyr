@@ -2029,3 +2029,196 @@ test.describe("reads and writes", () => {
     await expect(page).toHaveURL(address);
   });
 });
+
+test("customize an email destination template, enable and test form auto-reply, see deliveries, adjust quota, and verify French translations", async ({
+  dashboard: page,
+  context,
+  sentEmails,
+}) => {
+  await createOrganization(page);
+  await openForm(page, formName);
+  const endpoint = await publicFormUrl(page, formName);
+
+  // 1. Add an email destination with custom subject and body templates and confirm the recipient.
+  const adminRecipient = "templates-team@example.test";
+  const destinations = destinationsOf(page, formName);
+  await destinations
+    .getByRole("combobox", { name: t("inbox.destinations.new") })
+    .selectOption("email");
+  await destinations
+    .getByRole("textbox", { name: t("inbox.emails.recipients") })
+    .fill(adminRecipient);
+  await destinations.getByText(t("inbox.emails.customTemplates.summary"), { exact: true }).click();
+  await destinations
+    .getByRole("textbox", { name: t("inbox.emails.customTemplates.subject") })
+    .fill("[{{form.name}}] From {{field.name}}");
+  await destinations
+    .getByRole("textbox", { name: t("inbox.emails.customTemplates.body") })
+    .fill("Message from {{field.name}}:\n{{field.message}}\n\nDelivery: {{delivery.id}}");
+  await destinations.getByRole("button", { name: t("inbox.emails.add") }).click();
+
+  const destination = destinations.getByRole("listitem").filter({ hasText: adminRecipient });
+  await expect(destination).toBeVisible();
+  await expect(
+    destination.getByText(t("inbox.emails.customTemplates.active"), { exact: true }),
+  ).toBeVisible();
+
+  const [confirmation] = await sentEmails(adminRecipient);
+  const link = confirmation.text.match(/https?:\/\/\S+\/confirm-recipient#[\w-]{43}/u)?.[0];
+  expect(link).toBeDefined();
+  const mailbox = await context.newPage();
+  await mailbox.goto(link);
+  await mailbox.getByRole("button", { name: t("recipientConfirmation.confirm") }).click();
+  await expect(
+    mailbox.getByRole("heading", { name: t("recipientConfirmation.confirmed.title") }),
+  ).toBeVisible();
+  await mailbox.close();
+
+  // 2. Enable and save the form auto-reply, check live preview, and send a test to the admin account email.
+  const autoReply = page.getByRole("region", {
+    name: t("inbox.forms.autoReply.label", { name: formName }),
+    exact: true,
+  });
+  // While auto-reply is off, the configuration form stays hidden behind the toggle row.
+  await expect(
+    autoReply.getByRole("textbox", { name: t("inbox.forms.autoReply.subject") }),
+  ).toHaveCount(0);
+  await autoReply
+    .getByRole("switch", { name: t("inbox.forms.autoReply.active"), exact: true })
+    .click();
+  await autoReply
+    .getByRole("textbox", { name: t("inbox.forms.autoReply.replyTo") })
+    .fill("support@workshop.test");
+  await autoReply
+    .getByRole("textbox", { name: t("inbox.forms.autoReply.subject") })
+    .fill("Thanks for contacting {{form.name}}");
+  // Switching off and back on preserves unsaved edits in the draft.
+  await autoReply
+    .getByRole("switch", { name: t("inbox.forms.autoReply.active"), exact: true })
+    .click();
+  await expect(
+    autoReply.getByRole("textbox", { name: t("inbox.forms.autoReply.subject") }),
+  ).toHaveCount(0);
+  await autoReply
+    .getByRole("switch", { name: t("inbox.forms.autoReply.active"), exact: true })
+    .click();
+  await expect(
+    autoReply.getByRole("textbox", { name: t("inbox.forms.autoReply.subject") }),
+  ).toHaveValue("Thanks for contacting {{form.name}}");
+  await autoReply
+    .getByRole("textbox", { name: t("inbox.forms.autoReply.body") })
+    .fill("We got your message on {{form.name}}.\nReference: {{submission.id}}");
+  const preview = autoReply.getByRole("region", {
+    name: t("inbox.forms.autoReply.previewLabel"),
+    exact: true,
+  });
+  await expect(preview).toContainText(`Thanks for contacting ${formName}`);
+  await expect(preview).toContainText(`We got your message on ${formName}.`);
+  await autoReply.getByRole("button", { name: t("inbox.forms.autoReply.save") }).click();
+  await expect(autoReply.getByText(t("inbox.forms.autoReply.saved"))).toBeVisible();
+
+  await autoReply.getByRole("button", { name: t("inbox.forms.autoReply.test") }).click();
+  await expect(
+    autoReply.getByRole("status").filter({ hasText: t("inbox.destinations.test.delivered") }),
+  ).toBeVisible();
+  const adminTestEmails = await sentEmails(owner.email);
+  const autoReplyTest = adminTestEmails.find((entry) =>
+    entry.subject.includes(`[Test] Thanks for contacting ${formName}`),
+  );
+  expect(autoReplyTest).toBeDefined();
+  expect(autoReplyTest.html).toBeUndefined();
+  expect(autoReplyTest.headers).toEqual({
+    "Auto-Submitted": "auto-replied",
+    Precedence: "bulk",
+  });
+  expect(autoReplyTest.reply_to).toEqual(["support@workshop.test"]);
+
+  // 3. Submit a form with a visitor email and verify both deliveries in DeliveryHistory and Resend fixture.
+  const visitorEmail = "visitor-e2e@example.test";
+  const visitorMessage = "Custom template and auto-reply E2E message";
+  const posted = await page.request.post(endpoint.href, {
+    data: {
+      name: "Ada",
+      email: visitorEmail,
+      message: visitorMessage,
+      "fixture-verdict": "accept",
+    },
+  });
+  expect(posted.status()).toBe(202);
+
+  const reader = await openSubmission(page, t("inbox.folders.accepted"), visitorMessage);
+  await openPanel(reader, t("inbox.deliveries.title"));
+  const history = reader.getByRole("region", {
+    name: t("inbox.deliveries.title"),
+    exact: true,
+  });
+  const refresh = reader.getByRole("button", { name: t("inbox.deliveries.refresh") });
+  const delivered = t("status.deliveries.delivered");
+  const adminDelivery = history
+    .getByRole("listitem")
+    .filter({ hasText: t("inbox.deliveries.email", { recipients: adminRecipient }) });
+  const autoReplyDelivery = history
+    .getByRole("listitem")
+    .filter({ hasText: "Respondent auto-reply (email field)" });
+  await expect(async () => {
+    await refresh.click();
+    await expect(adminDelivery.getByText(delivered, { exact: true })).toBeVisible({ timeout: 500 });
+    await expect(autoReplyDelivery.getByText(delivered, { exact: true })).toBeVisible({
+      timeout: 500,
+    });
+  }).toPass({ timeout: 15_000 });
+
+  const adminMails = await sentEmails(adminRecipient);
+  const deliveredAdmin = adminMails.find((entry) => entry.subject === `[${formName}] From Ada`);
+  expect(deliveredAdmin).toBeDefined();
+  expect(deliveredAdmin.html).toBeUndefined();
+  expect(deliveredAdmin.headers).toBeUndefined();
+  expect(deliveredAdmin.text).toContain(`Message from Ada:\n${visitorMessage}`);
+
+  const visitorMails = await sentEmails(visitorEmail);
+  expect(visitorMails).toHaveLength(1);
+  expect(visitorMails[0].subject).toBe(`Thanks for contacting ${formName}`);
+  expect(visitorMails[0].html).toBeUndefined();
+  expect(visitorMails[0].headers).toEqual({
+    "Auto-Submitted": "auto-replied",
+    Precedence: "bulk",
+  });
+  expect(visitorMails[0].reply_to).toEqual(["support@workshop.test"]);
+
+  // 4. Adjust the daily auto-reply quota in Settings -> Daily quotas.
+  await openSettings(page, t("inbox.sections.quotas"));
+  const autoReplyQuota = page.getByRole("spinbutton", { name: t("inbox.quotas.autoReplies") });
+  await expect(autoReplyQuota).toHaveValue("100");
+  await expect(autoReplyQuota).toHaveAccessibleDescription(
+    t("inbox.quotas.used", { used: "1", limit: "100" }),
+  );
+  await autoReplyQuota.fill("50");
+  await page.getByRole("button", { name: t("common.save") }).click();
+  await expect(page.getByText(t("inbox.quotas.saved"))).toBeVisible();
+  await expect(autoReplyQuota).toHaveValue("50");
+
+  // 5. Switch to French and verify French translations on quotas, form auto-reply, and delivery history.
+  await leaveSettings(page);
+  await accountMenu(page).click();
+  await page.getByRole("menuitemradio", { name: t("languages.fr"), exact: true }).click();
+  await page.keyboard.press("Escape");
+  await openSettings(page, frenchT("inbox.sections.quotas"), frenchT);
+  await expect(
+    page.getByRole("spinbutton", { name: frenchT("inbox.quotas.autoReplies") }),
+  ).toHaveValue("50");
+  await page.getByRole("link", { name: frenchT("inbox.navigation.back"), exact: true }).click();
+  await page
+    .getByRole("navigation", { name: frenchT("inbox.sections.forms"), exact: true })
+    .getByRole("link", { name: formName, exact: true })
+    .click();
+  const frenchAutoReply = page.getByRole("region", {
+    name: frenchT("inbox.forms.autoReply.label", { name: formName }),
+    exact: true,
+  });
+  await expect(
+    frenchAutoReply.getByRole("heading", { name: frenchT("inbox.forms.autoReply.title") }),
+  ).toBeVisible();
+  await expect(
+    frenchAutoReply.getByRole("button", { name: frenchT("inbox.forms.autoReply.save") }),
+  ).toBeVisible();
+});

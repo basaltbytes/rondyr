@@ -9,9 +9,9 @@ import {
 } from "../../../domain/deliveries/connectors/connector-target.ts";
 import { TargetId } from "../../../domain/deliveries/delivery.ts";
 import {
+  EmailLanguage,
   EmailTarget,
   legacyEmailLanguage,
-  type EmailLanguage,
   type EmailRecipients,
 } from "../../../domain/deliveries/email.ts";
 import type { DestinationTarget } from "../../../domain/deliveries/targets.ts";
@@ -23,6 +23,7 @@ import {
   NotificationTargets,
   TargetChanged,
   TargetNotFound,
+  type EmailTemplatePatch,
   type FormScope,
   type TargetScope,
   type TargetStatus,
@@ -33,14 +34,22 @@ import { ConnectorConfiguration } from "../notifications/connector-configuration
 import { EmailConfiguration } from "../notifications/email-configuration.ts";
 import { WebhookConfiguration } from "../notifications/webhook-configuration.ts";
 import { d1, database } from "./d1.ts";
-import { listedTypes, StoredTargetType } from "./target-types.ts";
+import { destinationTypes, DestinationTargetType } from "./target-types.ts";
 
 const StoredConnectorConfiguration = Schema.fromJsonString(ConnectorConfiguration);
 const StoredConfiguration = Schema.fromJsonString(WebhookConfiguration);
 const StoredEmailConfiguration = Schema.fromJsonString(EmailConfiguration);
+const EmailConfigurationPatch = Schema.fromJsonString(
+  Schema.Struct({
+    recipients: EmailConfiguration.fields.recipients,
+    language: Schema.optionalKey(EmailLanguage),
+    subjectTemplate: Schema.optionalKey(Schema.NullOr(Schema.String)),
+    bodyTemplate: Schema.optionalKey(Schema.NullOr(Schema.String)),
+  }),
+);
 const TargetRow = Schema.Struct({
   id: TargetId,
-  type: StoredTargetType,
+  type: DestinationTargetType,
   configuration: Schema.String,
   active: Schema.Literals([0, 1]),
   created_at: Schema.Int,
@@ -53,6 +62,7 @@ const decodeConfiguration = Schema.decodeUnknownEffect(StoredConfiguration);
 const encodeConfiguration = Schema.encodeEffect(StoredConfiguration);
 const decodeEmailConfiguration = Schema.decodeUnknownEffect(StoredEmailConfiguration);
 const encodeEmailConfiguration = Schema.encodeEffect(StoredEmailConfiguration);
+const encodeEmailPatch = Schema.encodeEffect(EmailConfigurationPatch);
 const decodeConnectorConfiguration = Schema.decodeUnknownEffect(StoredConnectorConfiguration);
 const encodeConnectorConfiguration = Schema.encodeEffect(StoredConnectorConfiguration);
 
@@ -107,6 +117,8 @@ const emailSummary = Effect.fnUntraced(function* (
     type: "email",
     recipients: configuration.recipients,
     language: configuration.language ?? legacyEmailLanguage,
+    subjectTemplate: configuration.subjectTemplate ?? null,
+    bodyTemplate: configuration.bodyTemplate ?? null,
     recipientStatuses: configuration.recipients.map((address) => ({
       address,
       status: confirmed.has(address.toLowerCase()) ? "confirmed" : "pending",
@@ -161,7 +173,7 @@ const list = Effect.fn("NotificationTargets.list")(function* (form: FormScope) {
       SELECT ${targetColumns} FROM notification_targets t
         JOIN forms f ON f.id = t.form_id AND f.organization_id = t.organization_id
         JOIN organization_members m ON m.organization_id = t.organization_id
-      WHERE m.user_id = ?1 AND t.organization_id = ?2 AND f.public_id = ?3 AND m.role = 'admin' AND ${listedTypes}
+      WHERE m.user_id = ?1 AND t.organization_id = ?2 AND f.public_id = ?3 AND m.role = 'admin' AND ${destinationTypes}
       ORDER BY t.created_at, t.id
     `)
         .bind(form.userId, form.organizationId, form.formPublicId),
@@ -257,15 +269,21 @@ const createEmail = Effect.fn("NotificationTargets.createEmail")(function* (
   form: FormScope,
   recipients: EmailRecipients,
   language: EmailLanguage,
+  templates?: EmailTemplatePatch,
 ) {
   const email = yield* EmailSender;
   // A target that no provider can send to is refused, as a webhook without a secrets key is.
   yield* email.sender;
   const db = yield* database;
   const id = TargetId.make(SecureRandom.uuidV4Unsafe());
-  const configuration = yield* encodeEmailConfiguration({ recipients, language }).pipe(
-    Effect.orDie,
-  );
+  const configuration = yield* encodeEmailConfiguration({
+    recipients,
+    language,
+    ...(templates?.subjectTemplate !== null &&
+      templates?.subjectTemplate !== undefined && { subjectTemplate: templates.subjectTemplate }),
+    ...(templates?.bodyTemplate !== null &&
+      templates?.bodyTemplate !== undefined && { bodyTemplate: templates.bodyTemplate }),
+  }).pipe(Effect.orDie);
   const now = yield* Clock.currentTimeMillis;
   const [inserted, confirmed] = yield* d1(() =>
     db.batch([
@@ -291,12 +309,18 @@ const replaceRecipients = Effect.fn("NotificationTargets.replaceRecipients")(fun
   target: TargetScope,
   recipients: EmailRecipients,
   language: EmailLanguage | undefined,
+  templates?: EmailTemplatePatch,
 ) {
   const db = yield* database;
-  const changes = yield* encodeEmailConfiguration(
-    language === undefined ? { recipients } : { recipients, language },
-  ).pipe(Effect.orDie);
-  // A merge patch replaces the recipients and keeps the stored language when none is given.
+  // RFC 7396 merge patch: omitting a key keeps its stored value; setting null deletes it.
+  const changes = yield* encodeEmailPatch({
+    recipients,
+    ...(language !== undefined && { language }),
+    ...(templates?.subjectTemplate !== undefined && {
+      subjectTemplate: templates.subjectTemplate,
+    }),
+    ...(templates?.bodyTemplate !== undefined && { bodyTemplate: templates.bodyTemplate }),
+  }).pipe(Effect.orDie);
   const [updated, confirmed] = yield* d1(() =>
     db.batch([
       db
@@ -406,7 +430,7 @@ const setStatus = Effect.fn("NotificationTargets.setStatus")(function* (
     db.batch([
       db
         .prepare(`
-    UPDATE notification_targets AS t SET active = ?4 WHERE ${scopedTarget} AND ${listedTypes}
+    UPDATE notification_targets AS t SET active = ?4 WHERE ${scopedTarget} AND ${destinationTypes}
     RETURNING ${returnedColumns}
   `)
         .bind(target.targetId, target.organizationId, target.userId, status === "active" ? 1 : 0),
@@ -422,7 +446,7 @@ const setStatus = Effect.fn("NotificationTargets.setStatus")(function* (
 const TestableRow = Schema.Struct({
   id: TargetId,
   organization_id: OrganizationId,
-  type: StoredTargetType,
+  type: DestinationTargetType,
   configuration: Schema.fromJsonString(Schema.Json),
   public_id: Schema.String,
   name: Schema.String,
@@ -436,7 +460,7 @@ const testable = Effect.fn("NotificationTargets.testable")(function* (target: Ta
       .prepare(`
     SELECT t.id, t.organization_id, t.type, t.configuration, f.public_id, f.name
     FROM notification_targets t JOIN forms f ON f.id = t.form_id AND f.organization_id = t.organization_id
-    WHERE ${scopedTarget} AND ${listedTypes}
+    WHERE ${scopedTarget} AND ${destinationTypes}
   `)
       .bind(target.targetId, target.organizationId, target.userId)
       .all(),
@@ -464,8 +488,15 @@ export const notificationTargetsLive = Layer.effect(
       list,
       createWebhook: (form: FormScope, url: WebhookUrl) => provideCipher(createWebhook(form, url)),
       rotateSecret: (target: TargetScope) => provideCipher(rotateSecret(target)),
-      createEmail: (form: FormScope, recipients: EmailRecipients, language: EmailLanguage) =>
-        createEmail(form, recipients, language).pipe(Effect.provideService(EmailSender, email)),
+      createEmail: (
+        form: FormScope,
+        recipients: EmailRecipients,
+        language: EmailLanguage,
+        templates?: EmailTemplatePatch,
+      ) =>
+        createEmail(form, recipients, language, templates).pipe(
+          Effect.provideService(EmailSender, email),
+        ),
       replaceRecipients,
       createConnector: (form: FormScope, destination: ConnectorDestination) =>
         provideCipher(createConnector(form, destination)),

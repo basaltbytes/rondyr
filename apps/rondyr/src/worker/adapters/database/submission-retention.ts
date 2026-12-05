@@ -204,6 +204,28 @@ const purgeLane = Effect.fn("SubmissionRetention.purgeLane")(function* (
   return rows.length;
 });
 
+const decodeDeletedAutoReplies = Schema.decodeUnknownEffect(
+  Schema.Array(Schema.Struct({ delivery_id: Schema.String })),
+);
+
+const purgeAutoReplySends = Effect.fn("SubmissionRetention.purgeAutoReplySends")(function* (
+  now: number,
+) {
+  const db = yield* database;
+  const deleted = yield* d1(() =>
+    db
+      .prepare(`
+      DELETE FROM auto_reply_sends
+      WHERE day < date((? / 1000) - 172800, 'unixepoch')
+      RETURNING delivery_id
+    `)
+      .bind(now)
+      .all(),
+  );
+  const rows = yield* decodeDeletedAutoReplies(deleted.results).pipe(Effect.mapError(unreadable));
+  return rows.length;
+});
+
 export const submissionRetentionLive = Layer.succeed(SubmissionRetention, {
   remove,
   removeMany,
@@ -211,4 +233,5 @@ export const submissionRetentionLive = Layer.succeed(SubmissionRetention, {
   savePeriods,
   retentionLanes,
   purgeLane,
+  purgeAutoReplySends,
 });

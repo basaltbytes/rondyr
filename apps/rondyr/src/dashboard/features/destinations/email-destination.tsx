@@ -1,8 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
+import { ChevronRight } from "lucide-react";
 import { useActionState, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { SelectField, TextAreaField } from "~/components/text-field";
+import {
+  adminNotificationPlaceholders,
+  maxBodyTemplateLength,
+  maxSubjectTemplateLength,
+} from "@rondyr/deliveries/email-template";
+
+import { SelectField, TextAreaField, TextField } from "~/components/text-field";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import {
@@ -105,6 +112,91 @@ export function languageIn(data: FormData) {
   return isDestinationLanguage(language) ? language : undefined;
 }
 
+/** Optional custom templates picked in a form: blank fields reset to null (default format). */
+export function templatesIn(data: FormData) {
+  const rawSubject = data.get("subjectTemplate")?.toString() ?? "";
+  const rawBody = data.get("bodyTemplate")?.toString() ?? "";
+  return {
+    subjectTemplate: rawSubject.trim() === "" ? null : rawSubject,
+    bodyTemplate: rawBody.trim() === "" ? null : rawBody,
+  };
+}
+
+interface EmailTemplateFieldsProps {
+  readonly initialSubject: string | null;
+  readonly initialBody: string | null;
+}
+
+/** Collapsible optional custom subject and body template fields for an email destination. */
+export function EmailTemplateFields({ initialSubject, initialBody }: EmailTemplateFieldsProps) {
+  const { t } = useTranslation();
+  const [subject, setSubject] = useState(initialSubject ?? "");
+  const [body, setBody] = useState(initialBody ?? "");
+  const hasCustom = initialSubject !== null || initialBody !== null;
+  const hasDraft = subject !== "" || body !== "";
+
+  return (
+    <details
+      open={hasCustom}
+      className="group rounded-md border border-border bg-background/60 px-3 py-2"
+    >
+      <summary className="details-summary flex cursor-pointer items-center gap-1.5 text-sm font-medium text-foreground">
+        <ChevronRight
+          aria-hidden="true"
+          className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none"
+        />
+        <span>{t("inbox.emails.customTemplates.summary")}</span>
+      </summary>
+      <div className="mt-3 grid gap-3">
+        <p className="text-xs text-pretty text-muted-foreground">
+          {t("inbox.emails.customTemplates.hint", {
+            list: adminNotificationPlaceholders.body.join(", "),
+          })}
+        </p>
+        <TextField
+          label={t("inbox.emails.customTemplates.subject")}
+          name="subjectTemplate"
+          maxLength={maxSubjectTemplateLength}
+          placeholder={t("inbox.emails.customTemplates.subjectPlaceholder", {
+            formPlaceholder: "{{form.name}}",
+          })}
+          value={subject}
+          onChange={(event) => setSubject(event.currentTarget.value)}
+          autoComplete="off"
+        />
+        <TextAreaField
+          label={t("inbox.emails.customTemplates.body")}
+          name="bodyTemplate"
+          rows={6}
+          maxLength={maxBodyTemplateLength}
+          placeholder={t("inbox.emails.customTemplates.bodyPlaceholder", {
+            fieldsPlaceholder: "{{submission.fields}}",
+            deliveryPlaceholder: "{{delivery.id}}",
+          })}
+          value={body}
+          onChange={(event) => setBody(event.currentTarget.value)}
+          autoComplete="off"
+        />
+        {hasDraft && (
+          <div>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setSubject("");
+                setBody("");
+              }}
+            >
+              {t("inbox.emails.customTemplates.reset")}
+            </Button>
+          </div>
+        )}
+      </div>
+    </details>
+  );
+}
+
 interface LanguageFieldProps {
   /** The language that the field shows first. */
   readonly initial: EmailTarget["language"];
@@ -143,11 +235,13 @@ export function EmailPanel({ organizationId, target, onChange }: EmailPanelProps
   const [failure, save, saving] = useActionState((_: DestinationFailure | null, data: FormData) => {
     const recipients = addressesIn(data);
     const language = languageIn(data);
+    const templates = templatesIn(data);
     return attempt(async () => {
-      await onChange({ change: "recipients", recipients, language });
+      await onChange({ change: "recipients", recipients, language, ...templates });
       setEditing(false);
     });
   }, null);
+  const hasCustomTemplates = target.subjectTemplate !== null || target.bodyTemplate !== null;
 
   return (
     <>
@@ -160,9 +254,12 @@ export function EmailPanel({ organizationId, target, onChange }: EmailPanelProps
         organizationId={organizationId}
         target={target}
       />
-      <p className="text-xs text-muted-foreground">
-        {t("inbox.emails.languageValue", { language: t(`languages.${target.language}`) })}
-      </p>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <span>
+          {t("inbox.emails.languageValue", { language: t(`languages.${target.language}`) })}
+        </span>
+        {hasCustomTemplates && <Badge>{t("inbox.emails.customTemplates.active")}</Badge>}
+      </div>
       {editing ? (
         <form action={save} className="grid gap-3">
           <TextAreaField
@@ -175,6 +272,11 @@ export function EmailPanel({ organizationId, target, onChange }: EmailPanelProps
             spellCheck={false}
           />
           <LanguageField initial={target.language} />
+          <EmailTemplateFields
+            key={`${target.subjectTemplate ?? ""}\0${target.bodyTemplate ?? ""}`}
+            initialSubject={target.subjectTemplate}
+            initialBody={target.bodyTemplate}
+          />
           <DestinationFailureNote failure={failure} fallback={t("inbox.destinations.notSaved")} />
           <div className="flex flex-wrap gap-2">
             <Button type="submit" size="sm" variant="default" disabled={saving}>

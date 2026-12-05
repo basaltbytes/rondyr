@@ -11,6 +11,7 @@ import { DeliveryHistory } from "../ports/delivery-history.ts";
 import { NotificationTargets } from "../ports/notification-targets.ts";
 import { TestSendLimit } from "../ports/test-send-limit.ts";
 import { authorize } from "./organization-access.ts";
+import { testConcurrencyGuard, TestLimited } from "./test-lock.ts";
 
 const SubmissionPath = Schema.Struct({
   organizationId: OrganizationId,
@@ -18,18 +19,6 @@ const SubmissionPath = Schema.Struct({
 });
 const DeliveryPath = SubmissionPath.mapFields((fields) => ({ ...fields, deliveryId: DeliveryId }));
 const TargetPath = Schema.Struct({ organizationId: OrganizationId, targetId: TargetId });
-
-/** The target had its number of tests for the minute. */
-class TestLimited extends Schema.TaggedError<TestLimited, { readonly brand: unique symbol }>()(
-  "TestLimited",
-  {},
-) {}
-
-/** A test of this target is running in this Worker instance. */
-class TestRunning extends Schema.TaggedError<TestRunning, { readonly brand: unique symbol }>()(
-  "TestRunning",
-  {},
-) {}
 
 const jsonOptions = { headers: { "cache-control": "no-store" } };
 const historyJson = HttpServerResponse.schemaJson(Schema.Array(DeliveryRecord));
@@ -98,18 +87,7 @@ const submissionDeliveries =
 
 export const deliveryRoutes = Layer.unwrap(
   Effect.sync(() => {
-    // One test at a time per target, in this Worker instance.
-    const testing = new Set<string>();
-    const claim = (targetId: string) =>
-      Effect.suspend(() => {
-        if (testing.has(targetId)) return Effect.fail(TestRunning.make());
-        testing.add(targetId);
-        return Effect.void;
-      });
-    const release = (targetId: string) =>
-      Effect.sync(() => {
-        testing.delete(targetId);
-      });
+    const guard = testConcurrencyGuard();
 
     const test = Effect.gen(function* () {
       const { organizationId, targetId } = yield* HttpRouter.schemaPathParams(TargetPath);
@@ -119,10 +97,8 @@ export const deliveryRoutes = Layer.unwrap(
       // 3 tests a minute per destination, across Worker instances.
       const limit = yield* TestSendLimit;
       if (!(yield* limit.admit(testable.target.id))) return yield* TestLimited.make();
-      const result = yield* Effect.acquireUseRelease(
-        claim(testable.target.id),
-        () => sendTestNotification(testable),
-        () => release(testable.target.id),
+      const result = yield* guard.withLock(testable.target.id, () =>
+        sendTestNotification(testable),
       );
       return yield* testJson(result, jsonOptions);
     });

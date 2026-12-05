@@ -1,6 +1,9 @@
 import { Effect, Layer, Schema } from "effect";
 
-import { DailyUsage, type DailyQuotas } from "../../../domain/organizations/organization-quotas.ts";
+import {
+  DailyUsage,
+  type SaveDailyQuotas,
+} from "../../../domain/organizations/organization-quotas.ts";
 import type { OrganizationId } from "../../../domain/submissions/submission.id.ts";
 import type { OrganizationScope } from "../../ports/organization-directory.ts";
 import { OrganizationQuotas, OrganizationQuotasNotFound } from "../../ports/organization-quotas.ts";
@@ -20,9 +23,15 @@ const member =
 const usageQuery = `
   SELECT date('now') AS day,
     json_object('submissions', o.daily_submission_limit,
-      'classifications', o.daily_classification_limit) AS limits,
+      'classifications', o.daily_classification_limit,
+      'autoReplies', o.daily_auto_reply_limit) AS limits,
     json_object('submissions', COALESCE(u.submissions, 0),
-      'classifications', COALESCE(u.classifications, 0), 'junk', COALESCE(u.junk, 0)) AS used
+      'classifications', COALESCE(u.classifications, 0),
+      'junk', COALESCE(u.junk, 0),
+      'autoReplies', (
+        SELECT COUNT(*) FROM auto_reply_sends a
+        WHERE a.organization_id = o.id AND a.day = date('now')
+      )) AS used
   FROM organizations o
   LEFT JOIN organization_daily_usage u ON u.organization_id = o.id AND u.day = date('now')
   WHERE o.id = ?2 AND EXISTS (${member})
@@ -39,7 +48,7 @@ const usage = Effect.fn("OrganizationQuotas.usage")(function* (scope: Organizati
 
 const save = Effect.fn("OrganizationQuotas.save")(function* (
   scope: OrganizationScope,
-  limits: DailyQuotas,
+  limits: SaveDailyQuotas,
 ) {
   const db = yield* database;
   const key = [scope.userId, scope.organizationId] as const;
@@ -47,10 +56,13 @@ const save = Effect.fn("OrganizationQuotas.save")(function* (
     db.batch([
       db
         .prepare(`
-      UPDATE organizations SET daily_submission_limit = ?3, daily_classification_limit = ?4
+      UPDATE organizations
+      SET daily_submission_limit = ?3,
+        daily_classification_limit = ?4,
+        daily_auto_reply_limit = COALESCE(?5, daily_auto_reply_limit)
       WHERE id = ?2 AND EXISTS (${member})
     `)
-        .bind(...key, limits.submissions, limits.classifications),
+        .bind(...key, limits.submissions, limits.classifications, limits.autoReplies ?? null),
       db.prepare(usageQuery).bind(...key),
     ]),
   );

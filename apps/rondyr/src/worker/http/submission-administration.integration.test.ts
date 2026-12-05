@@ -2,6 +2,7 @@ import { applyD1Migrations } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { assert, beforeAll, it, vi } from "@effect/vitest";
 import { Clock, Effect, Exit, Layer, Schema } from "effect";
+import { SecureRandom } from "effect/crypto";
 
 import { testOrigin as origin } from "../../../tests/integration/auth-fixture.ts";
 import { addMember } from "../../../tests/integration/member-fixture.ts";
@@ -728,6 +729,59 @@ it.live("purges in the run scheduled for the first minute of an hour only", () =
       admin,
     );
     assert.strictEqual(reset.status, 200);
+  }),
+);
+
+it.live("deletes auto_reply_sends rows older than 2 UTC days during the hourly purge", () =>
+  Effect.gen(function* () {
+    const admin = yield* signIn;
+    const inbox = yield* createInbox("Auto-reply quota cleanup", admin);
+    const publicId = inbox.forms[0]?.publicId ?? "";
+    const [oldSub, recentSub] = yield* seed(inbox.id, publicId, [
+      { fields: { email: "old@example.test", message: "old" }, receivedAt: 1, status: "accepted" },
+      {
+        fields: { email: "recent@example.test", message: "recent" },
+        receivedAt: 2,
+        status: "accepted",
+      },
+    ]);
+    if (oldSub === undefined || recentSub === undefined) return assert.fail("Expected submissions");
+    const targetId = `ar-purge-${SecureRandom.uuidV4Unsafe()}`;
+    const oldDelivery = SecureRandom.uuidV4Unsafe();
+    const recentDelivery = SecureRandom.uuidV4Unsafe();
+    const now = Date.UTC(2026, 10, 20, 14, 0, 0);
+    yield* Effect.promise(() =>
+      env.DB.batch([
+        env.DB.prepare(`
+          INSERT INTO notification_targets (id, organization_id, form_id, type, configuration, active, created_at)
+          SELECT ?, f.organization_id, f.id, 'auto-reply', '{"emailField":"email","language":"en","subjectTemplate":"Hi","bodyTemplate":"Hello"}', 1, 0
+          FROM forms f WHERE f.public_id = ?
+        `).bind(targetId, publicId),
+        env.DB.prepare(`
+          INSERT INTO deliveries (id, submission_id, target_id, next_attempt_at, created_at, updated_at)
+          VALUES (?, ?, ?, 0, 0, 0), (?, ?, ?, 0, 0, 0)
+        `).bind(oldDelivery, oldSub, targetId, recentDelivery, recentSub, targetId),
+        env.DB.prepare(`
+          INSERT INTO auto_reply_sends (delivery_id, organization_id, recipient_hash, day, created_at)
+          VALUES (?, ?, 'hash-old', '2026-11-17', 0), (?, ?, 'hash-recent', '2026-11-19', 0)
+        `).bind(oldDelivery, inbox.id, recentDelivery, inbox.id),
+      ]),
+    );
+
+    // Off-hour minute does nothing; top of the hour deletes rows with day < 2026-11-18.
+    yield* withRetention(purgeOnTheHour(now + 60_000));
+    const beforeHour = yield* countIn("auto_reply_sends", "organization_id", inbox.id);
+    yield* withRetention(purgeOnTheHour(now));
+    const remainingAutoReplies = yield* Effect.promise(() =>
+      env.DB.prepare("SELECT delivery_id, day FROM auto_reply_sends WHERE organization_id = ?")
+        .bind(inbox.id)
+        .all(),
+    );
+
+    assert.strictEqual(beforeHour, 2);
+    assert.deepEqual(remainingAutoReplies.results, [
+      { delivery_id: recentDelivery, day: "2026-11-19" },
+    ]);
   }),
 );
 

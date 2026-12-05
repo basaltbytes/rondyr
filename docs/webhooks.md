@@ -125,6 +125,7 @@ Rondyr-Signature: v1=5f2b…
 - `submission.receivedAt`: UTC ISO 8601 timestamp of when Rondyr saved the submission.
 - `submission.fields`: flat object of strings (1 to 32 fields).
 - `form.id` and `form.name`: the form's public ID and dashboard name.
+- `autoReplyScheduled`: optional boolean set to `true` only when Rondyr scheduled a core respondent auto-reply delivery for this submission; omitted otherwise. Receivers such as `@basaltbytes/emdash-plugin-rondyr` check this field to avoid sending a second auto-reply.
 
 ## Rotate a signing secret
 

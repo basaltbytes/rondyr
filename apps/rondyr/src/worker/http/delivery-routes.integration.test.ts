@@ -19,6 +19,7 @@ import { verifyRondyrWebhook } from "../../../../../docs/examples/verify-webhook
 import { testSecretsKey } from "../../../tests/integration/auth-fixture.ts";
 import { confirmRecipients } from "../../../tests/integration/recipient-fixture.ts";
 import { secretCipherLayer } from "../adapters/crypto/secret-cipher.ts";
+import { autoRepliesLive } from "../adapters/database/auto-replies.ts";
 import { deliveryHistoryLive } from "../adapters/database/delivery-history.ts";
 import { deliveryStoreLive } from "../adapters/database/delivery-store.ts";
 import { notificationTargetsLive } from "../adapters/database/notification-targets.ts";
@@ -108,7 +109,9 @@ function services(provider = notificationProvidersLive) {
     stored,
     deliverySchedulerLive.pipe(Layer.provide(stored)),
     Layer.mergeAll(provider, notificationTargetsLive).pipe(
-      Layer.provide(Layer.mergeAll(cipher, emailSender, recipientConfirmationsLive)),
+      Layer.provide(
+        Layer.mergeAll(cipher, emailSender, recipientConfirmationsLive, autoRepliesLive),
+      ),
     ),
     emailSender,
     recipientConfirmationsLive,
@@ -260,6 +263,7 @@ const testResult = Effect.fnUntraced(function* (
 const labelOf = ({ destination }: typeof DeliveryRecord.Type) => {
   if (destination.type === "webhook") return destination.url;
   if (destination.type === "email") return destination.recipients.join(", ");
+  if (destination.type === "auto-reply") return destination.emailField;
   return destination.name;
 };
 

@@ -31,6 +31,11 @@ export const DeliveryDestination = Schema.Union([
     type: Schema.Literal("email"),
     recipients: Schema.Array(Schema.String),
   }),
+  Schema.Struct({
+    targetId: TargetId,
+    type: Schema.Literal("auto-reply"),
+    emailField: Schema.String,
+  }),
   // A destination of a connector, with the name its admin gave it.
   Schema.Struct({ targetId: TargetId, type: ConnectorType, name: Schema.String }),
 ]);

@@ -11,7 +11,7 @@ import { DeliveryHistory } from "../../ports/delivery-history.ts";
 import { DeliveryNotFound, type SubmissionScope } from "../../ports/delivery-store.ts";
 import { StorageUnavailable } from "../../ports/storage.ts";
 import { d1, database } from "./d1.ts";
-import { listedTypes, StoredTargetType } from "./target-types.ts";
+import { deliveredTypes, DeliveredTargetType } from "./target-types.ts";
 
 const SubmissionRow = Schema.Struct({ id: Schema.String });
 const DeliveryRow = Schema.Struct({
@@ -21,7 +21,7 @@ const DeliveryRow = Schema.Struct({
   last_error: Schema.NullOr(Schema.String),
   created_at: Schema.Int,
   target_id: TargetId,
-  type: StoredTargetType,
+  type: DeliveredTargetType,
   configuration: Schema.String,
 });
 const AttemptRow = Schema.Struct({
@@ -32,17 +32,19 @@ const AttemptRow = Schema.Struct({
   outcome: Schema.NullOr(RecordedOutcome),
   error: Schema.NullOr(Schema.String),
 });
-// Only the value shown to a person: the secrets of a webhook are not decoded.
+// Only the value shown to a person: secrets and visitor addresses never appear here.
 const WebhookLabel = Schema.fromJsonString(Schema.Struct({ url: Schema.String }));
 const EmailLabel = Schema.fromJsonString(
   Schema.Struct({ recipients: Schema.Array(Schema.String) }),
 );
+const AutoReplyLabel = Schema.fromJsonString(Schema.Struct({ emailField: Schema.String }));
 
 const decodeSubmissions = Schema.decodeUnknownEffect(Schema.Array(SubmissionRow));
 const decodeDeliveries = Schema.decodeUnknownEffect(Schema.Array(DeliveryRow));
 const decodeAttempts = Schema.decodeUnknownEffect(Schema.Array(AttemptRow));
 const decodeWebhookLabel = Schema.decodeUnknownEffect(WebhookLabel);
 const decodeEmailLabel = Schema.decodeUnknownEffect(EmailLabel);
+const decodeAutoReplyLabel = Schema.decodeUnknownEffect(AutoReplyLabel);
 const decodeConnectorLabel = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Struct({ name: Schema.String })),
 );
@@ -65,6 +67,14 @@ function destinationOf(
     return decodeEmailLabel(row.configuration).pipe(
       Effect.mapBoth({
         onSuccess: ({ recipients }) => ({ targetId: row.target_id, type, recipients }),
+        onFailure: unreadable,
+      }),
+    );
+  }
+  if (type === "auto-reply") {
+    return decodeAutoReplyLabel(row.configuration).pipe(
+      Effect.mapBoth({
+        onSuccess: ({ emailField }) => ({ targetId: row.target_id, type, emailField }),
         onFailure: unreadable,
       }),
     );
@@ -98,7 +108,7 @@ const list = Effect.fn("DeliveryHistory.list")(function* (submission: Submission
       FROM deliveries d
         JOIN submissions s ON s.id = d.submission_id
         JOIN notification_targets t ON t.id = d.target_id
-      WHERE ${scopedSubmission} AND ${listedTypes}
+      WHERE ${scopedSubmission} AND ${deliveredTypes}
       ORDER BY d.created_at, t.created_at, d.id
     `)
         .bind(...scope),

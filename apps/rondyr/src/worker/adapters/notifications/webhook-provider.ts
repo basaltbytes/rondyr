@@ -167,6 +167,7 @@ export const webhookProvider = Effect.gen(function* () {
           fields: notification.fields,
         },
         form: { id: notification.submission.formPublicId, name: notification.submission.formName },
+        ...(notification.autoReplyScheduled === true && { autoReplyScheduled: true as const }),
       }).pipe(Effect.mapError(unencodable)),
     );
   });

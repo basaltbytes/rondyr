@@ -32,7 +32,14 @@ import {
   NameField,
   SettingFields,
 } from "./connector-destination.tsx";
-import { addressesIn, EmailPanel, LanguageField, languageIn } from "./email-destination.tsx";
+import {
+  addressesIn,
+  EmailPanel,
+  EmailTemplateFields,
+  LanguageField,
+  languageIn,
+  templatesIn,
+} from "./email-destination.tsx";
 import { attempt, DestinationFailureNote } from "./destination-problems.tsx";
 import type { DestinationFailure } from "./destination-problems.tsx";
 import { WebhookPanel } from "./webhook-destination.tsx";
@@ -192,7 +199,12 @@ function NewDestination({ organizationId, form, onAdded, onIssued }: NewDestinat
           kind === "webhook"
             ? { type: "webhook", url: data.get("url")?.toString() ?? "" }
             : kind === "email"
-              ? { type: "email", recipients: addressesIn(data), language: languageIn(data) }
+              ? {
+                  type: "email",
+                  recipients: addressesIn(data),
+                  language: languageIn(data),
+                  ...templatesIn(data),
+                }
               : { type: "connector", draft: draftIn(kind, data) };
         const saved = await addDestination(draft);
         onAdded(saved.target);
@@ -255,6 +267,7 @@ function NewDestination({ organizationId, form, onAdded, onIssued }: NewDestinat
           />
           {/* A new destination starts in the language of the dashboard. */}
           <LanguageField key={dashboardLanguage} initial={dashboardLanguage} />
+          <EmailTemplateFields initialSubject={null} initialBody={null} />
         </>
       )}
       {kind !== "webhook" && kind !== "email" && (

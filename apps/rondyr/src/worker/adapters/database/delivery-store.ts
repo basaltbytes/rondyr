@@ -1,6 +1,7 @@
 import { Effect, Layer, Match, Option, Schema } from "effect";
 import { SecureRandom } from "effect/crypto";
 
+import { extractRespondentEmail } from "../../../domain/deliveries/auto-reply.ts";
 import {
   DeliveryId,
   DeliveryStatus,
@@ -12,6 +13,8 @@ import {
   type AttemptOutcome,
   type DeliveryTransition,
 } from "../../../domain/deliveries/delivery.ts";
+import { legacyEmailLanguage } from "../../../domain/deliveries/email.ts";
+import { DeliveryRenderSnapshot } from "../../../domain/deliveries/render-snapshot.ts";
 import { SubmissionFields } from "../../../domain/submissions/submission-fields.ts";
 import { OrganizationId, SubmissionId } from "../../../domain/submissions/submission.id.ts";
 import {
@@ -25,9 +28,17 @@ import {
 } from "../../ports/delivery-store.ts";
 import type { OutboxLease } from "../../ports/outbox.ts";
 import { StorageUnavailable } from "../../ports/storage.ts";
+import { AutoReplyConfiguration } from "../notifications/auto-reply-configuration.ts";
+import { EmailConfiguration } from "../notifications/email-configuration.ts";
 import { d1, database } from "./d1.ts";
 
-const Target = Schema.Struct({ id: TargetId });
+const TargetToSchedule = Schema.Struct({
+  id: TargetId,
+  type: TargetType,
+  configuration: Schema.String,
+  form_name: Schema.String,
+  fields: Schema.fromJsonString(SubmissionFields),
+});
 const Claim = Schema.Struct({ id: DeliveryId });
 const Started = Schema.Struct({ attempt_count: Schema.Int });
 const Recorded = Schema.Struct({ attempt: Schema.Int });
@@ -38,6 +49,8 @@ const Context = Schema.Struct({
   organization_id: OrganizationId,
   type: TargetType,
   configuration: Schema.fromJsonString(NotificationTarget.fields.configuration),
+  render_snapshot: Schema.NullOr(Schema.fromJsonString(DeliveryRenderSnapshot)),
+  auto_reply_scheduled: Schema.Literals([0, 1]),
   submission_id: SubmissionId,
   received_at: Schema.Int,
   form_public_id: Schema.String,
@@ -45,7 +58,14 @@ const Context = Schema.Struct({
   fields: Schema.fromJsonString(SubmissionFields),
 });
 
-const decodeTargets = Schema.decodeUnknownEffect(Schema.Array(Target));
+const decodeTargets = Schema.decodeUnknownEffect(Schema.Array(TargetToSchedule));
+const decodeEmailConfiguration = Schema.decodeUnknownOption(
+  Schema.fromJsonString(EmailConfiguration),
+);
+const decodeAutoReplyConfiguration = Schema.decodeUnknownOption(
+  Schema.fromJsonString(AutoReplyConfiguration),
+);
+const encodeRenderSnapshot = Schema.encodeEffect(Schema.fromJsonString(DeliveryRenderSnapshot));
 const decodeClaims = Schema.decodeUnknownEffect(Schema.Array(Claim));
 const decodeStarted = Schema.decodeUnknownEffect(Schema.Array(Started));
 const decodeRecorded = Schema.decodeUnknownEffect(Schema.Array(Recorded));
@@ -79,8 +99,10 @@ const create = Effect.fn("DeliveryStore.create")(function* (
   const rows = yield* d1(() =>
     db
       .prepare(`
-    SELECT t.id FROM notification_targets t
+    SELECT t.id, t.type, t.configuration, f.name AS form_name, s.fields
+    FROM notification_targets t
       JOIN submissions s ON s.form_id = t.form_id AND s.organization_id = t.organization_id
+      JOIN forms f ON f.id = s.form_id
     WHERE s.id = ? AND s.organization_id = ? AND t.active = 1 AND t.created_at <= ?
     ORDER BY t.id
   `)
@@ -89,23 +111,84 @@ const create = Effect.fn("DeliveryStore.create")(function* (
   );
   const targets = yield* decodeTargets(rows.results).pipe(Effect.mapError(unreadable));
   if (targets.length === 0) return 0;
+
+  const scheduled: Array<{
+    readonly targetId: typeof TargetId.Type;
+    readonly snapshot: string | null;
+  }> = [];
+
+  for (const target of targets) {
+    if (target.type === "auto-reply") {
+      const config = decodeAutoReplyConfiguration(target.configuration);
+      if (Option.isNone(config)) {
+        yield* Effect.logWarning("Auto-reply skipped because configuration could not be decoded", {
+          submissionId: accepted.submissionId,
+          targetId: target.id,
+        });
+        continue;
+      }
+      const respondent = extractRespondentEmail(target.fields, config.value.emailField);
+      if (Option.isNone(respondent)) {
+        yield* Effect.logInfo(
+          "Auto-reply skipped because the submission has no valid respondent email",
+          {
+            submissionId: accepted.submissionId,
+            targetId: target.id,
+          },
+        );
+        continue;
+      }
+      const snapshot = yield* encodeRenderSnapshot({
+        version: 1,
+        type: "auto-reply",
+        formName: target.form_name,
+        emailField: config.value.emailField,
+        replyTo: config.value.replyTo ?? null,
+        language: config.value.language,
+        subjectTemplate: config.value.subjectTemplate,
+        bodyTemplate: config.value.bodyTemplate,
+      }).pipe(Effect.orDie);
+      scheduled.push({ targetId: target.id, snapshot });
+      continue;
+    }
+
+    if (target.type === "email") {
+      const config = decodeEmailConfiguration(target.configuration);
+      const snapshot = Option.isSome(config)
+        ? yield* encodeRenderSnapshot({
+            version: 1,
+            type: "email",
+            formName: target.form_name,
+            language: config.value.language ?? legacyEmailLanguage,
+            subjectTemplate: config.value.subjectTemplate ?? null,
+            bodyTemplate: config.value.bodyTemplate ?? null,
+          }).pipe(Effect.orDie)
+        : null;
+      scheduled.push({ targetId: target.id, snapshot });
+      continue;
+    }
+
+    scheduled.push({ targetId: target.id, snapshot: null });
+  }
+
+  if (scheduled.length === 0) return 0;
   // A message deleted since the read above gets no delivery: without the
   // condition, its foreign key would fail the insert, and the policy would retry
   // a schedule that can never succeed.
   yield* d1(() =>
     db.batch(
-      targets.map(({ id }) =>
+      scheduled.map(({ targetId, snapshot }) =>
         db
           .prepare(`
-      INSERT INTO deliveries (id, submission_id, target_id, next_attempt_at, created_at, updated_at)
-      SELECT ?1, ?2, ?3, ?4, ?4, ?4 WHERE EXISTS (SELECT 1 FROM submissions WHERE id = ?2)
+      INSERT INTO deliveries (id, submission_id, target_id, render_snapshot, next_attempt_at, created_at, updated_at)
+      SELECT ?1, ?2, ?3, ?4, ?5, ?5, ?5 WHERE EXISTS (SELECT 1 FROM submissions WHERE id = ?2)
       ON CONFLICT (submission_id, target_id) DO NOTHING
     `)
-          .bind(SecureRandom.uuidV4Unsafe(), accepted.submissionId, id, now),
+          .bind(SecureRandom.uuidV4Unsafe(), accepted.submissionId, targetId, snapshot, now),
       ),
     ),
   );
-  return targets.length;
+  return scheduled.length;
 });
 
 const claimDue = Effect.fn("DeliveryStore.claimDue")(function* (lease: OutboxLease, limit: number) {
@@ -199,8 +282,13 @@ const start = Effect.fn("DeliveryStore.start")(function* (
       db
         .prepare(`
       SELECT d.created_at AS delivery_created_at, t.id AS target_id, t.organization_id, t.type,
-        t.configuration, s.id AS submission_id,
-        s.received_at,
+        t.configuration, d.render_snapshot,
+        EXISTS (
+          SELECT 1 FROM deliveries d2
+            JOIN notification_targets t2 ON t2.id = d2.target_id
+          WHERE d2.submission_id = s.id AND t2.type = 'auto-reply'
+        ) AS auto_reply_scheduled,
+        s.id AS submission_id, s.received_at,
         f.public_id AS form_public_id, f.name AS form_name, s.fields
       FROM deliveries d
         JOIN notification_targets t ON t.id = d.target_id
@@ -236,6 +324,8 @@ const start = Effect.fn("DeliveryStore.start")(function* (
       formName: row.form_name,
     },
     fields: row.fields,
+    renderSnapshot: row.render_snapshot,
+    autoReplyScheduled: row.auto_reply_scheduled === 1,
   });
 });
 

@@ -1,8 +1,16 @@
-import { Option, Schema } from "effect";
+import { Option, Result, Schema } from "effect";
 
 import type { SubmissionFields } from "../submissions/submission-fields.ts";
 import type { DeliveredSubmission, DeliveryId } from "./delivery.ts";
 import { emailFields, emailMeta, emailParagraph, renderEmailLayout } from "./email-layout.ts";
+import {
+  finalizeSubject,
+  formatUtcTimestamp,
+  multiline,
+  oneLine,
+  parseEmailTemplate,
+  renderAdminTemplate,
+} from "./email-template.ts";
 import { EmailAddress, type EmailLanguage } from "./email.ts";
 
 // The HTML and plain text email sent for an accepted submission, in the language of
@@ -17,20 +25,29 @@ export interface EmailContent {
   readonly replyTo: Option.Option<EmailAddress>;
 }
 
+/** Optional custom plain-text templates configured on an admin email destination. */
+export interface AdminEmailTemplates {
+  readonly subjectTemplate: string | null;
+  readonly bodyTemplate: string | null;
+}
+
+/** Rendered admin notification email. When `bodyTemplate` is set, `html` is omitted (plain text only). */
+export interface CustomEmailContent {
+  readonly subject: string;
+  readonly html?: string;
+  readonly text: string;
+  readonly replyTo: Option.Option<EmailAddress>;
+}
+
 export interface DeliveredEmail {
   readonly deliveryId: DeliveryId;
   readonly submission: typeof DeliveredSubmission.Type;
   readonly fields: typeof SubmissionFields.Type;
 }
 
-const maxSubjectLength = 150;
-
-const utc = { dateStyle: "long", timeStyle: "long", timeZone: "UTC" } as const;
-
 // French puts a space before a colon, English does not.
 const copy = {
   en: {
-    date: new Intl.DateTimeFormat("en-GB", utc),
     colon: ":",
     empty: "(empty)",
     subject: "New message",
@@ -49,7 +66,6 @@ const copy = {
     testId: "Test ID",
   },
   fr: {
-    date: new Intl.DateTimeFormat("fr-FR", utc),
     colon: " :",
     empty: "(vide)",
     subject: "Nouveau message",
@@ -71,44 +87,81 @@ const copy = {
 
 const isAddress = Schema.is(EmailAddress);
 
-// Control characters and Unicode line and paragraph separators.
-const lineBreaks = /[\p{Cc}\u2028\u2029]+/gu;
-const spaces = /\s+/gu;
-// Line breaks in a value are kept as \n. Other control characters are removed.
-const valueLineBreaks = /\r\n?|[\u2028\u2029]/gu;
-const valueControls = /[^\P{Cc}\n\t]/gu;
-
-/** One line of text: line breaks and control characters become single spaces. */
-function oneLine(text: string) {
-  return text.replace(lineBreaks, " ").replace(spaces, " ").trim();
-}
-
-function multiline(text: string) {
-  return text.replace(valueLineBreaks, "\n").replace(valueControls, "");
-}
-
 function subjectFor(prefix: string, colon: string, formName: string) {
   const name = oneLine(formName);
   const subject = name === "" ? prefix : `${prefix}${colon} ${name}`;
-  return subject.length > maxSubjectLength ? `${subject.slice(0, maxSubjectLength - 1)}…` : subject;
+  return finalizeSubject(subject);
 }
 
 /**
  * The subject, the plain text body and the reply address of the email for one
- * delivery, written in `language`.
+ * delivery, written in `language`. When custom templates are provided, a custom
+ * `bodyTemplate` sends plain text only and omits the HTML part.
  */
-export function emailContent(delivery: DeliveredEmail, language: EmailLanguage): EmailContent {
+export function emailContent(delivery: DeliveredEmail, language: EmailLanguage): EmailContent;
+export function emailContent(
+  delivery: DeliveredEmail,
+  language: EmailLanguage,
+  templates: AdminEmailTemplates,
+): CustomEmailContent;
+export function emailContent(
+  delivery: DeliveredEmail,
+  language: EmailLanguage,
+  templates?: AdminEmailTemplates,
+): EmailContent | CustomEmailContent {
   const { submission } = delivery;
   const words = copy[language];
   const formName = oneLine(submission.formName);
   const email = delivery.fields["email"];
-  const received = words.date.format(submission.receivedAt);
-  const subject = subjectFor(words.subject, words.colon, submission.formName);
+  const received = formatUtcTimestamp(submission.receivedAt, language);
+  const defaultSubject = subjectFor(words.subject, words.colon, submission.formName);
   const entries = Object.entries(delivery.fields).map(([name, value]) => {
     const lines = multiline(value);
     const empty = lines === "";
     return { label: oneLine(name), value: empty ? words.empty : lines, empty };
   });
+  const formattedFields = entries
+    .map(({ label, value }) => `${label}${words.colon}\n${value}`)
+    .join("\n\n");
+  const templateValues = {
+    formName: submission.formName,
+    receivedAt: submission.receivedAt,
+    submissionId: submission.id,
+    deliveryId: delivery.deliveryId,
+    language,
+    fields: delivery.fields,
+    formattedFields,
+  };
+
+  let subject = defaultSubject;
+  if (templates?.subjectTemplate !== null && templates?.subjectTemplate !== undefined) {
+    const parsedSubject = parseEmailTemplate(
+      templates.subjectTemplate,
+      "admin-notification",
+      "subject",
+    );
+    if (Result.isSuccess(parsedSubject)) {
+      const rendered = renderAdminTemplate(parsedSubject.success, templateValues);
+      if (rendered !== "") subject = rendered;
+    }
+  }
+
+  const replyTo = email !== undefined && isAddress(email) ? Option.some(email) : Option.none();
+
+  if (templates?.bodyTemplate !== null && templates?.bodyTemplate !== undefined) {
+    const parsedBody = parseEmailTemplate(templates.bodyTemplate, "admin-notification", "body");
+    if (Result.isSuccess(parsedBody)) {
+      const rendered = renderAdminTemplate(parsedBody.success, templateValues);
+      if (rendered.trim() !== "") {
+        return {
+          subject,
+          text: rendered,
+          replyTo,
+        };
+      }
+    }
+  }
+
   const text = [
     words.intro(formName),
     ...entries.map(({ label, value }) => `${label}${words.colon}\n${value}`),
@@ -139,7 +192,7 @@ export function emailContent(delivery: DeliveredEmail, language: EmailLanguage):
     subject,
     html,
     text: `${text}\n`,
-    replyTo: email !== undefined && isAddress(email) ? Option.some(email) : Option.none(),
+    replyTo,
   };
 }
 
@@ -154,7 +207,7 @@ export interface TestEmail {
 export function testEmailContent(test: TestEmail, language: EmailLanguage): EmailContent {
   const words = copy[language];
   const formName = oneLine(test.formName);
-  const sent = words.date.format(test.sentAt);
+  const sent = formatUtcTimestamp(test.sentAt, language);
   const subject = subjectFor(words.testSubject, words.colon, test.formName);
   const text = [
     words.testIntro(formName),

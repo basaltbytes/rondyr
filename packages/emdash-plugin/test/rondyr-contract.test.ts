@@ -389,3 +389,98 @@ it("sends a declared form's widget token to the built Worker and strips it from 
     { secret: secretKey, token: visitorToken, remoteip: visitorIp },
   ]);
 });
+
+it("signals autoReplyScheduled on the webhook so EmDash skips its own auto-reply while still notifying admins", async () => {
+  const { cookie, organizationId, publicId, token } = await siteOrganization(
+    "EmDash auto-reply coexistence",
+  );
+  const prefix = `/emdash-coexist-${crypto.randomUUID()}`;
+  const target = await api(
+    "POST",
+    `/api/organizations/${organizationId}/forms/${publicId}/targets`,
+    JSON.stringify({ type: "webhook", url: `https://site.example.com${prefix}/ok` }),
+    { cookie },
+  );
+  expect(target.status).toBe(201);
+  const { secret } = Issued.parse(await target.json());
+
+  const autoReplyResponse = await api(
+    "PUT",
+    `/api/organizations/${organizationId}/forms/${publicId}/auto-reply`,
+    JSON.stringify({
+      active: true,
+      emailField: "email",
+      replyTo: null,
+      language: "en",
+      subjectTemplate: "Got your message ({{form.name}})",
+      bodyTemplate: "We received your submission {{submission.id}}.",
+    }),
+    { cookie },
+  );
+  expect(autoReplyResponse.status).toBe(200);
+
+  const client = new RondyrClient(worker, testOrigin, token);
+  const visitorEmail = `coexist-${crypto.randomUUID().slice(0, 8)}@example.test`;
+  const intake = await client.submit(
+    publicId,
+    {
+      name: "Ada",
+      email: visitorEmail,
+      message: "Is there room in the pottery class?",
+      "fixture-verdict": "accept",
+    },
+    crypto.randomUUID(),
+  );
+  expect(intake).toEqual({ status: 202, submissionId: expect.any(String) });
+  if (intake.status !== 202 || intake.submissionId === null) {
+    throw new Error("Expected 202 intake with submissionId");
+  }
+
+  const webhook = await vi.waitFor(
+    async () => {
+      const response = await env.WEBHOOK_RECEIVER.fetch(
+        `https://receiver.test/__received?prefix=${encodeURIComponent(`${prefix}/`)}`,
+      );
+      const [first] = Received.parse(await response.json());
+      if (first === undefined) throw new Error("Webhook has not arrived yet");
+      return first;
+    },
+    { timeout: 30_000, interval: 200 },
+  );
+
+  const parsedPayload = JSON.parse(webhook.body);
+  expect(parsedPayload.autoReplyScheduled).toBe(true);
+
+  const { host, lines } = memoryHost();
+  const store = new Store(host);
+  await store.putLink("contact", { rondyrFormId: publicId, recipients: ["team@example.com"] });
+  await store.putLayout(layout);
+  await store.putOrigin(intake.submissionId, {
+    formSlug: "contact",
+    recordedAt: Date.now(),
+    autoReply: { subject: "EmDash auto-reply", text: "Should be skipped" },
+  });
+
+  const sent: Array<{ readonly to: string; readonly subject: string; readonly text: string }> = [];
+  const outcome = await receiveWebhook(
+    {
+      ...host,
+      email: {
+        send: async (message) => {
+          sent.push(message);
+        },
+      },
+      input: new TextEncoder().encode(webhook.body),
+      request: { headers: new Headers(webhook.headers) },
+    },
+    [secret],
+    Date.now(),
+  );
+  expect(outcome).toEqual({ status: 200, emailed: 1 });
+  expect(sent.map(({ to }) => to)).toEqual(["team@example.com"]);
+  expect(lines).toContainEqual({
+    level: "info",
+    message: "Skipped EmDash auto-reply because Rondyr scheduled one",
+    data: { deliveryId: parsedPayload.deliveryId },
+  });
+});
