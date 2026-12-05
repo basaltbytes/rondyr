@@ -1,6 +1,6 @@
 {
   "name": "@basaltbytes/emdash-plugin-rondyr",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "EmDash plugin that sends form submissions to Rondyr and shows its inbox in the EmDash admin",
   "keywords": [
     "astro",
