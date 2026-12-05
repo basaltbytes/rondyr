@@ -1,8 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
 import { Option, Result } from "effect";
-import { useActionState, useId, useState } from "react";
-import type { FormEvent } from "react";
+import { useActionState, useId, useRef, useState } from "react";
+import type { FormEvent, RefObject } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -49,13 +49,40 @@ interface AutoReplyEditorProps {
   readonly organizationId: string;
   readonly form: ManagedForm;
   readonly saved: AutoReplySettings | null;
+  readonly sectionRef: RefObject<HTMLElement | null>;
 }
 
-function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) {
+function AutoReplyEditor({ organizationId, form, saved, sectionRef }: AutoReplyEditorProps) {
   const { t } = useTranslation();
   const dashboardLanguage = useLanguage();
   const switchId = useId();
   const panelId = useId();
+  const scrollTimerRef = useRef<number | null>(null);
+
+  function cancelPendingScroll() {
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = null;
+    }
+  }
+
+  function scrollIntoViewOnOpen() {
+    cancelPendingScroll();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scroll = () => {
+      scrollTimerRef.current = null;
+      sectionRef.current?.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    };
+    if (reducedMotion) {
+      window.requestAnimationFrame(scroll);
+    } else {
+      // Wait briefly so the 0fr -> 1fr reveal has expanded the scroll range before gliding down.
+      scrollTimerRef.current = window.setTimeout(scroll, 110);
+    }
+  }
 
   function templateErrorText(field: TemplateField, reason: TemplateRefusalReason) {
     const fieldLabel = t(`inbox.emails.customTemplates.fields.${field}`);
@@ -134,10 +161,12 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
   async function handleToggle(active: boolean) {
     setFailure(null);
     setSaveState("idle");
+    if (!active) cancelPendingScroll();
 
     // Brand-new configuration: flipping the switch reveals or collapses the draft without losing edits.
     if (saved === null) {
       setDraft((current) => ({ ...current, active }));
+      if (active) scrollIntoViewOnOpen();
       return;
     }
 
@@ -161,12 +190,14 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
       setDraft((current) => ({ ...current, active: updated.active }));
       setEditingPaused(false);
       setSaveState("saved");
+      if (updated.active) scrollIntoViewOnOpen();
     } catch (cause) {
       setFailure(Option.getOrElse(autoReplyRefusalOf(cause), (): SaveFailure => "unexplained"));
     }
   }
 
   function handleCancel() {
+    cancelPendingScroll();
     setFailure(null);
     setSaveState("idle");
     setEditingPaused(false);
@@ -225,6 +256,7 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
                   setFailure(null);
                   setSaveState("idle");
                   setEditingPaused(true);
+                  scrollIntoViewOnOpen();
                 }}
               >
                 {t("inbox.forms.autoReply.edit")}
@@ -242,15 +274,13 @@ function AutoReplyEditor({ organizationId, form, saved }: AutoReplyEditorProps) 
 
       <div
         id={panelId}
+        data-open={expanded ? "true" : "false"}
         aria-hidden={!expanded}
         inert={!expanded}
-        className={cn(
-          "disclosure-panel",
-          expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-        )}
+        className="disclosure-panel"
       >
-        <div className="overflow-hidden">
-          <div className="grid gap-4 border-t border-border/60 px-4 pt-4 pb-4">
+        <div className="disclosure-panel-inner">
+          <div className="disclosure-panel-content grid gap-4 border-t border-border/60 px-4 pt-4 pb-4">
             <form onSubmit={(event) => void handleSubmit(event)} className="grid gap-4">
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextField
@@ -426,11 +456,13 @@ interface FormAutoReplyProps {
 export function FormAutoReply({ organizationId, form }: FormAutoReplyProps) {
   const { t } = useTranslation();
   const query = useQuery(autoReplyQuery(organizationId, form.publicId));
+  const sectionRef = useRef<HTMLElement>(null);
 
   return (
     <section
+      ref={sectionRef}
       aria-label={t("inbox.forms.autoReply.label", { name: form.name })}
-      className="mt-12 grid min-w-0 gap-3"
+      className="mt-12 grid min-w-0 scroll-mt-20 gap-3"
     >
       <div className="grid gap-1">
         <h2 className="font-semibold">{t("inbox.forms.autoReply.title")}</h2>
@@ -454,6 +486,7 @@ export function FormAutoReply({ organizationId, form }: FormAutoReplyProps) {
           organizationId={organizationId}
           form={form}
           saved={query.data}
+          sectionRef={sectionRef}
         />
       )}
     </section>
