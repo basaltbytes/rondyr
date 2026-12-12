@@ -17,8 +17,8 @@ catalog:
   "@changesets/changelog-github": 1.0.1
   "@changesets/cli": 3.0.3
   "@cloudflare/kumo": 2.15.0
-  "@cloudflare/vite-plugin": 1.70.1
-  "@cloudflare/vitest-plugin": 1.8.5
+  "@cloudflare/vite-plugin": 2.0.1
+  "@cloudflare/vitest-plugin": 1.11.1
   "@effect/platform-node": 4.1.4
   "@effect/tsgo": 0.70.0
   "@effect/vitest": 4.1.4
@@ -60,7 +60,7 @@ catalog:
   lucode-starlight: 1.0.0
   mdast-util-from-markdown: 2.1.0
   mdast-util-to-string: 4.0.0
-  miniflare: 5.20261118.0-beta
+  miniflare: 5.20261207.1
   oxfmt: 0.79.0
   oxlint: 1.94.0
   pele: 1.13.0
@@ -73,7 +73,7 @@ catalog:
   vfile: 6.0.3
   vite: 8.3.8
   vitest: 5.1.1
-  wrangler: 4.165.0
+  wrangler: 4.172.1
 
 allowBuilds:
   "@swc/core": false
